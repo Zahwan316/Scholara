@@ -1,0 +1,10 @@
+# Ensure all project languages are detected by GitHub Linguist
+*.ts linguist-detectable=true
+*.tsx linguist-detectable=true
+*.php linguist-detectable=true
+*.blade.php linguist-detectable=true
+*.js linguist-detectable=true
+*.css linguist-detectable=true
+*.html linguist-detectable=true
+*.sh linguist-detectable=true
+*.sql linguist-detectable=true
