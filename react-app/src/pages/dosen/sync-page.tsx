@@ -42,7 +42,7 @@ export function DosenSyncPage() {
   const errorCount = rows.filter((row) => row.status === 'error').length
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Integrasi Data Eksternal"
         title="Riwayat Sinkronisasi"
@@ -101,7 +101,7 @@ export function DosenSyncPage() {
                 value={lecturer.sinta_id}
                 href={
                   lecturer.sinta_id
-                    ? `https://sinta.kemdikbud.go.id/authors/profile/${lecturer.sinta_id}`
+                    ? `https://sinta.kemdiktisaintek.go.id/authors/profile/${lecturer.sinta_id}`
                     : undefined
                 }
                 tone="indigo"

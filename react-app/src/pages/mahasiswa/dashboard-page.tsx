@@ -36,7 +36,7 @@ export function MahasiswaDashboardPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <DashboardGreeting />
 
       {isLoading || !data ? (
@@ -289,7 +289,7 @@ export function MahasiswaDashboardPage() {
                     <p className="text-[13px] leading-tight font-semibold text-[#181C21]">
                       {data.student.name}
                     </p>
-                    <p className="text-[10.5px] text-[#5C6573]">NIM {data.student.nim ?? '—'}</p>
+                    <p className="text-[10.5px] text-[#5C6573]">NIM {data.student.nim ?? '-'}</p>
                     <p className="text-[10px] text-[#5C6573]">{data.student.email}</p>
                   </div>
                 </div>

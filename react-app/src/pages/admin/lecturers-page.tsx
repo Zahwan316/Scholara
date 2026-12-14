@@ -206,7 +206,7 @@ export function AdminLecturersPage() {
   const deleteMutation = useMutation({ mutationFn: api.admin.deleteLecturer })
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Manajemen Data"
         title="Data Dosen"
@@ -214,14 +214,14 @@ export function AdminLecturersPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+            className="min-h-[42px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
           >
-            <Plus className="size-3.5" /> Tambah Dosen
+            <Plus className="size-4" aria-hidden="true" /> Tambah Dosen
           </Button>
         }
       />
 
-      <div className="flex flex-col gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -238,8 +238,8 @@ export function AdminLecturersPage() {
             ]}
           />
         </div>
-        <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F8F9FF] px-3 text-[11px] font-semibold text-[#414752]">
-          <Users className="size-3.5" /> {filtered.length} dosen
+        <span className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#E9F3FC] px-4 text-[12px] font-semibold text-[#00559A]">
+          <Users className="size-3.5" aria-hidden="true" /> {filtered.length} dosen
         </span>
       </div>
 
@@ -327,18 +327,18 @@ export function AdminLecturersPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(lecturer)}
-                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:border-[#CFE2D9] hover:text-[#00559A]"
+                            className="flex size-9 items-center justify-center rounded-full border border-[#C1C7D4]/70 text-[#181C21] transition-colors hover:bg-[#E9F3FC] hover:text-[#00559A]"
                             aria-label="Ubah dosen"
                           >
-                            <Pencil className="size-3" />
+                            <Pencil className="size-3.5" aria-hidden="true" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setDeleting(lecturer)}
-                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:border-[#FECACA] hover:bg-[#FEF2F2]"
+                            className="flex size-9 items-center justify-center rounded-full border border-[#C1C7D4]/70 text-[#BA1A1A] transition-colors hover:border-[#BA1A1A]/40 hover:bg-[#FFDAD6]/40"
                             aria-label="Hapus dosen"
                           >
-                            <Trash2 className="size-3" />
+                            <Trash2 className="size-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </TableCell>
@@ -354,9 +354,9 @@ export function AdminLecturersPage() {
                           <Button
                             onClick={openCreate}
                             size="sm"
-                            className="rounded-md bg-[#00559A] text-xs text-white"
+                            className="min-h-[40px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
                           >
-                            <Plus className="size-3.5" /> Tambah Dosen
+                            <Plus className="size-4" aria-hidden="true" /> Tambah Dosen
                           </Button>
                         }
                       />
@@ -370,7 +370,7 @@ export function AdminLecturersPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-2xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-[24px] sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah Data Dosen' : 'Tambah Dosen Baru'}
@@ -472,7 +472,7 @@ export function AdminLecturersPage() {
               <TextArea
                 value={form.education}
                 onChange={(event) => update('education', event.target.value)}
-                placeholder={'S3 Ilmu Komputer — Institut Teknologi Bandung (2016)\nS2 Ilmu Komputer — Universitas Indonesia (2009)'}
+                placeholder={'S3 Ilmu Komputer - Institut Teknologi Bandung (2016)\nS2 Ilmu Komputer - Universitas Indonesia (2009)'}
               />
             </Field>
 
@@ -536,14 +536,14 @@ export function AdminLecturersPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-md text-xs"
+                className="min-h-[40px] rounded-full px-5 text-[13px] font-semibold"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+                className="min-h-[40px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Tambah Dosen'}
               </Button>

@@ -97,14 +97,14 @@ export function DosenApplicationsPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Bimbingan Skripsi"
         title="Pengajuan Mahasiswa"
         subtitle="Tinjau minat mahasiswa pada topik Anda, setujui, minta revisi, atau tolak dengan catatan."
       />
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#DDE2EB] bg-white p-2 shadow-none">
+      <div className="flex flex-wrap items-center gap-2 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-2.5 shadow-sm">
         {[
           { key: 'all', label: 'Semua', count: counts.all },
           { key: 'menunggu', label: 'Menunggu', count: counts.menunggu },
@@ -117,7 +117,7 @@ export function DosenApplicationsPage() {
             type="button"
             onClick={() => setFilter(item.key)}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
+              'inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[12px] font-semibold transition-colors',
               filter === item.key
                 ? 'bg-[#E9F3FC] text-[#00559A]'
                 : 'text-[#414752] hover:bg-[#F5F5F2]',
@@ -162,7 +162,7 @@ export function DosenApplicationsPage() {
                         {application.student?.name}
                       </p>
                       <p className="text-[10px] text-[#5C6573]">
-                        NIM {application.student?.nim ?? '—'} · {application.student?.email}
+                        NIM {application.student?.nim ?? '-'} · {application.student?.email}
                       </p>
                     </div>
                     <StatusPill status={application.status} />
@@ -205,7 +205,7 @@ export function DosenApplicationsPage() {
       )}
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-lg">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-[24px] sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-base">Tinjau Pengajuan</DialogTitle>
             <DialogDescription className="text-xs">
@@ -272,7 +272,7 @@ export function DosenApplicationsPage() {
             <Button
               variant="outline"
               onClick={() => setSelected(null)}
-              className="h-9 rounded-md text-xs"
+              className="min-h-[40px] rounded-full px-5 text-[13px] font-semibold"
             >
               Batal
             </Button>

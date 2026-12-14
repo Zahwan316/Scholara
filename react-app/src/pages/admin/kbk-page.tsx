@@ -115,7 +115,7 @@ export function AdminKbkPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Struktur Keilmuan"
         title="Kelompok Bidang Keahlian"
@@ -123,9 +123,9 @@ export function AdminKbkPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+            className="min-h-[42px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
           >
-            <Plus className="size-3.5" /> Tambah KBK
+            <Plus className="size-4" aria-hidden="true" /> Tambah KBK
           </Button>
         }
       />
@@ -153,18 +153,18 @@ export function AdminKbkPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(kbk)}
-                    className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:text-[#00559A]"
+                    className="flex size-9 items-center justify-center rounded-full border border-[#C1C7D4]/70 text-[#181C21] transition-colors hover:bg-[#E9F3FC] hover:text-[#00559A]"
                     aria-label="Ubah KBK"
                   >
-                    <Pencil className="size-3" />
+                    <Pencil className="size-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeleting(kbk)}
-                    className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                    className="flex size-9 items-center justify-center rounded-full border border-[#C1C7D4]/70 text-[#BA1A1A] transition-colors hover:border-[#BA1A1A]/40 hover:bg-[#FFDAD6]/40"
                     aria-label="Hapus KBK"
                   >
-                    <Trash2 className="size-3" />
+                    <Trash2 className="size-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -194,7 +194,7 @@ export function AdminKbkPage() {
           <button
             type="button"
             onClick={openCreate}
-            className="flex min-h-[176px] flex-col items-center justify-center rounded-lg border border-dashed border-[#D9D4FE] bg-[#FBFAFF] p-5 text-[#00559A] transition-colors hover:bg-[#F5F3FF]"
+            className="flex min-h-[176px] flex-col items-center justify-center rounded-[24px] border border-dashed border-[#00559A]/35 bg-[#E9F3FC]/40 p-5 text-[#00559A] transition-colors hover:bg-[#E9F3FC]"
           >
             <Plus className="size-5" />
             <span className="mt-1.5 text-xs font-bold">Tambah KBK baru</span>
@@ -208,7 +208,7 @@ export function AdminKbkPage() {
       ) : null}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="rounded-lg sm:max-w-lg">
+        <DialogContent className="rounded-[24px] sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah KBK' : 'Tambah Kelompok Bidang Keahlian'}
@@ -269,14 +269,14 @@ export function AdminKbkPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-md text-xs"
+                className="min-h-[40px] rounded-full px-5 text-[13px] font-semibold"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+                className="min-h-[40px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Tambah KBK'}
               </Button>

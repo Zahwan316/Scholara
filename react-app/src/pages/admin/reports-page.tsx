@@ -49,7 +49,7 @@ export function AdminReportsPage() {
   const overview = data?.overview
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Pelaporan & Akreditasi"
         title="Laporan Akreditasi Prodi"
@@ -59,16 +59,16 @@ export function AdminReportsPage() {
             <Button
               variant="outline"
               onClick={() => void refetch()}
-              className="h-9 rounded-md border-[#DDE2EB] text-xs font-semibold"
+              className="min-h-[42px] rounded-full border-[#C1C7D4]/70 px-4 text-[13px] font-semibold"
             >
-              <RefreshCw className="size-3.5" /> Muat ulang
+              <RefreshCw className="size-4" aria-hidden="true" /> Muat ulang
             </Button>
             <Button
               onClick={() => void exportCsv()}
               disabled={exporting || !data}
-              className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+              className="min-h-[42px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
             >
-              <Download className="size-3.5" /> {exporting ? 'Mengunduh…' : 'Ekspor CSV'}
+              <Download className="size-4" aria-hidden="true" /> {exporting ? 'Mengunduh…' : 'Ekspor CSV'}
             </Button>
           </>
         }
@@ -222,7 +222,7 @@ export function AdminReportsPage() {
                       </TableCell>
                       <TableCell>
                         <span className="text-[10.5px] text-[#2E3440]">
-                          {lecturer.kbk ?? '—'}
+                          {lecturer.kbk ?? '-'}
                         </span>
                       </TableCell>
                       <TableCell>

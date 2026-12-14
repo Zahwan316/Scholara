@@ -81,7 +81,7 @@ export function MahasiswaTopicsPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Katalog Bimbingan"
         title="Cari Topik Skripsi"
@@ -89,14 +89,14 @@ export function MahasiswaTopicsPage() {
         actions={
           <Link
             to="/mahasiswa-area/pengajuan"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#C1C7D4] bg-white px-4 text-xs font-semibold text-[#00559A] hover:bg-[#F2F3FB]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#C1C7D4]/70 bg-white px-5 text-[13px] font-semibold text-[#00559A] hover:bg-[#E9F3FC]"
           >
-            <BookOpen className="size-3.5" /> Status Pengajuan
+            <BookOpen className="size-4" aria-hidden="true" /> Status Pengajuan
           </Link>
         }
       />
 
-      <div className="grid gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:grid-cols-[1fr_200px]">
+      <div className="grid gap-3 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-4 shadow-sm sm:grid-cols-[1fr_200px]">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -171,18 +171,18 @@ export function MahasiswaTopicsPage() {
                   <QuotaBar approved={topic.approved_count} quota={topic.quota} />
                 </div>
 
-                <div className="mt-3 border-t border-[#E6E8EF] pt-3">
+                <div className="mt-4 border-t border-[#ECEEF5] pt-4">
                   {alreadyApplied ? (
-                    <span className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md bg-[#E9F3FC] text-[11px] font-medium text-[#00559A]">
-                      <CheckCircle2 className="size-3" /> Sudah Diajukan
+                    <span className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#E9F3FC] text-[13px] font-semibold text-[#00559A]">
+                      <CheckCircle2 className="size-4" aria-hidden="true" /> Sudah Diajukan
                     </span>
                   ) : (
                     <Button
                       onClick={() => openApply(topic)}
                       disabled={full}
-                      className="h-8 w-full rounded-md bg-[#00559A] text-[11px] font-medium text-white hover:bg-[#00457D] disabled:opacity-50"
+                      className="min-h-[42px] w-full rounded-full bg-[#00559A] text-[13px] font-semibold text-white hover:bg-[#006EC4] disabled:opacity-50"
                     >
-                      <Send className="size-3" /> {full ? 'Kuota Penuh' : 'Ajukan Minat'}
+                      <Send className="size-4" aria-hidden="true" /> {full ? 'Kuota Penuh' : 'Ajukan Minat'}
                     </Button>
                   )}
                 </div>
@@ -199,7 +199,7 @@ export function MahasiswaTopicsPage() {
       )}
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-[24px] sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="text-base">Ajukan Minat Bimbingan</DialogTitle>
             <DialogDescription className="text-xs">
@@ -237,14 +237,14 @@ export function MahasiswaTopicsPage() {
             <Button
               variant="outline"
               onClick={() => setSelected(null)}
-              className="h-9 rounded-md text-xs"
+              className="min-h-[40px] rounded-full px-5 text-[13px] font-semibold"
             >
               Batal
             </Button>
             <Button
               onClick={() => void apply()}
               disabled={saving}
-              className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+              className="min-h-[40px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
             >
               <Send className="size-3.5" /> {saving ? 'Mengirim…' : 'Kirim Pengajuan'}
             </Button>

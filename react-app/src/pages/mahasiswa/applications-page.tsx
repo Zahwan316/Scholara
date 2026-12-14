@@ -58,7 +58,7 @@ export function MahasiswaApplicationsPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Bimbingan Skripsi"
         title="Status Pengajuan"
@@ -66,14 +66,14 @@ export function MahasiswaApplicationsPage() {
         actions={
           <Link
             to="/mahasiswa-area/topik"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white "
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
           >
-            <Search className="size-3.5" /> Cari Topik Baru
+            <Search className="size-4" aria-hidden="true" /> Cari Topik Baru
           </Link>
         }
       />
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#DDE2EB] bg-white p-2 shadow-none">
+      <div className="flex flex-wrap items-center gap-2 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-2.5 shadow-sm">
         {[
           { key: 'all', label: 'Semua', count: counts.all },
           { key: 'menunggu', label: 'Menunggu', count: counts.menunggu },
@@ -86,17 +86,17 @@ export function MahasiswaApplicationsPage() {
             type="button"
             onClick={() => setFilter(item.key)}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
+              'inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[12px] font-semibold transition-colors',
               filter === item.key
-                ? 'bg-[#E9F3FC] text-[#00559A]'
-                : 'text-[#414752] hover:bg-[#F5F5F2]',
+                ? 'bg-[#00559A] text-white'
+                : 'text-[#414752] hover:bg-[#F2F3FB]',
             )}
           >
             {item.label}
             <span
               className={cn(
-                'rounded-md px-1.5 text-[10px] font-bold',
-                filter === item.key ? 'bg-white text-[#00559A]' : 'bg-[#F2F1EE] text-[#414752]',
+                'rounded-full px-2 py-0.5 text-[11px] font-semibold',
+                filter === item.key ? 'bg-white/20 text-white' : 'bg-[#F2F3FB] text-[#414752]',
               )}
             >
               {item.count}

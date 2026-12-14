@@ -56,14 +56,17 @@ export function AdminDashboardPage() {
   const queue = data?.sync_queue
 
   return (
-    <div className="space-y-4">
-      <DashboardGreeting />
-      <div className="flex flex-wrap gap-2">
-        <SyncAllButton label="Sinkronkan SINTA" />
-        <QuickAction icon={Plus} label="Tambah Dosen" to="/admin/dosen?new=1" />
-        <QuickAction icon={Download} label="Ekspor Akreditasi" onClick={() => void exportReport()} />
-        <QuickAction icon={Newspaper} label="Kelola Berita" to="/admin/berita" />
-      </div>
+    <div className="space-y-6">
+      <DashboardGreeting
+        actions={
+          <>
+            <SyncAllButton label="Sinkronkan SINTA" />
+            <QuickAction icon={Plus} label="Tambah Dosen" to="/admin/dosen?new=1" />
+            <QuickAction icon={Download} label="Ekspor Akreditasi" onClick={() => void exportReport()} />
+            <QuickAction icon={Newspaper} label="Kelola Berita" to="/admin/berita" />
+          </>
+        }
+      />
 
       {isLoading || !data || !overview ? (
         <div className="grid gap-3 lg:grid-cols-2">

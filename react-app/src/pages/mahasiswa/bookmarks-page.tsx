@@ -33,7 +33,7 @@ export function MahasiswaBookmarksPage() {
   const rows = data?.data ?? []
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Rujukan Pribadi"
         title="Dosen Rujukan"
@@ -41,9 +41,9 @@ export function MahasiswaBookmarksPage() {
         actions={
           <Link
             to="/dosen"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white "
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
           >
-            <BookOpen className="size-3.5" /> Jelajahi Direktori
+            <BookOpen className="size-4" aria-hidden="true" /> Jelajahi Direktori
           </Link>
         }
       />
@@ -89,10 +89,10 @@ export function MahasiswaBookmarksPage() {
                   <button
                     type="button"
                     onClick={() => void remove(bookmark)}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#C1C7D4]/70 text-[#BA1A1A] transition-colors hover:bg-[#FFDAD6]/40"
                     aria-label="Hapus dari rujukan"
                   >
-                    <Trash2 className="size-3" />
+                    <Trash2 className="size-3.5" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -111,9 +111,9 @@ export function MahasiswaBookmarksPage() {
                 <div className="mt-auto flex items-center gap-2 pt-3">
                   <Link
                     to={`/dosen/${lecturer.id}`}
-                    className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#E9F3FC] text-[10.5px] font-medium text-[#00559A] hover:bg-[#E3EFE9]"
+                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E9F3FC] text-[12px] font-semibold text-[#00559A] transition-colors hover:bg-[#D6E8F8]"
                   >
-                    Lihat Profil <ExternalLink className="size-3" />
+                    Lihat Profil <ExternalLink className="size-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </BentoCard>
@@ -128,9 +128,9 @@ export function MahasiswaBookmarksPage() {
           action={
             <Link
               to="/dosen"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-[11px] font-medium text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
             >
-              <BookOpen className="size-3" /> Buka Direktori
+              <BookOpen className="size-4" aria-hidden="true" /> Buka Direktori
             </Link>
           }
         />

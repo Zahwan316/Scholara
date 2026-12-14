@@ -141,7 +141,7 @@ export function AdminResearchesPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Portofolio Riset"
         title="Penelitian & Abdimas"
@@ -149,14 +149,14 @@ export function AdminResearchesPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+            className="min-h-[42px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
           >
-            <Plus className="size-3.5" /> Tambah Data
+            <Plus className="size-4" aria-hidden="true" /> Tambah Data
           </Button>
         }
       />
 
-      <div className="flex flex-col gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -174,8 +174,8 @@ export function AdminResearchesPage() {
             ]}
           />
         </div>
-        <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F8F9FF] px-3 text-[11px] font-semibold text-[#414752]">
-          <LibraryBig className="size-3.5" /> {filtered.length} data
+        <span className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#E9F3FC] px-4 text-[12px] font-semibold text-[#00559A]">
+          <LibraryBig className="size-3.5" aria-hidden="true" /> {filtered.length} data
         </span>
       </div>
 
@@ -238,18 +238,18 @@ export function AdminResearchesPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(research)}
-                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:text-[#00559A]"
+                            className="flex size-9 items-center justify-center rounded-full border border-[#C1C7D4]/70 text-[#181C21] transition-colors hover:bg-[#E9F3FC] hover:text-[#00559A]"
                             aria-label="Ubah data"
                           >
-                            <Pencil className="size-3" />
+                            <Pencil className="size-3.5" aria-hidden="true" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setDeleting(research)}
-                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                            className="flex size-9 items-center justify-center rounded-full border border-[#C1C7D4]/70 text-[#BA1A1A] transition-colors hover:border-[#BA1A1A]/40 hover:bg-[#FFDAD6]/40"
                             aria-label="Hapus data"
                           >
-                            <Trash2 className="size-3" />
+                            <Trash2 className="size-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </TableCell>
@@ -272,7 +272,7 @@ export function AdminResearchesPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="rounded-lg sm:max-w-lg">
+        <DialogContent className="rounded-[24px] sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah Data Riset' : 'Tambah Penelitian / Abdimas'}
@@ -345,14 +345,14 @@ export function AdminResearchesPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-md text-xs"
+                className="min-h-[40px] rounded-full px-5 text-[13px] font-semibold"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+                className="min-h-[40px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Tambah Data'}
               </Button>

@@ -107,7 +107,7 @@ export function DosenProfilePage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Profil Akademik"
         title="Profil & ID Eksternal"
@@ -185,7 +185,7 @@ export function DosenProfilePage() {
                 <TextArea
                   value={form.education}
                   onChange={(event) => update('education', event.target.value)}
-                  placeholder={'S3 Ilmu Komputer — Institut Teknologi Bandung (2016)\nS2 Ilmu Komputer — Universitas Indonesia (2009)'}
+                  placeholder={'S3 Ilmu Komputer - Institut Teknologi Bandung (2016)\nS2 Ilmu Komputer - Universitas Indonesia (2009)'}
                 />
               </Field>
 
@@ -217,9 +217,9 @@ export function DosenProfilePage() {
                 <Button
                   type="submit"
                   disabled={saving}
-                  className="h-9 rounded-md bg-[#00559A] px-5 text-xs font-medium text-white hover:bg-[#00457D]"
+                  className="min-h-[42px] rounded-full bg-[#00559A] px-6 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
                 >
-                  <Save className="size-3.5" /> {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
+                  <Save className="size-4" aria-hidden="true" /> {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
                 </Button>
               </div>
             </div>
@@ -259,7 +259,7 @@ export function DosenProfilePage() {
             <div className="mt-4 space-y-2">
               {lecturer.sinta_id ? (
                 <a
-                  href={`https://sinta.kemdikbud.go.id/authors/profile/${lecturer.sinta_id}`}
+                  href={`https://sinta.kemdiktisaintek.go.id/authors/profile/${lecturer.sinta_id}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-between rounded-xl border border-[#DDE2EB] px-3 py-2 text-[10.5px] font-semibold text-[#00559A] hover:bg-[#F2F3FB]"

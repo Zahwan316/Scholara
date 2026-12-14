@@ -106,23 +106,23 @@ export function AdminSyncPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Integrasi Data Eksternal"
         title="Sinkronisasi SINTA & Google Scholar"
         subtitle="Tarik publikasi dan metrik terbaru. Halaman publik tetap membaca cache lokal."
         actions={
           <>
-            <div className="flex items-center gap-1 rounded-md border border-[#DDE2EB] bg-white p-0.5">
+            <div className="flex items-center gap-1 rounded-full border border-[#C1C7D4]/50 bg-white p-1">
               {(['both', 'sinta', 'scholar'] as const).map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setSource(item)}
                   className={cn(
-                    'rounded-md px-3 py-1.5 text-[11px] font-semibold capitalize',
+                    'min-h-[36px] rounded-full px-3.5 text-[12px] font-semibold capitalize transition-colors',
                     source === item
-                      ? 'bg-[#E9F3FC] text-[#00559A]'
+                      ? 'bg-[#00559A] text-white'
                       : 'text-[#414752] hover:text-[#00559A]',
                   )}
                 >
@@ -133,9 +133,9 @@ export function AdminSyncPage() {
             <Button
               onClick={() => void runAll()}
               disabled={runningAll}
-              className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
+              className="min-h-[42px] rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
             >
-              <RefreshCw className={cn('size-3.5', runningAll && 'animate-spin')} />
+              <RefreshCw className={cn('size-4', runningAll && 'animate-spin')} aria-hidden="true" />
               {runningAll ? 'Menyinkronkan…' : 'Sync Semua Dosen'}
             </Button>
           </>
