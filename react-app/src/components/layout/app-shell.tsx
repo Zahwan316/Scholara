@@ -31,7 +31,7 @@ import {
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
-import { firstName, initials, roleLabels } from '@/lib/format'
+import { firstName, roleLabels } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { Role } from '@/lib/types'
 
@@ -114,9 +114,9 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             type="button"
             className="flex w-full items-center gap-3 rounded-xl border border-[#DDE2EB] bg-[#F8F9FF] p-3 text-left transition-colors hover:bg-[#F2F3FB]"
           >
-            <Avatar className="size-9 shrink-0 bg-[#00559A]">
-              <AvatarFallback className="bg-[#00559A] text-xs font-semibold text-white">
-                {initials(displayName)}
+            <Avatar className="size-9 shrink-0 border border-[#00559A]/15 bg-[#E9F3FC]">
+              <AvatarFallback className="bg-[#E9F3FC] p-0">
+                <img src="/user.svg" alt="" width={96} height={96} className="size-full object-cover" />
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0 flex-1">
@@ -231,7 +231,7 @@ export function AppShell() {
     ) ?? nav?.primary[0]
 
   return (
-    <div className="min-h-screen bg-[#F8F9FF]">
+    <div className="min-h-[100dvh] bg-[#F8F9FF]">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] border-r border-[#DDE2EB] bg-white px-4 py-5 lg:flex lg:flex-col">
         <SidebarBody />
       </aside>

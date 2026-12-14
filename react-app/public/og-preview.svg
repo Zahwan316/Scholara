@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BFE8FF"/>
+      <stop offset="0.55" stop-color="#E6F5FF"/>
+      <stop offset="1" stop-color="#F8F9FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect x="72" y="72" width="1056" height="486" rx="32" fill="#FFFFFF" stroke="#C1C7D4" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="128" y="132" width="64" height="64" rx="16" fill="#00559A"/>
+  <path d="M144 160l16-8 16 8-16 8-16-8zm4 6v10c0 3.5 5.4 6 12 6s12-2.5 12-6v-10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="212" y="160" fill="#181C21" font-family="sans-serif" font-size="28" font-weight="800">cs.upi.edu · Scholara</text>
+  <text x="212" y="190" fill="#476082" font-family="sans-serif" font-size="16" font-weight="600">Departemen Pendidikan Ilmu Komputer FPMIPA UPI</text>
+  <text x="128" y="286" fill="#181C21" font-family="sans-serif" font-size="48" font-weight="800">Portal Profil Akademik,</text>
+  <text x="128" y="348" fill="#181C21" font-family="sans-serif" font-size="48" font-weight="800">Riset, dan Publikasi Dosen.</text>
+  <text x="128" y="408" fill="#414752" font-family="sans-serif" font-size="22" font-weight="400">Integrasi data SINTA, Google Scholar, KBK, dan topik skripsi mahasiswa.</text>
+  <rect x="128" y="458" width="196" height="48" rx="24" fill="#E8F7F0"/>
+  <text x="152" y="488" fill="#15803D" font-family="sans-serif" font-size="16" font-weight="700">S1 Ilmu Komputer</text>
+  <rect x="340" y="458" width="262" height="48" rx="24" fill="#E9F3FC"/>
+  <text x="364" y="488" fill="#00559A" font-family="sans-serif" font-size="16" font-weight="700">S1 Pendidikan Ilmu Komputer</text>
+  <rect x="618" y="458" width="266" height="48" rx="24" fill="#EFEBF9"/>
+  <text x="642" y="488" fill="#4B3B78" font-family="sans-serif" font-size="16" font-weight="700">S2 Pendidikan Ilmu Komputer</text>
+</svg>
