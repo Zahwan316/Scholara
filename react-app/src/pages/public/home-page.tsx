@@ -39,19 +39,19 @@ export function HomePage() {
   const totals = stats?.totals
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <section className="border-b border-[#DDE2EB] pt-12 pb-10 sm:pt-16 sm:pb-12">
-        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.9fr] lg:items-end">
+    <div className="bg-[#F8F9FF]">
+      <section className="border-b border-[#DDE2EB] bg-gradient-to-b from-[#E6F5FF] to-[#F8F9FF]">
+        <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-6 pt-10 pb-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:pt-14">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#5C6573] uppercase">
-              Program Studi Ilmu Komputer · FPMIPA UPI
+            <p className="inline-flex items-center rounded-full border border-[#B9CCE2] bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-[#00559A]">
+              Departemen Pendidikan Ilmu Komputer · FPMIPA UPI
             </p>
-            <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-heading)] text-[34px] leading-[1.12] font-semibold tracking-tight text-[#181C21] sm:text-[48px]">
-              Direktori akademik, riset, dan publikasi dosen.
+            <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-display)] text-[34px] leading-[1.08] font-extrabold tracking-tight text-[#181C21] sm:text-[48px]">
+              Profil akademik, riset, dan publikasi dosen.
             </h1>
-            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[#414752]">
-              Temukan profil dosen, rekam jejak publikasi, serta topik skripsi yang tersedia.
-              Data metrik diperbarui secara berkala dari SINTA dan Google Scholar.
+            <p className="mt-4 max-w-2xl text-[16px] leading-[26px] text-[#414752]">
+              Temukan profil dosen, rekam jejak publikasi, kelompok bidang keahlian, dan topik skripsi.
+              Metrik ditampilkan dari cache sinkronisasi SINTA dan Google Scholar.
             </p>
 
             <form
@@ -62,32 +62,30 @@ export function HomePage() {
               }}
             >
               <label className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#5C6573]" />
+                <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[#5C6573]" />
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Cari nama dosen, bidang keahlian, atau judul publikasi…"
-                  className="h-11 w-full rounded-md border border-[#C1C7D4] bg-white pl-10 pr-3 text-sm text-[#181C21] outline-none transition-colors placeholder:text-[#A8A8A3] focus:border-[#00559A] focus:ring-2 focus:ring-[#00559A]/10"
+                  placeholder="Cari nama dosen, bidang keahlian, atau publikasi..."
+                  className="h-12 w-full rounded-full border border-[#C1C7D4]/60 bg-white pl-11 pr-4 text-[14px] text-[#181C21] shadow-sm outline-none transition-colors placeholder:text-[#7A8594] focus:border-[#00559A] focus:ring-2 focus:ring-[#00559A]/10"
                 />
               </label>
               <button
                 type="submit"
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-md bg-[#00559A] px-5 text-sm font-medium text-white transition-colors hover:bg-[#00457D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00559A]/30"
+                className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-[#00559A] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#006EC4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00559A]/30"
               >
                 Cari Dosen
               </button>
             </form>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-medium text-[#5C6573]">Kelompok keahlian:</span>
-              <Link to="/dosen" className="rounded-md border border-[#DDE2EB] bg-[#F2F3FB] px-2.5 py-1 text-[11px] font-medium text-[#00559A] hover:bg-[#E9F3FC]">
-                Semua
-              </Link>
-              {kbks?.data.map((kbk) => (
+              <span className="text-[12px] font-medium text-[#5C6573]">Kelompok keahlian:</span>
+              <Link to="/dosen" className="rounded-full bg-[#E9F3FC] px-3 py-1.5 text-[12px] font-semibold text-[#00559A] hover:bg-[#DDEDF9]">Semua</Link>
+              {kbks?.data.slice(0, 4).map((kbk) => (
                 <Link
                   key={kbk.id}
                   to={`/dosen?kbk=${kbk.id}`}
-                  className="rounded-md border border-[#DDE2EB] bg-white px-2.5 py-1 text-[11px] font-medium text-[#414752] transition-colors hover:border-[#9BB6D6] hover:text-[#00559A]"
+                  className="rounded-full border border-[#DDE2EB] bg-white px-3 py-1.5 text-[12px] font-medium text-[#414752] transition-colors hover:border-[#9BB6D6] hover:text-[#00559A]"
                 >
                   {kbk.name}
                 </Link>
@@ -95,62 +93,38 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DDE2EB] bg-white p-5 sm:p-6">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#5C6573] uppercase">Sekilas program studi</p>
+          <div className="rounded-[24px] border border-[#DDE2EB] bg-white p-6 shadow-sm">
+            <p className="font-[family-name:var(--font-display)] text-[14px] font-bold text-[#181C21]">Ringkasan departemen</p>
             <dl className="mt-4 grid grid-cols-2 gap-4">
-              <div>
-                <dt className="text-[11px] text-[#5C6573]">Dosen aktif</dt>
-                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.lecturers)}</dd>
+              <div className="rounded-xl bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] text-[#5C6573]">Dosen aktif</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[28px] font-extrabold text-[#181C21]">{formatNumber(totals?.lecturers)}</dd>
               </div>
-              <div>
-                <dt className="text-[11px] text-[#5C6573]">Publikasi terindeks</dt>
-                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.publications)}</dd>
+              <div className="rounded-xl bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] text-[#5C6573]">Publikasi terindeks</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[28px] font-extrabold text-[#181C21]">{formatNumber(totals?.publications)}</dd>
               </div>
-              <div>
-                <dt className="text-[11px] text-[#5C6573]">Total sitasi</dt>
-                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.citations)}</dd>
+              <div className="rounded-xl bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] text-[#5C6573]">Total sitasi</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[28px] font-extrabold text-[#181C21]">{formatNumber(totals?.citations)}</dd>
               </div>
-              <div>
-                <dt className="text-[11px] text-[#5C6573]">Rata-rata SINTA</dt>
-                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.avg_sinta_overall)}</dd>
+              <div className="rounded-xl bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] text-[#5C6573]">Rata-rata skor SINTA</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[28px] font-extrabold text-[#181C21]">{formatNumber(totals?.avg_sinta_overall)}</dd>
               </div>
             </dl>
-            <p className="mt-4 border-t border-[#E6E8EF] pt-3 text-[11px] leading-5 text-[#6B7280]">
-              Sumber metrik: cache lokal sinkronisasi SINTA & Google Scholar.
-            </p>
+            <p className="mt-4 text-[12px] leading-5 text-[#5C6573]">Sumber metrik: cache lokal sinkronisasi SINTA & Google Scholar.</p>
           </div>
         </div>
       </section>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard
-          icon={Users}
-          tone="indigo"
-          label="Total Dosen Aktif"
-          value={formatNumber(totals?.lecturers)}
-          note="Terdaftar di prodi"
-        />
-        <StatCard
-          icon={BookOpen}
-          tone="teal"
-          label="Publikasi Terindeks"
-          value={formatNumber(totals?.publications)}
-          note={`${totals?.scopus ?? 0} publikasi Scopus`}
-        />
-        <StatCard
-          icon={Quote}
-          tone="amber"
-          label="Total Sitasi"
-          value={formatNumber(totals?.citations)}
-          note="Akumulasi SINTA & Scholar"
-        />
-        <StatCard
-          icon={TrendingUp}
-          tone="violet"
-          label="Rata-rata SINTA"
-          value={formatNumber(totals?.avg_sinta_overall)}
-          note={`3 tahun: ${formatNumber(totals?.avg_sinta_3yr)}`}
-        />
+      <section className="mx-auto w-full max-w-[1200px] px-6 py-10">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <StatCard icon={Users} label="Dosen aktif" value={formatNumber(totals?.lecturers)} note="Terdaftar di departemen" />
+          <StatCard icon={BookOpen} label="Publikasi terindeks" value={formatNumber(totals?.publications)} note={`${totals?.scopus ?? 0} publikasi Scopus`} />
+          <StatCard icon={Quote} label="Total sitasi" value={formatNumber(totals?.citations)} note="Akumulasi cache SINTA & Scholar" />
+          <StatCard icon={TrendingUp} label="Rata-rata SINTA" value={formatNumber(totals?.avg_sinta_overall)} note={`Rata-rata 3 tahun: ${formatNumber(totals?.avg_sinta_3yr)}`} />
+        </div>
       </section>
 
       <section className="mt-10 grid gap-6 lg:grid-cols-[1.55fr_1fr]">
@@ -352,31 +326,23 @@ function StatCard({
   label,
   value,
   note,
-  tone,
 }: {
   icon: typeof Users
   label: string
   value: string
   note: string
-  tone: 'indigo' | 'teal' | 'amber' | 'violet'
 }) {
-  const tones = {
-    indigo: 'bg-[#E9F3FC] text-[#00559A]',
-    teal: 'bg-[#E9F3FC] text-[#006EC4]',
-    amber: 'bg-[#FEF3C7] text-[#B45309]',
-    violet: 'bg-[#F3E8FF] text-[#7E22CE]',
-  }
   return (
-    <BentoCard className="p-3.5" hover>
-      <div className="flex items-center justify-between">
-        <p className="text-[10px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
-        <span className={`flex size-7 items-center justify-center rounded-lg ${tones[tone]}`}>
-          <Icon className="size-3.5" />
+    <div className="rounded-xl border border-[#DDE2EB] bg-white p-4">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[12px] font-semibold text-[#414752]">{label}</p>
+        <span className="flex size-8 items-center justify-center rounded-lg bg-[#E9F3FC] text-[#00559A]">
+          <Icon className="size-4" />
         </span>
       </div>
-      <p className="mt-2 text-[22px] font-semibold tracking-tight text-[#181C21]">{value}</p>
-      <p className="mt-0.5 text-[10px] text-[#5C6573]">{note}</p>
-    </BentoCard>
+      <p className="mt-3 font-[family-name:var(--font-display)] text-[28px] font-extrabold tracking-tight text-[#181C21]">{value}</p>
+      <p className="mt-1 text-[12px] leading-5 text-[#5C6573]">{note}</p>
+    </div>
   )
 }
 
