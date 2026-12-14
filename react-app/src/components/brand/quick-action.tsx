@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
 const base =
-  'inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3.5 text-xs font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full px-4 text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60'
 
 export function QuickAction({
   icon: Icon,
@@ -27,10 +27,10 @@ export function QuickAction({
 }) {
   const classes = cn(
     base,
-    variant === 'gradient' && 'bg-[#00559A] text-white hover:bg-[#00457D]',
+    variant === 'gradient' && 'bg-[#00559A] text-white hover:bg-[#006EC4]',
     variant === 'outline' &&
-      'border border-[#C1C7D4] bg-white text-[#2E3440] hover:bg-[#F2F3FB] hover:text-[#00559A]',
-    variant === 'soft' && 'bg-[#F2F1EE] text-[#2E3440] hover:bg-[#E6E8EF]',
+      'border border-[#C1C7D4]/70 bg-white text-[#181C21] hover:bg-[#E9F3FC] hover:text-[#00559A]',
+    variant === 'soft' && 'bg-[#F2F3FB] text-[#181C21] hover:bg-[#ECEEF5]',
     className,
   )
 

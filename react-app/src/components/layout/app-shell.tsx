@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   BookMarked,
@@ -99,7 +99,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           </span>
           <span className="leading-tight">
             <span className="block font-[family-name:var(--font-display)] text-[15px] font-extrabold tracking-tight text-[#181C21]">
-              cs.upi.edu
+              Scholara
             </span>
             <span className="block text-[10px] font-semibold tracking-[0.08em] text-[#5C6573] uppercase">
               {roleLabels[user.role]}
@@ -123,8 +123,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
               <p className="truncate text-[13px] font-semibold text-[#181C21]">{displayName}</p>
               <p className="truncate text-[11px] text-[#5C6573]">{secondaryLabel}</p>
             </div>
-            <span className="flex items-center gap-1 rounded-full bg-[#E8F7F0] px-2 py-0.5 text-[10px] font-semibold text-[#15803D]">
-              <span className="size-1.5 rounded-full bg-[#15803D]" /> Aktif
+            <span className="rounded-full bg-[#E8F7F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#15803D]">
+              Aktif
             </span>
           </button>
         </DropdownMenuTrigger>
@@ -154,7 +154,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 rounded-full px-3 py-2.5 text-[13px] font-medium transition-colors',
+                'flex min-h-[44px] items-center gap-3 rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors duration-150',
                 isActive
                   ? 'bg-[#E9F3FC] font-semibold text-[#00559A]'
                   : 'text-[#414752] hover:bg-[#F2F3FB] hover:text-[#181C21]',
@@ -248,10 +248,10 @@ export function AppShell() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex size-9 items-center justify-center rounded-full border border-[#C1C7D4]/60 bg-white text-[#414752] lg:hidden"
-            aria-label="Buka menu"
+            className="flex size-11 items-center justify-center rounded-full border border-[#C1C7D4]/60 bg-white text-[#181C21] lg:hidden"
+            aria-label="Buka menu navigasi"
           >
-            <Menu className="size-4" />
+            <Menu className="size-5" aria-hidden="true" />
           </button>
           <div className="min-w-0 flex-1">
             <p className="truncate font-[family-name:var(--font-display)] text-[15px] font-bold tracking-tight text-[#181C21]">
@@ -261,13 +261,13 @@ export function AppShell() {
           </div>
           <Link
             to="/"
-            className="hidden items-center gap-2 rounded-full border border-[#C1C7D4]/60 bg-white px-3 py-2 text-[12px] font-medium text-[#414752] hover:bg-[#F2F3FB] sm:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-full border border-[#C1C7D4]/60 bg-white px-4 py-2 text-[12px] font-semibold text-[#414752] transition-colors hover:bg-[#F2F3FB] hover:text-[#00559A] sm:inline-flex"
           >
-            <Search className="size-3.5" /> Halaman publik
+            <Search className="size-3.5" aria-hidden="true" /> Halaman publik
           </Link>
         </div>
 
-        <main className="min-w-0 p-4 sm:p-6">
+        <main className="min-w-0 p-5 sm:p-7 lg:p-8">
           <div className="mx-auto max-w-[1400px]">
             <Outlet />
           </div>
@@ -278,17 +278,20 @@ export function AppShell() {
 }
 
 
-export function DashboardGreeting() {
+export function DashboardGreeting({ actions }: { actions?: ReactNode }) {
   const { user } = useAuth()
   if (!user) return null
   const name = user.role === 'dosen' && user.lecturer ? user.lecturer.display_name : user.name
   return (
-    <div className="mb-6">
-      <p className="text-[12px] font-semibold tracking-[0.12em] text-[#5C6573] uppercase">Portal Akademik</p>
-      <h1 className="mt-2 font-[family-name:var(--font-display)] text-[28px] font-extrabold tracking-tight text-[#181C21] sm:text-[36px]">
-        Selamat datang, {firstName(name)}.
-      </h1>
-      <p className="mt-2 text-[14px] text-[#414752]">Kelola data akademik, publikasi, dan aktivitas riset dari satu tempat.</p>
+    <div className="flex flex-col gap-4 rounded-[24px] border border-[#C1C7D4]/40 bg-gradient-to-b from-[#E6F5FF]/75 to-white p-5 sm:p-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p className="text-[12px] font-semibold tracking-[0.04em] text-[#00559A]">Portal Akademik</p>
+        <h1 className="mt-1.5 font-[family-name:var(--font-display)] text-[26px] font-extrabold tracking-tight text-[#181C21] sm:text-[32px]">
+          Selamat datang, {firstName(name)}.
+        </h1>
+        <p className="mt-1.5 text-[14px] text-[#414752]">Kelola data akademik, publikasi, dan aktivitas riset dari satu tempat.</p>
+      </div>
+      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
   )
 }

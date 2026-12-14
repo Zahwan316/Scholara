@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router-dom'
 import { BookOpen, ExternalLink, Filter, Quote, SearchX } from 'lucide-react'
-import { PageHeader } from '@/components/brand/page-header'
 import { EmptyState, ErrorState, LoadingRows } from '@/components/brand/states'
 import { SourceBadge } from '@/components/brand/status-pill'
 import { SelectInput } from '@/components/app/form'
@@ -51,24 +50,26 @@ export function PublicationsPage() {
     : Array.from({ length: 7 }, (_, index) => new Date().getFullYear() - index)
 
   return (
-    <div className="py-8">
-      <PageHeader
-        eyebrow="Repositori Ilmiah"
-        title="Publikasi Dosen"
-        subtitle="Kumpulan karya ilmiah terindeks SINTA, Google Scholar, dan Scopus."
-      />
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[260px_1fr] lg:items-start">
-        <aside className="rounded-lg border border-[#DDE2EB] bg-white p-4 lg:sticky lg:top-24">
-          <p className="text-[11px] font-semibold tracking-[0.12em] text-[#5C6573] uppercase">Filter</p>
+    <div className="bg-[#F8F9FF]">
+      <section className="border-b border-[#DDE2EB] bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
+        <div className="mx-auto max-w-[1200px] px-6 py-10">
+          <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5C6573] uppercase">Katalog</p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-[36px] font-extrabold tracking-tight text-[#181C21] sm:text-[44px]">Publikasi Ilmiah</h1>
+          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#414752]">Kumpulan karya ilmiah terindeks SINTA, Google Scholar, dan Scopus.</p>
+        </div>
+      </section>
+      <div className="mx-auto max-w-[1200px] px-6 py-8">
+      <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:items-start">
+        <aside className="rounded-[24px] border border-[#C1C7D4]/40 bg-white p-5 lg:sticky lg:top-24">
+          <p className="text-[12px] font-semibold text-[#00559A]">Filter Publikasi</p>
           <div className="mt-4 space-y-4">
-            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">Pencarian</p><SearchBar value={search} onChange={(value) => { setSearch(value); updateParam('search', value) }} placeholder="Judul atau jurnal…" /></div>
-            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">Tahun</p><SelectInput value={year || 'all'} onValueChange={(value) => updateParam('year', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua tahun' }, ...years.map((item) => ({ value: String(item), label: String(item) }))]} /></div>
-            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">KBK</p><SelectInput value={kbkId || 'all'} onValueChange={(value) => updateParam('kbk', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua KBK' }, ...(kbks?.data.map((kbk) => ({ value: String(kbk.id), label: kbk.name })) ?? [])]} /></div>
-            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">Sumber</p><SelectInput value={source || 'all'} onValueChange={(value) => updateParam('source', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua sumber' }, { value: 'sinta', label: 'SINTA' }, { value: 'scholar', label: 'Google Scholar' }, { value: 'manual', label: 'Input manual' }]} /></div>
-            <div className="border-t border-[#E6E8EF] pt-3">
-              <p className="mb-2 inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.12em] text-[#5C6573] uppercase"><Filter className="size-3" /> Penanda</p>
-              <div className="flex flex-wrap gap-1.5">
+            <div><p className="mb-1.5 text-xs font-semibold text-[#181C21]">Pencarian</p><SearchBar value={search} onChange={(value) => { setSearch(value); updateParam('search', value) }} placeholder="Judul atau jurnal…" /></div>
+            <div><p className="mb-1.5 text-xs font-semibold text-[#181C21]">Tahun</p><SelectInput value={year || 'all'} onValueChange={(value) => updateParam('year', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua tahun' }, ...years.map((item) => ({ value: String(item), label: String(item) }))]} /></div>
+            <div><p className="mb-1.5 text-xs font-semibold text-[#181C21]">KBK</p><SelectInput value={kbkId || 'all'} onValueChange={(value) => updateParam('kbk', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua KBK' }, ...(kbks?.data.map((kbk) => ({ value: String(kbk.id), label: kbk.name })) ?? [])]} /></div>
+            <div><p className="mb-1.5 text-xs font-semibold text-[#181C21]">Sumber</p><SelectInput value={source || 'all'} onValueChange={(value) => updateParam('source', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua sumber' }, { value: 'sinta', label: 'SINTA' }, { value: 'scholar', label: 'Google Scholar' }, { value: 'manual', label: 'Input manual' }]} /></div>
+            <div className="border-t border-[#ECEEF5] pt-4">
+              <p className="mb-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#414752]"><Filter className="size-3.5" aria-hidden="true" /> Penanda</p>
+              <div className="flex flex-wrap gap-2">
                 <ToggleChip active={scopus} onClick={() => updateParam('scopus', scopus ? '' : '1')}>Scopus</ToggleChip>
                 <ToggleChip active={featured} onClick={() => updateParam('featured', featured ? '' : '1')}>Unggulan</ToggleChip>
               </div>
@@ -77,46 +78,46 @@ export function PublicationsPage() {
         </aside>
         <div>
 
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-sm text-[#414752]"><span className="font-medium text-[#181C21]">{formatNumber(data?.meta.total ?? 0)}</span> karya ditemukan</p>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <p className="text-[14px] text-[#414752]"><span className="font-semibold text-[#181C21]">{formatNumber(data?.meta.total ?? 0)}</span> karya ditemukan</p>
           </div>
           {isError ? (
           <ErrorState message={(error as Error)?.message} onRetry={() => void refetch()} />
         ) : isLoading ? (
-          <div className="bento-card p-4"><LoadingRows count={6} /></div>
+          <div className="bento-card p-5"><LoadingRows count={6} /></div>
         ) : data?.data.length ? (
-          <div className="overflow-hidden rounded-lg border border-[#DDE2EB] bg-white">
+          <div className="space-y-3">
             {data.data.map((publication) => (
               <article
                 key={publication.id}
-                className="bento-card bento-card-hover flex flex-col gap-3 p-4 sm:flex-row sm:items-start"
+                className="bento-card bento-card-hover flex flex-col gap-4 p-5 sm:flex-row sm:items-start"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#E9F3FC] text-[#00559A]">
-                  <BookOpen className="size-4" />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#E9F3FC] text-[#00559A]">
+                  <BookOpen className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <SourceBadge source={publication.source} />
-                    <span className="text-[10px] font-semibold text-[#5C6573]">
+                    <span className="font-[family-name:var(--font-mono)] text-[11px] font-medium text-[#414752]">
                       {publication.year}
                     </span>
                     {publication.sinta_tier ? (
-                      <span className="rounded-md bg-[#E9F3FC] px-2 py-0.5 text-[9px] font-medium text-[#00559A]">
+                      <span className="rounded-full bg-[#E9F3FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#00559A]">
                         SINTA {publication.sinta_tier}
                       </span>
                     ) : null}
                     {publication.is_scopus ? (
-                      <span className="rounded-md bg-[#E0F2FE] px-2 py-0.5 text-[9px] font-bold text-[#0369A1]">
-                        SCOPUS
+                      <span className="rounded-full bg-[#E8F7F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#15803D]">
+                        Scopus
                       </span>
                     ) : null}
                     {publication.is_featured ? (
-                      <span className="rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[9px] font-bold text-[#92400E]">
-                        UNGGULAN
+                      <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309]">
+                        Unggulan
                       </span>
                     ) : null}
                   </div>
-                  <h3 className="mt-1.5 text-[13px] leading-snug font-semibold text-[#181C21]">
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-[15px] leading-snug font-bold text-[#181C21]">
                     {publication.link ? (
                       <a
                         href={publication.link}
@@ -171,6 +172,7 @@ export function PublicationsPage() {
         )}
         </div>
       </div>
+      </div>
     </div>
   )
 }
@@ -187,12 +189,13 @@ function ToggleChip({
   return (
     <button
       type="button"
+      aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'rounded-md px-2.5 py-1 text-[10px] font-semibold transition-colors',
+        'inline-flex min-h-[40px] items-center rounded-full px-4 text-[12px] font-semibold transition-colors',
         active
-          ? 'bg-[#E9F3FC] text-[#00559A]'
-          : 'border border-[#DDE2EB] bg-white text-[#414752] hover:text-[#00559A]',
+          ? 'bg-[#00559A] text-white'
+          : 'border border-[#C1C7D4]/60 bg-white text-[#414752] hover:bg-[#E9F3FC] hover:text-[#00559A]',
       )}
     >
       {children}

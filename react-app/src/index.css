@@ -128,6 +128,37 @@
     }
     .grid > * { min-width: 0; }
     ::selection { background: #D6E8F8; color: #003F73; }
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]),
+    [role="switch"]:not([aria-disabled="true"]) {
+        cursor: pointer;
+    }
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+    :focus-visible {
+        outline: 2px solid #00559A;
+        outline-offset: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 @layer utilities {
@@ -138,13 +169,12 @@
     }
 
     .bento-card {
-        @apply rounded-xl border border-[#DDE2EB] bg-white;
+        @apply rounded-[24px] border border-[#C1C7D4]/40 bg-white;
         box-shadow: 0 1px 2px rgba(24, 28, 33, 0.04);
     }
-    .bento-card-hover { @apply transition-colors duration-150; }
+    .bento-card-hover { @apply transition-all duration-150; }
     .bento-card-hover:hover {
-        transform: none;
-        box-shadow: 0 2px 6px rgba(24, 28, 33, 0.06);
+        box-shadow: 0 8px 24px rgba(24, 28, 33, 0.06);
         border-color: #B9CCE2;
         background-color: #FFFFFF;
     }

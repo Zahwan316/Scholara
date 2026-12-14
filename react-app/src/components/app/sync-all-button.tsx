@@ -58,10 +58,10 @@ export function SyncAllButton({
       onClick={() => void run()}
       disabled={loading}
       className={cn(
-        'inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-4 text-xs font-medium whitespace-nowrap transition-colors disabled:opacity-60',
+        'inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:opacity-60',
         variant === 'gradient'
-          ? 'bg-[#00559A] text-white hover:bg-[#00457D]'
-          : 'border border-[#C1C7D4] bg-white text-[#2E3440] hover:bg-[#F2F3FB]',
+          ? 'bg-[#00559A] text-white hover:bg-[#006EC4]'
+          : 'border border-[#C1C7D4]/70 bg-white text-[#181C21] hover:bg-[#E9F3FC] hover:text-[#00559A]',
         className,
       )}
     >

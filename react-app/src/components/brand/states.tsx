@@ -19,16 +19,16 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-lg border border-dashed border-[#E1E4EE] bg-[#F8F9FF] px-6 py-10 text-center',
+        'flex flex-col items-center justify-center rounded-[24px] border border-dashed border-[#C1C7D4]/70 bg-white px-6 py-12 text-center',
         className,
       )}
     >
-      <div className="flex size-12 items-center justify-center rounded-lg bg-[#E9F3FC] text-[#00559A]">
-        <Icon className="size-5" />
+      <div className="flex size-12 items-center justify-center rounded-[12px] bg-[#E9F3FC] text-[#00559A]">
+        <Icon className="size-5" aria-hidden="true" />
       </div>
-      <p className="mt-3 text-sm font-semibold text-[#181C21]">{title}</p>
-      {description ? <p className="mt-1 max-w-sm text-xs text-[#414752]">{description}</p> : null}
-      {action ? <div className="mt-4">{action}</div> : null}
+      <p className="mt-3.5 font-[family-name:var(--font-display)] text-[15px] font-bold text-[#181C21]">{title}</p>
+      {description ? <p className="mt-1.5 max-w-sm text-[13px] leading-5 text-[#414752]">{description}</p> : null}
+      {action ? <div className="mt-5">{action}</div> : null}
     </div>
   )
 }
@@ -45,24 +45,25 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-lg border border-[#FECACA] bg-[#FFF7F7] px-6 py-10 text-center',
+        'flex flex-col items-center justify-center rounded-[24px] border border-[#BA1A1A]/25 bg-[#FFDAD6]/30 px-6 py-12 text-center',
         className,
       )}
+      role="alert"
     >
-      <div className="flex size-12 items-center justify-center rounded-lg bg-[#FEE2E2] text-[#DC2626]">
-        <AlertCircle className="size-5" />
+      <div className="flex size-12 items-center justify-center rounded-[12px] bg-[#FFDAD6] text-[#BA1A1A]">
+        <AlertCircle className="size-5" aria-hidden="true" />
       </div>
-      <p className="mt-3 text-sm font-semibold text-[#7F1D1D]">Gagal memuat data</p>
-      <p className="mt-1 max-w-md text-xs text-[#B91C1C]">
+      <p className="mt-3.5 font-[family-name:var(--font-display)] text-[15px] font-bold text-[#93000A]">Gagal memuat data</p>
+      <p className="mt-1.5 max-w-md text-[13px] leading-5 text-[#BA1A1A]">
         {message ?? 'Terjadi kesalahan saat menghubungi server.'}
       </p>
       {onRetry ? (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#B91C1C] shadow-sm ring-1 ring-[#FECACA] hover:bg-[#FEF2F2]"
+          className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-[#BA1A1A] shadow-sm ring-1 ring-[#BA1A1A]/25 transition-colors hover:bg-[#FFDAD6]/40"
         >
-          <RefreshCw className="size-3.5" /> Coba lagi
+          <RefreshCw className="size-4" aria-hidden="true" /> Coba lagi
         </button>
       ) : null}
     </div>

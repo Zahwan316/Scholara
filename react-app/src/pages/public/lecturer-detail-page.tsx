@@ -7,13 +7,9 @@ import {
   BookOpen,
   Bookmark,
   BookmarkCheck,
-  CalendarDays,
   ExternalLink,
   GraduationCap,
   Mail,
-  MapPin,
-  Quote,
-  BookMarked,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { PersonAvatar } from '@/components/brand/avatar'
@@ -76,160 +72,88 @@ export function LecturerDetailPage() {
   const initialsName = lecturer.display_name
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <Link
-        to="/dosen"
-        className="mb-4 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#414752] hover:text-[#00559A]"
-      >
-        <ArrowLeft className="size-3.5" /> Kembali ke direktori
-      </Link>
+    <div className="bg-[#F8F9FF]">
+      <section className="border-b border-[#DDE2EB] bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
+        <div className="mx-auto w-full max-w-[1200px] px-6 pt-6 pb-8">
+          <nav className="mb-5 flex items-center gap-2 text-[12px] text-[#5C6573]" aria-label="Breadcrumb">
+            <Link to="/dosen" className="inline-flex items-center gap-1.5 font-medium hover:text-[#00559A]"><ArrowLeft className="size-3.5" /> Staff Members</Link>
+            <span>/</span>
+            <span className="font-semibold text-[#00559A]">{lecturer.display_name}</span>
+          </nav>
 
-      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-        <BentoCard className="relative overflow-hidden p-5 sm:p-6">
-          <div className="pointer-events-none absolute -top-16 -right-10 size-48 rounded-md bg-[#00559A]/10 blur-2xl" />
-          <div className="relative flex flex-col gap-4 sm:flex-row">
-            <PersonAvatar name={initialsName} src={lecturer.photo_url} size="2xl" />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {lecturer.kbk ? (
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[10.5px] font-bold"
-                    style={{
-                      backgroundColor: `${lecturer.kbk.color_tag}14`,
-                      color: lecturer.kbk.color_tag,
-                    }}
-                  >
-                    <span
-                      className="size-1.5 rounded-md"
-                      style={{ backgroundColor: lecturer.kbk.color_tag }}
-                    />
-                    {lecturer.kbk.name}
-                  </span>
-                ) : null}
-                <StatusPill label={lecturer.functional_position} tone="indigo" dot={false} />
-              </div>
-              <h1 className="mt-2 text-xl font-semibold tracking-tight text-[#181C21] sm:text-2xl">
-                {lecturer.display_name}
-              </h1>
-              <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#414752]">
-                <span className="flex items-center gap-1">
-                  <BadgeCheck className="size-3.5 text-[#006EC4]" /> NIDN {lecturer.nidn}
-                </span>
-                {lecturer.email ? (
-                  <span className="flex items-center gap-1">
-                    <Mail className="size-3.5" /> {lecturer.email}
-                  </span>
-                ) : null}
-                <span className="flex items-center gap-1">
-                  <MapPin className="size-3.5" /> FPMIPA UPI
-                </span>
-              </div>
-
-              <p className="mt-2.5 max-w-xl text-[11.5px] leading-relaxed text-[#414752]">
-                {lecturer.bio ?? 'Belum ada deskripsi profil.'}
-              </p>
-
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                {lecturer.expertise?.split(',').map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-md bg-[#F8F9FF] px-2.5 py-1 text-[10px] font-semibold text-[#2E3440]"
-                  >
-                    {item.trim()}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                {lecturer.sinta_id ? (
-                  <a
-                    href={`https://sinta.kemdikbud.go.id/authors/profile/${lecturer.sinta_id}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#E9F3FC] px-3 py-1.5 text-[10.5px] font-medium text-[#00559A] hover:bg-[#E9E6FE]"
-                  >
-                    SINTA ID · {lecturer.sinta_id} <ExternalLink className="size-3" />
-                  </a>
-                ) : null}
-                {lecturer.scholar_id ? (
-                  <a
-                    href={`https://scholar.google.com/citations?user=${lecturer.scholar_id}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#E9F3FC] px-3 py-1.5 text-[10.5px] font-bold text-[#00559A] hover:bg-[#D5F7F7]"
-                  >
-                    Google Scholar <ExternalLink className="size-3" />
-                  </a>
-                ) : null}
-                {isStudent ? (
-                  <button
-                    type="button"
-                    onClick={() => bookmarkMutation.mutate()}
-                    disabled={bookmarkMutation.isPending}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#DDE2EB] bg-white px-3 py-1.5 text-[10.5px] font-medium text-[#00559A] hover:bg-[#F2F3FB]"
-                  >
-                    {data.is_bookmarked ? (
-                      <>
-                        <BookmarkCheck className="size-3" /> Tersimpan
-                      </>
-                    ) : (
-                      <>
-                        <Bookmark className="size-3" /> Simpan Dosen
-                      </>
-                    )}
-                  </button>
-                ) : null}
+          <div className="rounded-[24px] border border-[#C1C7D4]/40 bg-white p-6 shadow-lg sm:p-7">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+              <PersonAvatar name={initialsName} src={lecturer.photo_url} size="2xl" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  {lecturer.kbk ? (
+                    <span className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold" style={{ backgroundColor: `${lecturer.kbk.color_tag}18`, color: lecturer.kbk.color_tag }}>
+                      {lecturer.kbk.name}
+                    </span>
+                  ) : null}
+                  <span className="inline-flex items-center rounded-full bg-[#E9F3FC] px-3 py-1 text-[11px] font-semibold text-[#00559A]">{lecturer.functional_position}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F7F0] px-3 py-1 text-[11px] font-semibold text-[#15803D]"><BadgeCheck className="size-3.5" />Profil terverifikasi</span>
+                </div>
+                <h1 className="mt-3 font-[family-name:var(--font-display)] text-[28px] font-extrabold tracking-tight text-[#181C21] sm:text-[34px]">{lecturer.display_name}</h1>
+                <p className="mt-2 max-w-3xl text-[14px] leading-7 text-[#414752]">{lecturer.bio ?? 'Belum ada deskripsi profil.'}</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-[family-name:var(--font-mono)] text-[12px] text-[#414752]">
+                  <span>NIDN: <span className="text-[#181C21]">{lecturer.nidn}</span></span>
+                  {lecturer.sinta_id ? <a href={`https://sinta.kemdiktisaintek.go.id/authors/profile/${lecturer.sinta_id}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-[#00559A]">SINTA: {lecturer.sinta_id} <ExternalLink className="size-3" /></a> : null}
+                  {lecturer.scopus_id ? <span>Scopus: {lecturer.scopus_id}</span> : null}
+                  {lecturer.orcid ? <span>ORCID: {lecturer.orcid}</span> : null}
+                  {lecturer.email ? <span className="inline-flex items-center gap-1"><Mail className="size-3.5" />{lecturer.email}</span> : null}
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  {lecturer.scholar_id ? (
+                    <a href={`https://scholar.google.com/citations?user=${lecturer.scholar_id}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F3FC] px-4 py-2 text-[12px] font-semibold text-[#00559A] hover:bg-[#DDEDF9]">Google Scholar <ExternalLink className="size-3.5" /></a>
+                  ) : null}
+                  {isStudent ? (
+                    <button type="button" onClick={() => bookmarkMutation.mutate()} disabled={bookmarkMutation.isPending} className="inline-flex items-center gap-1.5 rounded-full border border-[#C1C7D4] bg-white px-4 py-2 text-[12px] font-semibold text-[#00559A] hover:bg-[#F2F3FB]">
+                      {data.is_bookmarked ? <><BookmarkCheck className="size-3.5" /> Tersimpan</> : <><Bookmark className="size-3.5" /> Simpan Dosen</>}
+                    </button>
+                  ) : null}
+                </div>
               </div>
             </div>
           </div>
-        </BentoCard>
+        </div>
+      </section>
 
-        <BentoCard className="p-5">
-          <SectionTitle title="Metrik Akademik" subtitle="Sinkron per sumber data" />
-          <div className="grid grid-cols-2 gap-2">
-            <MiniMetric
-              label="SINTA Overall"
-              value={formatDecimal(lecturer.sinta_score_overall)}
-              icon={BookMarked}
-              tone="indigo"
-            />
-            <MiniMetric
-              label="SINTA 3Yr"
-              value={formatDecimal(lecturer.sinta_score_3yr)}
-              icon={CalendarDays}
-              tone="teal"
-            />
-            <MiniMetric
-              label="Sitasi"
-              value={formatNumber(lecturer.total_citations)}
-              icon={Quote}
-              tone="amber"
-            />
-            <MiniMetric
-              label="h-index"
-              value={String(lecturer.h_index)}
-              icon={BookOpen}
-              tone="violet"
-            />
+      <div className="mx-auto w-full max-w-[1200px] px-6 py-8">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="rounded-[24px] border border-[#C1C7D4]/30 bg-[#E9F3FC] p-5">
+            <p className="text-[12px] font-semibold text-[#00559A]">SINTA Overall</p>
+            <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
+              {formatDecimal(lecturer.sinta_score_overall)}
+            </p>
+            <p className="mt-1 text-[12px] text-[#414752]">Skor kumulatif</p>
           </div>
-          <div className="mt-3 rounded-xl bg-[#F8F9FF] p-2.5 text-[10.5px] text-[#414752]">
-            <span className="flex items-center justify-between">
-              <span>Sinkronisasi terakhir</span>
-              <span className="font-semibold text-[#181C21]">
-                {formatDate(lecturer.last_synced_at, true)}
-              </span>
-            </span>
-            <span className="mt-1.5 flex items-center justify-between">
-              <span>Total publikasi</span>
-              <span className="font-semibold text-[#181C21]">
-                {lecturer.publications_count} karya · {lecturer.researches_count} riset
-              </span>
-            </span>
+          <div className="rounded-[24px] border border-[#C1C7D4]/30 bg-[#E8F7F0] p-5">
+            <p className="text-[12px] font-semibold text-[#15803D]">SINTA 3Yr</p>
+            <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
+              {formatDecimal(lecturer.sinta_score_3yr)}
+            </p>
+            <p className="mt-1 text-[12px] text-[#414752]">3 tahun terakhir</p>
           </div>
-        </BentoCard>
-      </div>
+          <div className="rounded-[24px] border border-[#C1C7D4]/30 bg-[#EFEBF9] p-5">
+            <p className="text-[12px] font-semibold text-[#4B3B78]">Total Sitasi</p>
+            <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
+              {formatNumber(lecturer.total_citations)}
+            </p>
+            <p className="mt-1 text-[12px] text-[#414752]">Google Scholar</p>
+          </div>
+          <div className="rounded-[24px] border border-[#C1C7D4]/40 bg-white p-5">
+            <p className="text-[12px] font-semibold text-[#414752]">h-index</p>
+            <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
+              {formatNumber(lecturer.h_index)}
+            </p>
+            <p className="mt-1 text-[12px] text-[#414752]">
+              Sinkron: {formatDate(lecturer.last_synced_at, true)}
+            </p>
+          </div>
+        </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+        <div className="mt-6 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
         <BentoCard className="p-5">
           <SectionTitle
             title="Tren Sitasi per Tahun"
@@ -264,14 +188,14 @@ export function LecturerDetailPage() {
                 title="Portofolio Akademik"
                 subtitle={`${publications.length} publikasi · ${researches.length} penelitian · ${thesis_topics.length} topik`}
               />
-              <TabsList className="h-8 rounded-md bg-[#F8F9FF] p-0.5">
-                <TabsTrigger value="publikasi" className="rounded-md px-3 text-[11px] font-semibold">
+              <TabsList className="h-11 rounded-full bg-[#F2F3FB] p-1">
+                <TabsTrigger value="publikasi" className="rounded-full px-4 text-[12px] font-semibold">
                   Publikasi
                 </TabsTrigger>
-                <TabsTrigger value="penelitian" className="rounded-md px-3 text-[11px] font-semibold">
+                <TabsTrigger value="penelitian" className="rounded-full px-4 text-[12px] font-semibold">
                   Penelitian
                 </TabsTrigger>
-                <TabsTrigger value="topik" className="rounded-md px-3 text-[11px] font-semibold">
+                <TabsTrigger value="topik" className="rounded-full px-4 text-[12px] font-semibold">
                   Topik Skripsi
                 </TabsTrigger>
               </TabsList>
@@ -398,38 +322,7 @@ export function LecturerDetailPage() {
           </Tabs>
         </BentoCard>
       </div>
-    </div>
-  )
-}
-
-function MiniMetric({
-  label,
-  value,
-  icon: Icon,
-  tone,
-}: {
-  label: string
-  value: string
-  icon: typeof Quote
-  tone: 'indigo' | 'teal' | 'amber' | 'violet'
-}) {
-  const tones = {
-    indigo: 'bg-[#E9F3FC] text-[#00559A]',
-    teal: 'bg-[#E9F3FC] text-[#006EC4]',
-    amber: 'bg-[#FEF3C7] text-[#B45309]',
-    violet: 'bg-[#F3E8FF] text-[#7E22CE]',
-  }
-  return (
-    <div className="rounded-xl border border-[#DDE2EB] p-2.5">
-      <div className="flex items-center justify-between">
-        <span className="text-[9.5px] font-semibold tracking-wide text-[#5C6573] uppercase">
-          {label}
-        </span>
-        <span className={`flex size-6 items-center justify-center rounded-md ${tones[tone]}`}>
-          <Icon className="size-3" />
-        </span>
       </div>
-      <p className="mt-1.5 text-lg font-semibold tracking-tight text-[#181C21]">{value}</p>
     </div>
   )
 }

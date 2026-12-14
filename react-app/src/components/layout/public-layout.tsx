@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, Link } from 'react-router-dom'
 import { GraduationCap, LogIn, Menu, X } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
@@ -17,25 +17,41 @@ export function PublicLayout() {
   const { user } = useAuth()
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
   return (
-    <div className="min-h-screen bg-[#F8F9FF] text-[#181C21]">
-      <div className="bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
-        <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-6 py-4">
-          <Link to="/" className="flex items-center gap-3">
+    <div className="flex min-h-screen flex-col bg-[#F8F9FF] text-[#181C21]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#00559A]"
+      >
+        Loncat ke konten
+      </a>
+
+      <header className="sticky top-0 z-40 border-b border-[#00559A]/10 bg-[#BFE8FF]/85 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-6 py-3.5">
+          <Link to="/" className="flex items-center gap-3 rounded-xl py-1">
             <div className="flex size-10 items-center justify-center rounded-[12px] bg-[#00559A] text-white">
-              <GraduationCap className="size-5" />
+              <GraduationCap className="size-5" aria-hidden="true" />
             </div>
             <div className="leading-none">
-              <p className="font-[family-name:var(--font-display)] text-[15px] font-extrabold tracking-tight text-[#181C21]">
-                cs.upi.edu
+              <p className="font-[family-name:var(--font-display)] text-[18px] font-extrabold tracking-tight text-[#181C21]">
+                Scholara
               </p>
-              <p className="mt-1 text-[11px] font-medium tracking-[0.06em] text-[#414752]">
-                FPMIPA Universitas Pendidikan Indonesia
+              <p className="mt-1 text-[11px] font-semibold tracking-[0.06em] text-[#476082]">
+                FPMIPA UPI
               </p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-5 md:flex">
+          <nav className="hidden items-center gap-6 md:flex" aria-label="Navigasi utama">
             {links.map((link) => (
               <NavLink
                 key={link.to}
@@ -43,7 +59,7 @@ export function PublicLayout() {
                 end={link.end}
                 className={({ isActive }) =>
                   cn(
-                    'border-b-2 pb-1 text-[14px] font-semibold transition-colors',
+                    'inline-flex min-h-[44px] items-center border-b-2 text-[14px] font-semibold transition-colors duration-150',
                     isActive
                       ? 'border-[#00559A] text-[#00559A]'
                       : 'border-transparent text-[#414752] hover:text-[#181C21]',
@@ -56,22 +72,19 @@ export function PublicLayout() {
           </nav>
 
           <div className="hidden items-center gap-2 md:flex">
-            <span className="rounded-full border border-[#C1C7D4]/60 bg-white/70 px-3 py-2 text-[12px] font-semibold text-[#414752]">
-              ID
-            </span>
             {user ? (
               <Link
                 to={roleHome(user.role)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#181C21] px-4 py-2.5 text-[14px] font-semibold text-[#EFF0F8] transition-colors hover:bg-[#2C313A]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#181C21] px-5 py-2.5 text-[14px] font-semibold text-[#EFF0F8] transition-colors duration-150 hover:bg-[#476082]"
               >
                 Buka Dashboard
               </Link>
             ) : (
               <Link
                 to="/masuk"
-                className="inline-flex items-center gap-2 rounded-full bg-[#181C21] px-4 py-2.5 text-[14px] font-semibold text-[#EFF0F8] transition-colors hover:bg-[#2C313A]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#181C21] px-5 py-2.5 text-[14px] font-semibold text-[#EFF0F8] transition-colors duration-150 hover:bg-[#476082]"
               >
-                <LogIn className="size-4" />
+                <LogIn className="size-4" aria-hidden="true" />
                 Masuk
               </Link>
             )}
@@ -79,20 +92,20 @@ export function PublicLayout() {
 
           <button
             type="button"
-            aria-label={open ? 'Tutup menu' : 'Buka menu'}
+            aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={open}
             aria-controls="public-mobile-nav"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-[#C1C7D4]/60 bg-white/80 text-[#414752] md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-[#C1C7D4]/60 bg-white/90 text-[#181C21] md:hidden"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
-        </header>
+        </div>
 
         {open ? (
-          <nav id="public-mobile-nav" className="mx-auto max-w-[1200px] px-6 pb-4 md:hidden">
-            <div className="rounded-2xl border border-[#DDE2EB] bg-white/95 p-3 shadow-sm">
-              <div className="flex flex-col">
+          <nav id="public-mobile-nav" className="mx-auto max-w-[1200px] px-6 pb-4 md:hidden" aria-label="Navigasi seluler">
+            <div className="rounded-[24px] border border-[#C1C7D4]/40 bg-white p-3 shadow-sm">
+              <div className="flex flex-col gap-1">
                 {links.map((link) => (
                   <NavLink
                     key={link.to}
@@ -101,7 +114,7 @@ export function PublicLayout() {
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        'rounded-xl px-3 py-2.5 text-sm font-medium',
+                        'flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-semibold transition-colors',
                         isActive ? 'bg-[#E9F3FC] text-[#00559A]' : 'text-[#414752] hover:bg-[#F2F3FB]',
                       )
                     }
@@ -110,35 +123,43 @@ export function PublicLayout() {
                   </NavLink>
                 ))}
               </div>
-              <div className="mt-3 border-t border-[#E6E8EF] pt-3">
+              <div className="mt-3 border-t border-[#ECEEF5] pt-3">
                 {user ? (
-                  <Link to={roleHome(user.role)} onClick={() => setOpen(false)} className="inline-flex w-full items-center justify-center rounded-full bg-[#181C21] px-4 py-2.5 text-sm font-semibold text-[#EFF0F8]">
+                  <Link
+                    to={roleHome(user.role)}
+                    onClick={() => setOpen(false)}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#181C21] px-4 py-2.5 text-[14px] font-semibold text-[#EFF0F8]"
+                  >
                     Buka Dashboard
                   </Link>
                 ) : (
-                  <Link to="/masuk" onClick={() => setOpen(false)} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#181C21] px-4 py-2.5 text-sm font-semibold text-[#EFF0F8]">
-                    <LogIn className="size-4" /> Masuk
+                  <Link
+                    to="/masuk"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#181C21] px-4 py-2.5 text-[14px] font-semibold text-[#EFF0F8]"
+                  >
+                    <LogIn className="size-4" aria-hidden="true" /> Masuk
                   </Link>
                 )}
               </div>
             </div>
           </nav>
         ) : null}
-      </div>
+      </header>
 
-      <main className="min-w-0 flex-1">
+      <main id="main-content" className="min-w-0 flex-1">
         <Outlet />
       </main>
 
-      <footer className="mt-12 border-t border-[#DDE2EB] bg-[#F2F3FB]">
-        <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      <footer className="mt-16 border-t border-[#C1C7D4]/40 bg-[#F2F3FB]">
+        <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
               <div className="flex size-10 items-center justify-center rounded-[12px] bg-[#00559A] text-white">
                 <GraduationCap className="size-5" />
               </div>
               <div>
-                <p className="font-[family-name:var(--font-display)] text-[15px] font-extrabold text-[#181C21]">cs.upi.edu</p>
+                <p className="font-[family-name:var(--font-display)] text-[15px] font-extrabold text-[#181C21]">Scholara</p>
                 <p className="text-[11px] text-[#5C6573]">Departemen Pendidikan Ilmu Komputer</p>
               </div>
             </div>
@@ -172,8 +193,8 @@ export function PublicLayout() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-[#DDE2EB]">
-          <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-6 py-4 text-[12px] text-[#5C6573] sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-[#C1C7D4]/40">
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-6 py-5 text-[12px] text-[#5C6573] sm:flex-row sm:items-center sm:justify-between">
             <p>Departemen Pendidikan Ilmu Komputer, FPMIPA UPI.</p>
             <p>Metrik publikasi dibaca dari cache lokal.</p>
           </div>

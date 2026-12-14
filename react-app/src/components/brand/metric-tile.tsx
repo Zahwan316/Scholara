@@ -4,11 +4,20 @@ import { cn } from '@/lib/utils'
 
 const toneClasses = {
   indigo: 'bg-[#E9F3FC] text-[#00559A]',
-  teal: 'bg-[#ECF7F4] text-[#2F6F62]',
-  amber: 'bg-[#FBF4E6] text-[#8A6420]',
-  rose: 'bg-[#FBEFEE] text-[#A14A42]',
-  sky: 'bg-[#EFF5F8] text-[#4F6F86]',
-  violet: 'bg-[#F3F1EE] text-[#6B6258]',
+  teal: 'bg-[#E8F7F0] text-[#15803D]',
+  amber: 'bg-[#FEF3C7] text-[#B45309]',
+  rose: 'bg-[#FFDAD6] text-[#BA1A1A]',
+  sky: 'bg-[#E9F3FC] text-[#00559A]',
+  violet: 'bg-[#EFEBF9] text-[#4B3B78]',
+}
+
+const cardToneClasses = {
+  indigo: 'bg-white border-[#C1C7D4]/40',
+  teal: 'bg-[#E8F7F0]/70 border-[#15803D]/15',
+  amber: 'bg-white border-[#C1C7D4]/40',
+  rose: 'bg-white border-[#C1C7D4]/40',
+  sky: 'bg-[#E9F3FC]/70 border-[#00559A]/15',
+  violet: 'bg-[#EFEBF9]/70 border-[#4B3B78]/15',
 }
 
 export function MetricTile({
@@ -29,22 +38,28 @@ export function MetricTile({
   className?: string
 }) {
   return (
-    <div className={cn('rounded-lg border border-[#DDE2EB] bg-white p-4', className)}>
+    <div
+      className={cn(
+        'rounded-[24px] border p-5 shadow-[0_1px_2px_rgba(24,28,33,0.04)]',
+        cardToneClasses[tone],
+        className,
+      )}
+    >
       <div className="flex items-start justify-between gap-3">
-        <span className="text-[11px] font-medium tracking-[0.08em] text-[#5C6573] uppercase">
+        <span className="text-[12px] font-semibold text-[#414752]">
           {label}
         </span>
-        <span className={cn('flex size-8 items-center justify-center rounded-md', toneClasses[tone])}>
-          <Icon className="size-4" />
+        <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-[12px]', toneClasses[tone])}>
+          <Icon className="size-4" aria-hidden="true" />
         </span>
       </div>
       <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="font-[family-name:var(--font-heading)] text-2xl font-semibold tracking-tight text-[#181C21]">
+        <span className="font-[family-name:var(--font-display)] text-[28px] leading-none font-extrabold tracking-tight tabular-nums text-[#181C21]">
           {typeof value === 'number' ? formatNumber(value) : value}
         </span>
-        {suffix ? <span className="text-xs font-medium text-[#5C6573]">{suffix}</span> : null}
+        {suffix ? <span className="text-[12px] font-medium text-[#5C6573]">{suffix}</span> : null}
       </div>
-      {note ? <p className="mt-1.5 text-[11px] leading-5 text-[#5C6573]">{note}</p> : null}
+      {note ? <p className="mt-2 text-[12px] leading-5 text-[#414752]">{note}</p> : null}
     </div>
   )
 }

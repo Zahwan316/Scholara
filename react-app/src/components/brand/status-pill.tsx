@@ -2,11 +2,11 @@ import { statusLabels, statusTone } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const tones = {
-  teal: 'bg-[#DDF0FF] text-[#00559A]',
-  amber: 'bg-[#FDE68A] text-[#92400E]',
-  rose: 'bg-[#FECACA] text-[#991B1B]',
-  slate: 'bg-[#F2F1EE] text-[#2E3440]',
-  indigo: 'bg-[#DCEAE4] text-[#00559A]',
+  teal: 'bg-[#E8F7F0] text-[#15803D]',
+  amber: 'bg-[#FEF3C7] text-[#B45309]',
+  rose: 'bg-[#FFDAD6] text-[#BA1A1A]',
+  slate: 'bg-[#F2F3FB] text-[#414752]',
+  indigo: 'bg-[#E9F3FC] text-[#00559A]',
 }
 
 export function StatusPill({
@@ -37,10 +37,10 @@ export function StatusPill({
         <span
           className={cn(
             'size-1.5 rounded-full',
-            resolvedTone === 'teal' && 'bg-[#00559A]',
+            resolvedTone === 'teal' && 'bg-[#15803D]',
             resolvedTone === 'amber' && 'bg-[#B45309]',
-            resolvedTone === 'rose' && 'bg-[#B91C1C]',
-            resolvedTone === 'slate' && 'bg-[#414752]',
+            resolvedTone === 'rose' && 'bg-[#BA1A1A]',
+            resolvedTone === 'slate' && 'bg-[#5C6573]',
             resolvedTone === 'indigo' && 'bg-[#00559A]',
           )}
         />

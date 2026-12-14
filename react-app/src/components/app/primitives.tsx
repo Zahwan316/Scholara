@@ -25,12 +25,13 @@ export function SearchBar({
 }) {
   return (
     <div className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#5C6573]" />
+      <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[#5C6573]" aria-hidden="true" />
       <Input
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-9 rounded-full border-[#C1C7D4] bg-white pl-9 text-xs"
+        aria-label={placeholder}
+        className="h-11 rounded-full border-[#C1C7D4]/70 bg-white pl-10 pr-4 text-[13px] text-[#181C21] placeholder:text-[#5C6573]"
       />
     </div>
   )
