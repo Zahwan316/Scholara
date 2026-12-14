@@ -12,7 +12,10 @@ class Kbk extends Model
 
     protected $fillable = [
         'name',
+        'study_program',
         'description',
+        'scope',
+        'roadmap_image',
         'coordinator_name',
         'color_tag',
     ];

@@ -1,9 +1,4 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.20-13.0.2-MariaDB, for Linux (x86_64)
---
--- Host: localhost    Database: scholara
--- ------------------------------------------------------
--- Server version	13.0.2-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -16,10 +11,9 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
 
---
--- Table structure for table `cache`
---
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `scholara` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */;
 
+USE `scholara`;
 DROP TABLE IF EXISTS `cache`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -31,25 +25,13 @@ CREATE TABLE `cache` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `cache`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `cache` WRITE;
 /*!40000 ALTER TABLE `cache` DISABLE KEYS */;
-INSERT INTO `cache` VALUES
-('5c785c036466adea360111aa28563bfd556b5fba','i:1;',1797160011),
-('5c785c036466adea360111aa28563bfd556b5fba:timer','i:1797160011;',1797160011);
 /*!40000 ALTER TABLE `cache` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `cache_locks`
---
-
 DROP TABLE IF EXISTS `cache_locks`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -61,10 +43,6 @@ CREATE TABLE `cache_locks` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `cache_locks`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `cache_locks` WRITE;
 /*!40000 ALTER TABLE `cache_locks` DISABLE KEYS */;
@@ -72,11 +50,6 @@ LOCK TABLES `cache_locks` WRITE;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `failed_jobs`
---
-
 DROP TABLE IF EXISTS `failed_jobs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -93,10 +66,6 @@ CREATE TABLE `failed_jobs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `failed_jobs`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `failed_jobs` WRITE;
 /*!40000 ALTER TABLE `failed_jobs` DISABLE KEYS */;
@@ -104,11 +73,6 @@ LOCK TABLES `failed_jobs` WRITE;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `job_batches`
---
-
 DROP TABLE IF EXISTS `job_batches`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -127,10 +91,6 @@ CREATE TABLE `job_batches` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `job_batches`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `job_batches` WRITE;
 /*!40000 ALTER TABLE `job_batches` DISABLE KEYS */;
@@ -138,11 +98,6 @@ LOCK TABLES `job_batches` WRITE;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `jobs`
---
-
 DROP TABLE IF EXISTS `jobs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -159,10 +114,6 @@ CREATE TABLE `jobs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `jobs`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `jobs` WRITE;
 /*!40000 ALTER TABLE `jobs` DISABLE KEYS */;
@@ -170,46 +121,40 @@ LOCK TABLES `jobs` WRITE;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `kbks`
---
-
 DROP TABLE IF EXISTS `kbks`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `kbks` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
+  `study_program` varchar(255) DEFAULT NULL,
   `description` text DEFAULT NULL,
+  `scope` text DEFAULT NULL,
+  `roadmap_image` varchar(255) DEFAULT NULL,
   `coordinator_name` varchar(255) DEFAULT NULL,
   `color_tag` varchar(20) NOT NULL DEFAULT '#7C6FF6',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `kbks`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `kbks` WRITE;
 /*!40000 ALTER TABLE `kbks` DISABLE KEYS */;
 INSERT INTO `kbks` VALUES
-(1,'Rekayasa Perangkat Lunak','Pengembangan, pengujian, dan evolusi perangkat lunak yang andal serta mudah dipelihara.','Dr. Budi Santoso, M.Kom.','#7C6FF6','2026-12-12 01:21:37','2026-12-12 01:21:37'),
-(2,'Kecerdasan Buatan','Pembelajaran mesin, pengolahan bahasa alami, visi komputer, dan sistem cerdas.','Prof. Dr. Siti Aminah, M.T.','#3B82F6','2026-12-12 01:21:37','2026-12-12 01:21:37'),
-(3,'Sistem Informasi & Jaringan','Tata kelola sistem informasi, keamanan siber, infrastruktur, dan jaringan komputer.','Dr. Rina Kartika, M.Kom.','#14B8A6','2026-12-12 01:21:37','2026-12-12 01:21:37');
+(1,'Rekayasa Perangkat Lunak dan Manajemen Informasi','S1 Ilmu Komputer','Rekayasa perangkat lunak, sistem informasi, tata kelola TI, dan manajemen data.','Software engineering, information systems, IT governance, data management.',NULL,'Dr. Asep Wahyudin, M.T.','#00559A','2026-12-14 04:11:38','2026-12-14 04:11:38'),
+(2,'Multimedia dan Jaringan','S1 Ilmu Komputer','Multimedia, jaringan komputer, keamanan, IoT, dan komputasi layanan.','Multimedia, computer networking, security, IoT, service computing.',NULL,'Dr. Eddy Prasetyo Nugroho, M.T.','#0F766E','2026-12-14 04:11:38','2026-12-14 04:11:38'),
+(3,'Kecerdasan Artifisial','S1 Ilmu Komputer','Machine learning, NLP, computer vision, data science, dan optimasi.','Machine learning, natural language processing, computer vision, data science.',NULL,'Prof. Dr. Lala Septem Riza, M.T.','#6D5BD0','2026-12-14 04:11:38','2026-12-14 04:11:38'),
+(4,'Digital, Pedagogical, and Didactical','S1 Pendidikan Ilmu Komputer','Pedagogi digital, evaluasi pembelajaran, dan pendidikan ilmu komputer.','Digital pedagogy, didactics, assessment, computing education.',NULL,'Drs. H. Eka Fitrajaya Rahman, M.T.','#B45309','2026-12-14 04:11:38','2026-12-14 04:11:38'),
+(5,'Smart Learning Environment','S1 Pendidikan Ilmu Komputer','Lingkungan belajar cerdas, e-learning, dan manajemen sistem informasi pendidikan.','Smart learning environment, e-learning, education information systems.',NULL,'Dr. H. Enjang Ali Nurdin, M.Kom.','#2563EB','2026-12-14 04:11:38','2026-12-14 04:11:38'),
+(6,'STEAM Model for Computer Science Learning','S1 Pendidikan Ilmu Komputer','Model STEAM untuk pembelajaran ilmu komputer.','STEAM integration in computer science learning.',NULL,'Dr. Wahyudin, M.T.','#BE185D','2026-12-14 04:11:38','2026-12-14 04:11:38'),
+(7,'Technology Based Learning System','S2 Pendidikan Ilmu Komputer','Sistem pembelajaran berbasis teknologi.','Technology-based learning systems and digital learning environments.',NULL,'Prof. Dr. Munir, M.IT.','#15803D','2026-12-14 04:11:38','2026-12-14 04:11:38'),
+(8,'Educational Policy and ICT Education Management','S2 Pendidikan Ilmu Komputer','Kebijakan pendidikan dan manajemen pendidikan TIK.','Education policy, ICT education management, quality assurance.',NULL,'Dr. H. Enjang Ali Nurdin, M.Kom.','#475569','2026-12-14 04:11:38','2026-12-14 04:11:38');
 /*!40000 ALTER TABLE `kbks` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `lecturer_bookmarks`
---
-
 DROP TABLE IF EXISTS `lecturer_bookmarks`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -227,28 +172,19 @@ CREATE TABLE `lecturer_bookmarks` (
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `lecturer_bookmarks`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `lecturer_bookmarks` WRITE;
 /*!40000 ALTER TABLE `lecturer_bookmarks` DISABLE KEYS */;
 INSERT INTO `lecturer_bookmarks` VALUES
-(1,2,1,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(2,2,2,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(3,2,5,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(4,3,3,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(5,3,5,'2026-12-12 01:21:40','2026-12-12 01:21:40');
+(1,2,2,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(2,2,3,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(3,2,11,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(4,3,10,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(5,3,1,'2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `lecturer_bookmarks` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `lecturers`
---
-
 DROP TABLE IF EXISTS `lecturers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -256,15 +192,19 @@ CREATE TABLE `lecturers` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint(20) unsigned NOT NULL,
   `kbk_id` bigint(20) unsigned DEFAULT NULL,
+  `study_programs` varchar(255) DEFAULT NULL,
   `nidn` varchar(30) NOT NULL,
   `title` varchar(255) DEFAULT NULL,
   `functional_position` varchar(255) NOT NULL DEFAULT 'Asisten Ahli',
   `education` text DEFAULT NULL,
   `bio` text DEFAULT NULL,
   `expertise` varchar(255) DEFAULT NULL,
+  `subjects` text DEFAULT NULL,
   `photo_url` varchar(255) DEFAULT NULL,
   `sinta_id` varchar(40) DEFAULT NULL,
+  `scopus_id` varchar(40) DEFAULT NULL,
   `scholar_id` varchar(80) DEFAULT NULL,
+  `orcid` varchar(60) DEFAULT NULL,
   `sinta_score_overall` decimal(7,2) NOT NULL DEFAULT 0.00,
   `sinta_score_3yr` decimal(7,2) NOT NULL DEFAULT 0.00,
   `h_index` smallint(5) unsigned NOT NULL DEFAULT 0,
@@ -280,32 +220,44 @@ CREATE TABLE `lecturers` (
   KEY `lecturers_scholar_id_index` (`scholar_id`),
   CONSTRAINT `lecturers_kbk_id_foreign` FOREIGN KEY (`kbk_id`) REFERENCES `kbks` (`id`) ON DELETE SET NULL,
   CONSTRAINT `lecturers_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `lecturers`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `lecturers` WRITE;
 /*!40000 ALTER TABLE `lecturers` DISABLE KEYS */;
 INSERT INTO `lecturers` VALUES
-(1,4,1,'0412038501','Dr.','Lektor Kepala','S3 Ilmu Komputer — Institut Teknologi Bandung (2016)\nS2 Ilmu Komputer — Universitas Indonesia (2009)\nS1 Teknik Informatika — Universitas Pendidikan Indonesia (2005)','Fokus pada rekayasa perangkat lunak, arsitektur aplikasi modular, dan otomatisasi pengujian. Aktif membina tim pengembang mahasiswa serta kolaborasi industri.','Software Engineering, Clean Architecture, DevOps',NULL,'6012345','AbCdEf1234',742.50,318.40,12,486,'2026-12-09 01:21:38','2026-12-12 01:21:38','2026-12-12 01:21:38'),
-(2,5,2,'0021057802','Prof. Dr.','Guru Besar','S3 Computer Science — University of Tokyo (2012)\nS2 Informatika — Institut Teknologi Bandung (2006)\nS1 Ilmu Komputer — Universitas Pendidikan Indonesia (2003)','Meneliti penerapan deep learning untuk pertanian presisi, klasifikasi citra medis, dan sistem cerdas yang dapat dijelaskan (explainable AI).','Deep Learning, Computer Vision, Smart Agriculture',NULL,'6019876','JkLmNo5678',1120.80,502.70,21,1240,'2026-11-22 01:21:39','2026-12-12 01:21:39','2026-12-12 01:21:39'),
-(3,6,3,'0315098703','Dr.','Lektor','S3 Teknik Informatika — Institut Teknologi Sepuluh Nopember (2019)\nS2 Ilmu Komputer — Universitas Indonesia (2011)\nS1 Sistem Informasi — Universitas Pendidikan Indonesia (2008)','Mengembangkan penelitian keamanan jaringan kampus, segmentasi trafik, dan monitoring infrastruktur berbasis IoT.','Network Security, Zero Trust, IoT Infrastructure',NULL,'6023456','PqRsTu9012',588.20,276.50,9,312,'2026-10-31 01:21:39','2026-12-12 01:21:39','2026-12-12 01:21:39'),
-(4,7,1,'0508119004',NULL,'Asisten Ahli','S2 Ilmu Komputer — Universitas Pendidikan Indonesia (2017)\nS1 Teknik Informatika — Universitas Pendidikan Indonesia (2013)','Berfokus pada pengembangan aplikasi mobile, perancangan pengalaman pengguna, dan pendampingan digitalisasi UMKM.','Mobile Development, UI/UX, Digitalisasi UMKM',NULL,'6034567','VwXyZa3456',221.40,180.20,4,96,'2026-10-18 01:21:39','2026-12-12 01:21:39','2026-12-12 01:21:39'),
-(5,8,2,'0612078805','Dr.','Lektor Kepala','S3 Computational Linguistics — Universiteit van Amsterdam (2018)\nS2 Computer Science — Universitas Gadjah Mada (2010)\nS1 Ilmu Komputer — Universitas Pendidikan Indonesia (2007)','Meneliti pemrosesan bahasa alami untuk bahasa Indonesia, chatbot akademik, deteksi plagiarisme, dan evaluasi model bahasa besar.','Natural Language Processing, Large Language Models, Text Mining',NULL,'6045678','BcDeFg7890',775.50,402.30,15,731,'2026-12-12 01:22:08','2026-12-12 01:21:39','2026-12-12 01:22:08'),
-(6,9,3,'0714129306',NULL,'Asisten Ahli','S2 Teknik Informatika — Institut Teknologi Bandung (2020)\nS1 Teknik Komputer — Universitas Pendidikan Indonesia (2016)','Mengelola laboratorium jaringan dan meneliti kinerja server web, load balancing, serta monitoring ruang server berbasis IoT.','Computer Networks, Load Balancing, IoT Monitoring',NULL,'6056789','HiJkLm2468',198.60,165.70,3,64,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40');
+(1,4,2,'S1 Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-001','Prof. Dr.','Guru Besar','S3 Computer Science\nS2 Information Technology\nS1 Pendidikan Ilmu Komputer','Dosen Departemen Pendidikan Ilmu Komputer FPMIPA UPI. Bidang: ICT for Education, Multimedia.','ICT for Education, Multimedia','Multimedia, E-Learning, Teknologi Pendidikan',NULL,'5974517','56891476200','aUeztWYAAAAJ',NULL,980.40,410.20,18,1320,'2026-12-02 04:11:40','2026-12-14 04:11:40','2026-12-14 04:11:40'),
+(2,5,3,'S1 Ilmu Komputer, S1 Pendidikan Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-002','Prof. Dr.','Guru Besar','S3 Computer Science\nS2 Teknik Informatika\nS1 Pendidikan Matematika','Dosen S1 Ilmu Komputer, S1 Pendidikan Ilmu Komputer, dan S2 Pendidikan Ilmu Komputer UPI. Bidang: AI, Machine Learning, Big Data Analysis.','AI, Machine Learning, Big Data Analysis','Machine Learning, Big Data, Kecerdasan Buatan',NULL,'5975668','55243551900','VeS0axqQAAAAJ','0000-0002-5324-8208',1120.80,502.70,21,1540,'2026-12-04 04:11:40','2026-12-14 04:11:40','2026-12-14 04:11:40'),
+(3,6,3,'S1 Ilmu Komputer','UPI-CS-003','Dr.','Lektor','S3 Ilmu Komputer\nS2 Informatika\nS1 Teknik Informatika','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Natural Language Processing.','Natural Language Processing','Natural Language Processing, Text Mining',NULL,'260167','56466035300','gdw3PgAAAAJ',NULL,620.10,280.50,10,540,'2026-12-06 04:11:40','2026-12-14 04:11:40','2026-12-14 04:11:40'),
+(4,7,2,'S1 Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-004','Dr.','Lektor','S3 Ilmu Komputer\nS2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Electronics, Security, Cryptology.','Electronics, Security, Cryptology','Keamanan Informasi, Kriptografi, Elektronika',NULL,'6143456','57188382400','L-vI5RgAAAAJ',NULL,480.30,210.40,9,320,'2026-11-30 04:11:41','2026-12-14 04:11:41','2026-12-14 04:11:41'),
+(5,8,3,'S1 Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-005','Dr.','Lektor','S3 Ilmu Komputer\nS2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Meeting Scheduling Negotiation, Graph Coloring.','Meeting Scheduling Negotiation, Graph Coloring','Algoritma, Teori Graf, Optimasi',NULL,'5992674','57189246291','P2_NPMUAAAAJ',NULL,390.60,170.20,7,210,'2026-11-24 04:11:41','2026-12-14 04:11:41','2026-12-14 04:11:41'),
+(6,9,1,'S1 Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-006','Dr.','Lektor Kepala','S3 Ilmu Komputer\nS2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Information System, IT Governance, Business Intelligence.','Information System, IS/IT Strategic Plan, IT/IS Governance, BI','Sistem Informasi, Tata Kelola TI, Business Intelligence',NULL,'5991982','25646715100','9wZGvEEAAAAJ',NULL,560.40,240.10,11,430,'2026-11-28 04:11:41','2026-12-14 04:11:41','2026-12-14 04:11:41'),
+(7,10,1,'S1 Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-007','Dr.','Lektor','S3 Pendidikan Ilmu Komputer\nS2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Digital Learning Technology.','Digital Learning Technology','Teknologi Pembelajaran Digital, Media Pembelajaran',NULL,'5990962','57193141643','noUN9QIAAAAJ',NULL,410.30,190.10,8,260,'2026-11-29 04:11:42','2026-12-14 04:11:42','2026-12-14 04:11:42'),
+(8,11,1,'S1 Ilmu Komputer','UPI-CS-008',NULL,'Asisten Ahli','S2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Information System.','Information System','Sistem Informasi',NULL,NULL,NULL,NULL,NULL,120.00,85.00,2,30,NULL,'2026-12-14 04:11:42','2026-12-14 04:11:42'),
+(9,12,1,'S1 Ilmu Komputer','UPI-CS-009',NULL,'Asisten Ahli','S2 Ilmu Komputer\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: KMS, Database, Information System.','KMS, Database, Information System','Basis Data, Knowledge Management System, Sistem Informasi',NULL,'5993953',NULL,NULL,NULL,160.80,130.20,3,52,'2026-10-30 04:11:42','2026-12-14 04:11:42','2026-12-14 04:11:42'),
+(10,13,2,'S1 Ilmu Komputer','UPI-CS-010','Dr.','Lektor','S3 Ilmu Komputer\nS2 Teknik Elektro\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Software Engineering, Computer Networking.','Software Engineering, Computer Networking','Rekayasa Perangkat Lunak, Jaringan Komputer',NULL,'5990993','57193737597','QQusQwoAAAAJ',NULL,430.00,200.40,8,280,'2026-11-14 04:11:43','2026-12-14 04:11:43','2026-12-14 04:11:43'),
+(11,14,1,'S1 Ilmu Komputer','UPI-CS-011',NULL,'Lektor Kepala','S2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Computing Education, Programming, Software Engineering, NLP.','Computing Education, Programming, SE, NLP','Pemrograman, Rekayasa Perangkat Lunak, Pendidikan Komputasi',NULL,'5974496','57193871344','61vphz0AAAAJ',NULL,540.20,205.60,9,320,'2026-11-26 04:11:43','2026-12-14 04:11:43','2026-12-14 04:11:43'),
+(12,15,3,'S1 Ilmu Komputer','UPI-CS-012',NULL,'Lektor','S2 Ilmu Komputer\nS1 Ilmu Komputer','Dosen Program Studi S1 Ilmu Komputer UPI. Bidang: Computer Vision, Machine Learning.','Computer Vision, Machine Learning','Computer Vision, Machine Learning',NULL,'5994413','57189244462','R28SJKYAAAAJ','0000-0001-7971-7466',390.70,175.10,8,230,'2026-11-30 04:11:43','2026-12-14 04:11:43','2026-12-14 04:11:43'),
+(13,16,4,'S1 Pendidikan Ilmu Komputer','UPI-CS-013','Drs. H. Dr.','Lektor Kepala','S3 Pendidikan Ilmu Komputer\nS2 Informatika\nS1 Pendidikan Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Education, Education Technology.','Education, Education Technology','Teknologi Pendidikan, Media Pembelajaran',NULL,'6038107','57192690574','QyEaS8wAAAAJ',NULL,520.00,220.00,9,340,'2026-11-22 04:11:44','2026-12-14 04:11:44','2026-12-14 04:11:44'),
+(14,17,5,'S1 Pendidikan Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-014','Dr. H.','Lektor Kepala','S3 Pendidikan\nS2 Ilmu Komputer\nS1 Pendidikan Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Education IS Management, E-learning.','Education IS Management, E-learning','Manajemen Sistem Informasi Pendidikan, E-Learning',NULL,'6141098','57208560608','nUQzKL4AAAAJ',NULL,470.50,200.30,8,290,'2026-11-25 04:11:44','2026-12-14 04:11:44','2026-12-14 04:11:44'),
+(15,18,2,'S1 Pendidikan Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-015','Dr.','Lektor Kepala','S3 Pendidikan Ilmu Komputer\nS2 Informatika\nS1 Pendidikan Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: IT of Education, Multimedia.','IT of Education, Multimedia','Multimedia Pembelajaran, TI Pendidikan',NULL,'5979725','57203080467','rrTDqQ4AAAAJ','0000-0002-0750-1292',760.80,330.40,13,690,'2026-11-23 04:11:44','2026-12-14 04:11:44','2026-12-14 04:11:44'),
+(16,19,1,'S1 Pendidikan Ilmu Komputer','UPI-CS-016','Dr.','Lektor','S3 Ilmu Komputer\nS2 Informatika\nS1 Pendidikan Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Software Engineering, Information System, Multimedia.','Software Engineering, Information System, Multimedia','Rekayasa Perangkat Lunak, Sistem Informasi, Multimedia',NULL,'5989839','57100941542','taeQW0AAAAJ',NULL,360.40,170.50,7,190,'2026-11-16 04:11:45','2026-12-14 04:11:45','2026-12-14 04:11:45'),
+(17,20,1,'S1 Pendidikan Ilmu Komputer','UPI-CS-017','Dr.','Lektor','S3 Pendidikan\nS2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Education, Information System.','Education, Information System','Sistem Informasi, Pendidikan',NULL,'5991008','57193880372','3YFIydUAAAAJ',NULL,340.20,150.10,6,160,'2026-11-18 04:11:45','2026-12-14 04:11:45','2026-12-14 04:11:45'),
+(18,21,4,'S1 Pendidikan Ilmu Komputer','UPI-CS-018','Dr.','Lektor','S3 Pendidikan\nS2 Pendidikan Ilmu Komputer\nS1 Matematika','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: CS Education, Mathematics Education, Evaluation.','CS Education, Mathematics Education, Evaluation','Pendidikan Ilmu Komputer, Evaluasi Pembelajaran',NULL,'5981240','57190939845','hvxL7q0AAAAJ',NULL,300.00,155.00,6,145,'2026-11-11 04:11:46','2026-12-14 04:11:46','2026-12-14 04:11:46'),
+(19,22,5,'S1 Pendidikan Ilmu Komputer, S2 Pendidikan Ilmu Komputer','UPI-CS-019','Dr.','Lektor','S3 Pendidikan Ilmu Komputer\nS2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Learning Technology, Service Computing, Information System.','Learning Technology, Service Computing, IS','Teknologi Pembelajaran, Service Computing, Sistem Informasi',NULL,'5993187','57190936968','rpJd1CoAAAAJ',NULL,310.30,160.90,6,130,'2026-11-09 04:11:46','2026-12-14 04:11:46','2026-12-14 04:11:46'),
+(20,23,3,'S1 Pendidikan Ilmu Komputer','UPI-CS-020',NULL,'Lektor','S2 Matematika\nS1 Matematika','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Simulation and Modelling, Optimization, Statistics.','Simulation and Modelling, Optimization, Statistics','Simulasi dan Pemodelan, Optimasi, Statistika',NULL,'5992648','57193152181','AQOLTYAAAAJ',NULL,280.40,140.20,6,120,'2026-11-20 04:11:46','2026-12-14 04:11:46','2026-12-14 04:11:46'),
+(21,24,1,'S1 Pendidikan Ilmu Komputer','UPI-CS-021','Dr.','Lektor','S3 Pendidikan Ilmu Komputer\nS2 Ilmu Komputer\nS1 Pendidikan Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Information System.','Information System','Sistem Informasi',NULL,'6111743','57190064976','0Ex8bLEAAAAJ',NULL,260.10,130.00,5,98,'2026-11-17 04:11:47','2026-12-14 04:11:47','2026-12-14 04:11:47'),
+(22,25,3,'S1 Pendidikan Ilmu Komputer','UPI-CS-022',NULL,'Lektor','S2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Data Science, Business Intelligence.','Data Science, Business Intelligent','Data Science, Business Intelligence',NULL,'6143243','57193714299','zn2mof4AAAAJ',NULL,250.60,150.80,5,110,'2026-12-03 04:11:47','2026-12-14 04:11:47','2026-12-14 04:11:47'),
+(23,26,1,'S1 Pendidikan Ilmu Komputer','UPI-CS-023',NULL,'Asisten Ahli','S2 Informatika\nS1 Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Mobile Programming, Mobile Learning, Information System, Software Engineering, VR.','Mobile Programming, Mobile Learning, IS, SE, VR','Mobile Programming, Mobile Learning, VR',NULL,'6653131','57209023101','Tn7V5kEAAAAJ',NULL,180.20,120.40,4,60,'2026-11-12 04:11:47','2026-12-14 04:11:47','2026-12-14 04:11:47'),
+(24,27,1,'S1 Pendidikan Ilmu Komputer','UPI-CS-024',NULL,'Lektor','S2 Informatika\nS1 Pendidikan Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Natural Language Interface to Database, Business Intelligence, Software Engineering.','Natural Language Interface to DB, BI, SE','Basis Data, Business Intelligence, Rekayasa Perangkat Lunak',NULL,NULL,NULL,'Ma6n600AAAAJ',NULL,210.00,125.00,4,72,'2026-11-04 04:11:48','2026-12-14 04:11:48','2026-12-14 04:11:48'),
+(25,28,2,'S1 Pendidikan Ilmu Komputer','UPI-CS-025',NULL,'Asisten Ahli','S2 Desain\nS1 Desain','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Graphic Design, Multimedia.','Graphic Design, Multimedia','Desain Grafis, Multimedia',NULL,NULL,NULL,'d2yneW4AAAAJ',NULL,95.00,70.00,2,24,NULL,'2026-12-14 04:11:48','2026-12-14 04:11:48'),
+(26,29,4,'S1 Pendidikan Ilmu Komputer','UPI-CS-026',NULL,'Asisten Ahli','S2 Pendidikan\nS1 Pendidikan Ilmu Komputer','Dosen Program Studi S1 Pendidikan Ilmu Komputer UPI. Bidang: Education, Multimedia.','Education, Multimedia','Pendidikan, Multimedia',NULL,NULL,NULL,'UL4edlJAAAAJ',NULL,90.00,68.00,2,20,NULL,'2026-12-14 04:11:48','2026-12-14 04:11:48'),
+(27,30,2,'S2 Pendidikan Ilmu Komputer','UPI-CS-027','Dr.','Lektor Kepala','S3 Engineering\nS2 Teknik Elektro\nS1 Pendidikan Teknik Elektro','Dosen pengampu Program Studi S2 Pendidikan Ilmu Komputer UPI. Bidang: Internet of Things (IoT).','Internet of Things (IoT)','Internet of Things, Sistem Embedded',NULL,'5979316','56032914600','McZmgU4AAAAJ',NULL,650.00,290.00,12,510,'2026-12-07 04:11:49','2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `lecturers` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `migrations`
---
-
 DROP TABLE IF EXISTS `migrations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -314,12 +266,8 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `migrations`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `migrations` WRITE;
@@ -337,16 +285,13 @@ INSERT INTO `migrations` VALUES
 (10,'2026_12_12_090006_create_topic_applications_table',1),
 (11,'2026_12_12_090007_create_research_news_table',1),
 (12,'2026_12_12_090008_create_lecturer_bookmarks_table',1),
-(13,'2026_12_12_090009_create_sync_logs_table',1);
+(13,'2026_12_12_090009_create_sync_logs_table',1),
+(14,'2026_12_14_000010_add_profile_fields_to_lecturers_table',1),
+(15,'2026_12_14_000011_add_kbk_fields_table',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `password_reset_tokens`
---
-
 DROP TABLE IF EXISTS `password_reset_tokens`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -358,10 +303,6 @@ CREATE TABLE `password_reset_tokens` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `password_reset_tokens`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `password_reset_tokens` WRITE;
 /*!40000 ALTER TABLE `password_reset_tokens` DISABLE KEYS */;
@@ -369,11 +310,6 @@ LOCK TABLES `password_reset_tokens` WRITE;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `personal_access_tokens`
---
-
 DROP TABLE IF EXISTS `personal_access_tokens`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -392,27 +328,16 @@ CREATE TABLE `personal_access_tokens` (
   UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
   KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
   KEY `personal_access_tokens_expires_at_index` (`expires_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `personal_access_tokens`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `personal_access_tokens` WRITE;
 /*!40000 ALTER TABLE `personal_access_tokens` DISABLE KEYS */;
-INSERT INTO `personal_access_tokens` VALUES
-(3,'App\\Models\\User',1,'scholara-spa','0514b837c55c9924ac9f184ebaeff468ff0df8e0865c8d5e0885802dbfa326fa','[\"*\"]','2026-12-13 04:05:52',NULL,'2026-12-13 04:05:51','2026-12-13 04:05:52');
 /*!40000 ALTER TABLE `personal_access_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `publications`
---
-
 DROP TABLE IF EXISTS `publications`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -436,55 +361,70 @@ CREATE TABLE `publications` (
   KEY `publications_year_index` (`year`),
   KEY `publications_source_index` (`source`),
   CONSTRAINT `publications_lecturer_id_foreign` FOREIGN KEY (`lecturer_id`) REFERENCES `lecturers` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=54 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `publications`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `publications` WRITE;
 /*!40000 ALTER TABLE `publications` DISABLE KEYS */;
 INSERT INTO `publications` VALUES
-(1,1,'Analisis Kualitas Perangkat Lunak Menggunakan Metode SonarQube pada Sistem Informasi Akademik',2024,'Jurnal Sistem Informasi (JSI)',28,'sinta','https://scholar.google.com/scholar?q=Analisis+Kualitas+Perangkat+Lunak+Menggunakan+Metode+SonarQube+pada+Sistem+Informasi+Akademik',2,0,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(2,1,'Penerapan Clean Architecture pada Pengembangan Aplikasi Web Modular',2023,'Jurnal Teknologi Informasi dan Ilmu Komputer (JTIIK)',34,'scholar','https://scholar.google.com/scholar?q=Penerapan+Clean+Architecture+pada+Pengembangan+Aplikasi+Web+Modular',2,0,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(3,1,'Pengujian Otomatis REST API dengan Pendekatan Behavior-Driven Development',2025,'International Journal of Software Engineering',12,'scholar','https://scholar.google.com/scholar?q=Pengujian+Otomatis+REST+API+dengan+Pendekatan+Behavior-Driven+Development',1,1,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(4,1,'Refactoring Berbasis Code Smell untuk Meningkatkan Maintainability Aplikasi Laravel',2022,'Jurnal Edukasi dan Penelitian Informatika',19,'sinta','https://scholar.google.com/scholar?q=Refactoring+Berbasis+Code+Smell+untuk+Meningkatkan+Maintainability+Aplikasi+Laravel',3,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(5,1,'Model DevOps untuk Percepatan Rilis Perangkat Lunak di Lingkungan Pendidikan',2026,'Jurnal RESTI',4,'sinta','https://scholar.google.com/scholar?q=Model+DevOps+untuk+Percepatan+Rilis+Perangkat+Lunak+di+Lingkungan+Pendidikan',2,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(6,2,'Deteksi Dini Penyakit Daun Padi Menggunakan Convolutional Neural Network',2024,'IEEE Access',86,'scholar','https://scholar.google.com/scholar?q=Deteksi+Dini+Penyakit+Daun+Padi+Menggunakan+Convolutional+Neural+Network',1,1,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(7,2,'Optimasi Hyperparameter CNN dengan Algoritma Genetika untuk Klasifikasi Citra Medis',2023,'International Journal of Intelligent Systems',64,'scholar','https://scholar.google.com/scholar?q=Optimasi+Hyperparameter+CNN+dengan+Algoritma+Genetika+untuk+Klasifikasi+Citra+Medis',1,1,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(8,2,'Analisis Sentimen Kebijakan Pendidikan pada Media Sosial X Menggunakan IndoBERT',2025,'Jurnal Ilmu Komputer dan Informasi',31,'sinta','https://scholar.google.com/scholar?q=Analisis+Sentimen+Kebijakan+Pendidikan+pada+Media+Sosial+X+Menggunakan+IndoBERT',2,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(9,2,'Sistem Rekomendasi Mata Kuliah Pilihan Berbasis Collaborative Filtering',2022,'Jurnal Teknologi Informasi dan Pendidikan',22,'sinta','https://scholar.google.com/scholar?q=Sistem+Rekomendasi+Mata+Kuliah+Pilihan+Berbasis+Collaborative+Filtering',2,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(10,2,'Explainable AI untuk Transparansi Model Prediksi Kelulusan Mahasiswa',2026,'Jurnal RESTI',7,'sinta','https://scholar.google.com/scholar?q=Explainable+AI+untuk+Transparansi+Model+Prediksi+Kelulusan+Mahasiswa',2,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(11,2,'Segmentasi Citra Histopatologi dengan U-Net dan Attention Gate',2021,'Computers in Biology and Medicine',118,'scholar','https://scholar.google.com/scholar?q=Segmentasi+Citra+Histopatologi+dengan+U-Net+dan+Attention+Gate',1,1,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(12,3,'Evaluasi Keamanan Jaringan Kampus Menggunakan Metode Penetration Testing',2023,'Jurnal Sistem Informasi dan Teknologi',17,'sinta','https://scholar.google.com/scholar?q=Evaluasi+Keamanan+Jaringan+Kampus+Menggunakan+Metode+Penetration+Testing',3,0,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(13,3,'Implementasi Software Defined Network pada Laboratorium Komputer',2024,'International Journal of Computer Networks',25,'scholar','https://scholar.google.com/scholar?q=Implementasi+Software+Defined+Network+pada+Laboratorium+Komputer',2,1,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(14,3,'Analisis Kinerja Protokol MQTT untuk Sistem Monitoring IoT',2025,'Jurnal Teknik Informatika',9,'scholar','https://scholar.google.com/scholar?q=Analisis+Kinerja+Protokol+MQTT+untuk+Sistem+Monitoring+IoT',3,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(15,3,'Klasifikasi Trafik Jaringan Menggunakan Machine Learning',2022,'Jurnal Media Informatika',14,'sinta','https://scholar.google.com/scholar?q=Klasifikasi+Trafik+Jaringan+Menggunakan+Machine+Learning',4,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(16,4,'Pengembangan Aplikasi Mobile Learning Berbasis Flutter untuk Pembelajaran Daring',2024,'Jurnal Pendidikan Teknologi Informasi',11,'sinta','https://scholar.google.com/scholar?q=Pengembangan+Aplikasi+Mobile+Learning+Berbasis+Flutter+untuk+Pembelajaran+Daring',3,0,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(17,4,'Perancangan UI/UX Aplikasi Koperasi Sekolah dengan Metode Design Thinking',2025,'Jurnal Desain Komunikasi Visual',5,'sinta','https://scholar.google.com/scholar?q=Perancangan+UI%2FUX+Aplikasi+Koperasi+Sekolah+dengan+Metode+Design+Thinking',4,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(18,4,'Implementasi Microservices pada Sistem Informasi Perpustakaan',2023,'Jurnal Informatika',8,'scholar','https://scholar.google.com/scholar?q=Implementasi+Microservices+pada+Sistem+Informasi+Perpustakaan',3,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(19,5,'Penerapan Natural Language Processing untuk Chatbot Layanan Akademik',2024,'International Journal of Advanced Computer Science',50,'scholar','https://scholar.google.com/scholar?q=Penerapan+Natural+Language+Processing+untuk+Chatbot+Layanan+Akademik',1,1,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:22:08'),
-(20,5,'Deteksi Plagiarisme Teks Bahasa Indonesia Menggunakan Sentence-BERT',2023,'Jurnal Ilmu Komputer dan Informasi',29,'sinta','https://scholar.google.com/scholar?q=Deteksi+Plagiarisme+Teks+Bahasa+Indonesia+Menggunakan+Sentence-BERT',2,0,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(21,5,'Prediksi Prestasi Mahasiswa Menggunakan Ensemble Learning',2025,'Jurnal RESTI',18,'sinta','https://scholar.google.com/scholar?q=Prediksi+Prestasi+Mahasiswa+Menggunakan+Ensemble+Learning',2,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(22,5,'Augmentasi Data untuk Meningkatkan Robustness Model Klasifikasi Teks',2022,'Jurnal Teknologi Informasi',13,'scholar','https://scholar.google.com/scholar?q=Augmentasi+Data+untuk+Meningkatkan+Robustness+Model+Klasifikasi+Teks',3,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(23,5,'Analisis Emosi Ulasan E-Commerce Menggunakan IndoBERT',2026,'Jurnal Sistem Informasi',3,'sinta','https://scholar.google.com/scholar?q=Analisis+Emosi+Ulasan+E-Commerce+Menggunakan+IndoBERT',2,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(24,6,'Implementasi Load Balancing pada Server Web Menggunakan Nginx',2025,'Jurnal Sistem Informasi & Jaringan',4,'manual','https://scholar.google.com/scholar?q=Implementasi+Load+Balancing+pada+Server+Web+Menggunakan+Nginx',4,0,1,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(25,6,'Monitoring Suhu dan Kelembaban Ruang Server Berbasis IoT',2024,'Jurnal Teknik Elektro',6,'sinta','https://scholar.google.com/scholar?q=Monitoring+Suhu+dan+Kelembaban+Ruang+Server+Berbasis+IoT',3,0,0,NULL,'2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(26,5,'Peningkatan Akurasi Klasifikasi Teks Bahasa Indonesia dengan Data Augmentasi',2025,'International Journal of Advanced Computer Science',22,'sinta','https://scholar.google.com/scholar?q=Peningkatan+Akurasi+Klasifikasi+Teks+Bahasa+Indonesia+dengan+Data+Augmentasi',2,0,0,'SINTA-5-1','2026-12-12 01:22:08','2026-12-12 01:22:08'),
-(27,5,'Penerapan Retrieval-Augmented Generation untuk Asisten Akademik',2024,'Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)',18,'sinta','https://scholar.google.com/scholar?q=Penerapan+Retrieval-Augmented+Generation+untuk+Asisten+Akademik',3,1,0,'SINTA-5-2','2026-12-12 01:22:08','2026-12-12 01:22:08'),
-(28,5,'Optimasi Hyperparameter Model Ensemble untuk Prediksi Kelulusan',2024,'Jurnal Ilmu Komputer dan Informasi',45,'scholar','https://scholar.google.com/scholar?q=Optimasi+Hyperparameter+Model+Ensemble+untuk+Prediksi+Kelulusan',2,0,0,'SCHOLAR-5-1','2026-12-12 01:22:08','2026-12-12 01:22:08'),
-(29,5,'Deteksi Objek Real-Time pada Perangkat Tepi Menggunakan MobileNet-SSD',2026,'Jurnal Sistem Informasi dan Teknologi',51,'scholar','https://scholar.google.com/scholar?q=Deteksi+Objek+Real-Time+pada+Perangkat+Tepi+Menggunakan+MobileNet-SSD',3,1,0,'SCHOLAR-5-2','2026-12-12 01:22:08','2026-12-12 01:22:08');
+(1,1,'Multimedia Learning System for Computer Science Education',2024,'Jurnal Pendidikan Teknologi dan Kejuruan',34,'scholar','https://scholar.google.com/scholar?q=Multimedia+Learning+System+for+Computer+Science+Education',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(2,1,'Pengembangan Media Pembelajaran Interaktif Berbasis Web',2023,'Jurnal Edukasi dan Penelitian Informatika',21,'sinta','https://scholar.google.com/scholar?q=Pengembangan+Media+Pembelajaran+Interaktif+Berbasis+Web',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(3,1,'Model E-Learning Adaptif untuk Pembelajaran Pemrograman',2025,'International Journal of Emerging Technologies in Learning',18,'scholar','https://scholar.google.com/scholar?q=Model+E-Learning+Adaptif+untuk+Pembelajaran+Pemrograman',1,1,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(4,2,'Rough Set Based Feature Selection for Student Performance Prediction',2024,'IEEE Access',96,'scholar','https://scholar.google.com/scholar?q=Rough+Set+Based+Feature+Selection+for+Student+Performance+Prediction',1,1,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(5,2,'Machine Learning for Educational Data Mining: A Survey',2023,'Expert Systems with Applications',74,'scholar','https://scholar.google.com/scholar?q=Machine+Learning+for+Educational+Data+Mining%3A+A+Survey',1,1,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(6,2,'Big Data Analytics Framework for Academic Quality Assurance',2025,'Jurnal RESTI',15,'sinta','https://scholar.google.com/scholar?q=Big+Data+Analytics+Framework+for+Academic+Quality+Assurance',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(7,3,'Named Entity Recognition untuk Teks Bahasa Indonesia Menggunakan BiLSTM-CRF',2024,'Jurnal Ilmu Komputer dan Informasi',28,'sinta','https://scholar.google.com/scholar?q=Named+Entity+Recognition+untuk+Teks+Bahasa+Indonesia+Menggunakan+BiLSTM-CRF',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(8,3,'Klasifikasi Teks Berita Bahasa Indonesia dengan Transformer',2023,'Jurnal Teknologi Informasi dan Ilmu Komputer',19,'scholar','https://scholar.google.com/scholar?q=Klasifikasi+Teks+Berita+Bahasa+Indonesia+dengan+Transformer',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(9,4,'Analisis Keamanan Algoritma Kriptografi pada Sistem E-Voting',2024,'Jurnal Sistem Informasi',14,'sinta','https://scholar.google.com/scholar?q=Analisis+Keamanan+Algoritma+Kriptografi+pada+Sistem+E-Voting',3,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(10,4,'Implementasi Secure Hash untuk Integritas Data Akademik',2022,'Jurnal Informatika',11,'sinta','https://scholar.google.com/scholar?q=Implementasi+Secure+Hash+untuk+Integritas+Data+Akademik',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(11,5,'Graph Coloring Approach for Course Timetabling Problem',2023,'International Journal of Computer Science',22,'scholar','https://scholar.google.com/scholar?q=Graph+Coloring+Approach+for+Course+Timetabling+Problem',2,1,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(12,5,'Negotiation Model for Automated Meeting Scheduling',2025,'Jurnal RESTI',9,'sinta','https://scholar.google.com/scholar?q=Negotiation+Model+for+Automated+Meeting+Scheduling',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(13,6,'Evaluasi Tata Kelola TI Menggunakan COBIT pada Perguruan Tinggi',2024,'Jurnal Sistem Informasi (JSI)',26,'sinta','https://scholar.google.com/scholar?q=Evaluasi+Tata+Kelola+TI+Menggunakan+COBIT+pada+Perguruan+Tinggi',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(14,6,'Perencanaan Strategis SI/TI untuk Program Studi Berbasis TOGAF',2023,'Jurnal Teknologi Informasi dan Ilmu Komputer',17,'scholar','https://scholar.google.com/scholar?q=Perencanaan+Strategis+SI%2FTI+untuk+Program+Studi+Berbasis+TOGAF',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(15,7,'Digital Learning Technology Adoption in Higher Education',2024,'Jurnal Pendidikan Teknologi Informasi',20,'sinta','https://scholar.google.com/scholar?q=Digital+Learning+Technology+Adoption+in+Higher+Education',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(16,7,'Model Blended Learning untuk Mata Kuliah Pemrograman',2022,'Jurnal Edukasi dan Penelitian Informatika',13,'sinta','https://scholar.google.com/scholar?q=Model+Blended+Learning+untuk+Mata+Kuliah+Pemrograman',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(17,8,'Perancangan Sistem Informasi Monitoring Tugas Akhir',2024,'Jurnal Informatika UPI',5,'manual','https://scholar.google.com/scholar?q=Perancangan+Sistem+Informasi+Monitoring+Tugas+Akhir',4,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(18,9,'Knowledge Management System untuk Dokumentasi Penelitian Dosen',2024,'Jurnal Sistem Informasi',8,'sinta','https://scholar.google.com/scholar?q=Knowledge+Management+System+untuk+Dokumentasi+Penelitian+Dosen',3,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(19,9,'Perancangan Basis Data Akademik Berbasis Microservices',2025,'Jurnal Teknologi Informasi',4,'manual','https://scholar.google.com/scholar?q=Perancangan+Basis+Data+Akademik+Berbasis+Microservices',4,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(20,10,'Network Monitoring System Using SNMP for Campus Infrastructure',2024,'International Journal of Computer Networks',18,'scholar','https://scholar.google.com/scholar?q=Network+Monitoring+System+Using+SNMP+for+Campus+Infrastructure',2,1,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(21,10,'Software Engineering Practices in Student Project Management',2023,'Jurnal Edukasi dan Penelitian Informatika',12,'sinta','https://scholar.google.com/scholar?q=Software+Engineering+Practices+in+Student+Project+Management',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(22,11,'Evaluasi Usability Aplikasi Pembelajaran Pemrograman',2024,'Jurnal Teknologi Informasi dan Ilmu Komputer',23,'sinta','https://scholar.google.com/scholar?q=Evaluasi+Usability+Aplikasi+Pembelajaran+Pemrograman',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(23,11,'Model Pembelajaran Pemrograman Berbasis Computational Thinking',2023,'Jurnal Pendidikan Teknologi Informasi',16,'sinta','https://scholar.google.com/scholar?q=Model+Pembelajaran+Pemrograman+Berbasis+Computational+Thinking',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(24,12,'Deteksi Objek pada Citra Pertanian Menggunakan YOLO',2024,'Jurnal Ilmu Komputer dan Informasi',21,'sinta','https://scholar.google.com/scholar?q=Deteksi+Objek+pada+Citra+Pertanian+Menggunakan+YOLO',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(25,12,'Machine Learning untuk Klasifikasi Citra Daun Tanaman',2025,'Jurnal RESTI',10,'sinta','https://scholar.google.com/scholar?q=Machine+Learning+untuk+Klasifikasi+Citra+Daun+Tanaman',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(26,13,'Technology Acceptance Model for E-Learning in Higher Education',2023,'Jurnal Pendidikan Teknologi dan Kejuruan',27,'sinta','https://scholar.google.com/scholar?q=Technology+Acceptance+Model+for+E-Learning+in+Higher+Education',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(27,13,'Evaluasi Media Pembelajaran Digital pada Mata Kuliah Jaringan',2024,'Jurnal Edukasi dan Penelitian Informatika',14,'sinta','https://scholar.google.com/scholar?q=Evaluasi+Media+Pembelajaran+Digital+pada+Mata+Kuliah+Jaringan',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(28,14,'Manajemen Sistem Informasi Pendidikan di Perguruan Tinggi',2024,'Jurnal Administrasi Pendidikan',19,'sinta','https://scholar.google.com/scholar?q=Manajemen+Sistem+Informasi+Pendidikan+di+Perguruan+Tinggi',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(29,14,'E-Learning Readiness pada Program Studi Pendidikan Ilmu Komputer',2023,'Jurnal Pendidikan Teknologi Informasi',15,'sinta','https://scholar.google.com/scholar?q=E-Learning+Readiness+pada+Program+Studi+Pendidikan+Ilmu+Komputer',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(30,15,'Multimedia Interaktif untuk Pembelajaran Algoritma dan Pemrograman',2024,'Jurnal Teknologi Informasi dan Ilmu Komputer',31,'sinta','https://scholar.google.com/scholar?q=Multimedia+Interaktif+untuk+Pembelajaran+Algoritma+dan+Pemrograman',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(31,15,'Penerapan Gamifikasi pada Media Pembelajaran Berbasis Web',2023,'Jurnal Edukasi dan Penelitian Informatika',24,'sinta','https://scholar.google.com/scholar?q=Penerapan+Gamifikasi+pada+Media+Pembelajaran+Berbasis+Web',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(32,16,'Analisis Kualitas Kode Perangkat Lunak Mahasiswa Menggunakan Static Analysis',2024,'Jurnal Sistem Informasi',12,'sinta','https://scholar.google.com/scholar?q=Analisis+Kualitas+Kode+Perangkat+Lunak+Mahasiswa+Menggunakan+Static+Analysis',3,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(33,16,'Pengembangan Learning Management System dengan Arsitektur Modular',2025,'Jurnal RESTI',8,'sinta','https://scholar.google.com/scholar?q=Pengembangan+Learning+Management+System+dengan+Arsitektur+Modular',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(34,17,'Sistem Informasi Monitoring Capaian Pembelajaran Lulusan',2024,'Jurnal Sistem Informasi',10,'sinta','https://scholar.google.com/scholar?q=Sistem+Informasi+Monitoring+Capaian+Pembelajaran+Lulusan',3,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(35,17,'Evaluasi Implementasi Kurikulum Berbasis Outcome Based Education',2023,'Jurnal Pendidikan Teknologi Informasi',9,'sinta','https://scholar.google.com/scholar?q=Evaluasi+Implementasi+Kurikulum+Berbasis+Outcome+Based+Education',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(36,18,'Computational Thinking Assessment for Computer Science Education Students',2024,'Jurnal Pendidikan Teknologi dan Kejuruan',16,'sinta','https://scholar.google.com/scholar?q=Computational+Thinking+Assessment+for+Computer+Science+Education+Students',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(37,18,'Evaluasi Pembelajaran Pemrograman dengan Pendekatan Formatif',2023,'Jurnal Edukasi dan Penelitian Informatika',11,'sinta','https://scholar.google.com/scholar?q=Evaluasi+Pembelajaran+Pemrograman+dengan+Pendekatan+Formatif',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(38,19,'Service Computing for Learning Analytics Platform',2024,'Jurnal Teknologi Informasi dan Ilmu Komputer',13,'sinta','https://scholar.google.com/scholar?q=Service+Computing+for+Learning+Analytics+Platform',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(39,19,'Implementasi Dashboard Monitoring Pembelajaran Daring',2025,'Jurnal Sistem Informasi',7,'sinta','https://scholar.google.com/scholar?q=Implementasi+Dashboard+Monitoring+Pembelajaran+Daring',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(40,20,'Optimasi Penjadwalan Kuliah Menggunakan Algoritma Genetika',2024,'Jurnal Ilmu Komputer dan Informasi',12,'sinta','https://scholar.google.com/scholar?q=Optimasi+Penjadwalan+Kuliah+Menggunakan+Algoritma+Genetika',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(41,20,'Model Simulasi Antrian Layanan Akademik',2023,'Jurnal RESTI',9,'sinta','https://scholar.google.com/scholar?q=Model+Simulasi+Antrian+Layanan+Akademik',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(42,21,'Perancangan Sistem Informasi Tracer Study Program Studi',2024,'Jurnal Sistem Informasi',10,'sinta','https://scholar.google.com/scholar?q=Perancangan+Sistem+Informasi+Tracer+Study+Program+Studi',3,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(43,21,'Evaluasi Kepuasan Pengguna Sistem Informasi Akademik',2023,'Jurnal Teknologi Informasi',8,'sinta','https://scholar.google.com/scholar?q=Evaluasi+Kepuasan+Pengguna+Sistem+Informasi+Akademik',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(44,22,'Business Intelligence Dashboard for Student Academic Performance',2024,'Jurnal Ilmu Komputer dan Informasi',14,'sinta','https://scholar.google.com/scholar?q=Business+Intelligence+Dashboard+for+Student+Academic+Performance',2,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(45,22,'Data Mining untuk Prediksi Kelulusan Mahasiswa Tepat Waktu',2025,'Jurnal RESTI',11,'sinta','https://scholar.google.com/scholar?q=Data+Mining+untuk+Prediksi+Kelulusan+Mahasiswa+Tepat+Waktu',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(46,23,'Pengembangan Aplikasi Mobile Learning untuk Pembelajaran Jaringan',2024,'Jurnal Pendidikan Teknologi Informasi',7,'sinta','https://scholar.google.com/scholar?q=Pengembangan+Aplikasi+Mobile+Learning+untuk+Pembelajaran+Jaringan',3,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(47,23,'Virtual Reality untuk Simulasi Praktikum Jaringan Komputer',2025,'Jurnal Edukasi dan Penelitian Informatika',5,'sinta','https://scholar.google.com/scholar?q=Virtual+Reality+untuk+Simulasi+Praktikum+Jaringan+Komputer',3,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(48,24,'Natural Language Interface untuk Basis Data Akademik',2023,'Jurnal Teknologi Informasi dan Ilmu Komputer',9,'sinta','https://scholar.google.com/scholar?q=Natural+Language+Interface+untuk+Basis+Data+Akademik',3,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(49,24,'Rancang Bangun Aplikasi Pembelajaran Pemrograman Berbasis Web',2024,'Jurnal Edukasi dan Penelitian Informatika',6,'sinta','https://scholar.google.com/scholar?q=Rancang+Bangun+Aplikasi+Pembelajaran+Pemrograman+Berbasis+Web',4,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(50,25,'Desain Antarmuka Media Pembelajaran Interaktif untuk Siswa SMK',2024,'Jurnal Desain Komunikasi Visual',4,'sinta','https://scholar.google.com/scholar?q=Desain+Antarmuka+Media+Pembelajaran+Interaktif+untuk+Siswa+SMK',4,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(51,26,'Pengembangan Multimedia Pembelajaran untuk Mata Kuliah Desain Web',2024,'Jurnal Pendidikan Teknologi Informasi',5,'sinta','https://scholar.google.com/scholar?q=Pengembangan+Multimedia+Pembelajaran+untuk+Mata+Kuliah+Desain+Web',4,0,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(52,27,'IoT-Based Monitoring System for Smart Campus Environment',2024,'International Journal of Electrical and Computer Engineering',38,'scholar','https://scholar.google.com/scholar?q=IoT-Based+Monitoring+System+for+Smart+Campus+Environment',1,1,1,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(53,27,'Edge Computing Architecture for Smart Classroom',2023,'Jurnal RESTI',22,'sinta','https://scholar.google.com/scholar?q=Edge+Computing+Architecture+for+Smart+Classroom',2,0,0,NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `publications` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `research_news`
---
-
 DROP TABLE IF EXISTS `research_news`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -500,32 +440,20 @@ CREATE TABLE `research_news` (
   PRIMARY KEY (`id`),
   KEY `research_news_author_id_foreign` (`author_id`),
   CONSTRAINT `research_news_author_id_foreign` FOREIGN KEY (`author_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `research_news`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `research_news` WRITE;
 /*!40000 ALTER TABLE `research_news` DISABLE KEYS */;
 INSERT INTO `research_news` VALUES
-(1,1,'Pendaftaran Hibah Penelitian DRPM 2027 Dibuka','Pendaftaran hibah penelitian dan pengabdian masyarakat DRPM Kemdikbudristek tahun 2027 resmi dibuka. Dosen diharapkan menyiapkan proposal dan berkoordinasi dengan koordinator KBK masing-masing sebelum batas pengumpulan internal.','Hibah','2026-12-08','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(2,1,'Seminar Nasional Riset Informatika 2026','Program Studi Ilmu Komputer akan menyelenggarakan Seminar Nasional Riset Informatika 2026 dengan tema \"AI for Sustainable Society\". Kegiatan menghadirkan pembicara dari industri dan akademisi nasional.','Seminar','2026-12-05','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(3,1,'Dosen Ilmu Komputer Raih Best Paper di ICACSIS 2026','Tim peneliti dari KBK Kecerdasan Buatan meraih Best Paper Award pada konferensi ICACSIS 2026 untuk penelitian deteksi dini penyakit tanaman berbasis deep learning.','Prestasi','2026-11-28','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(4,1,'Batas Pengumpulan Proposal Skripsi Ganjil 2026/2027','Mahasiswa tingkat akhir diharapkan mengumpulkan proposal skripsi paling lambat 20 Desember 2026. Pastikan topik telah disetujui oleh dosen pembimbing melalui portal pengajuan minat.','Akademik','2026-12-10','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(5,1,'Workshop Penulisan Artikel Ilmiah Terindeks Scopus','Workshop penulisan artikel ilmiah akan dilaksanakan secara hybrid pada 15 Januari 2027. Peserta akan mendapatkan pendampingan struktur artikel, pemilihan jurnal, dan strategi respons reviewer.','Workshop','2026-11-20','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(6,1,'Kerja Sama Riset dengan Universitas di Jepang','Prodi Ilmu Komputer menjalin kerja sama riset bidang computer vision dan smart agriculture dengan universitas mitra di Jepang. Peluang mobilitas dosen dan mahasiswa akan diumumkan pada semester berikutnya.','Kerja Sama','2026-11-12','2026-12-12 01:21:40','2026-12-12 01:21:40');
+(1,1,'Tim Ilmu Komputer UPI Mempresentasikan Riset AI untuk Pendidikan','Departemen Pendidikan Ilmu Komputer FPMIPA UPI mempresentasikan sejumlah riset kecerdasan artifisial yang berfokus pada pembelajaran adaptif, analitik pembelajaran, dan dukungan pengambilan keputusan akademik.\n\nKegiatan ini melibatkan kolaborasi dosen dan mahasiswa dari berbagai kelompok bidang keahlian. Hasil riset akan diintegrasikan ke dalam pengembangan media dan sistem pembelajaran berbasis data.','Riset','2026-12-09','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(2,1,'Kolaborasi Riset IoT untuk Lingkungan Kampus Cerdas','Kelompok bidang keahlian Multimedia dan Jaringan mengembangkan prototipe perangkat Internet of Things untuk memantau kualitas udara dan kenyamanan ruang kelas.\n\nProyek ini menjadi ruang praktik bagi mahasiswa sekaligus kontribusi riset departemen pada pengembangan kampus cerdas.','Riset','2026-12-02','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(3,1,'Workshop Penulisan Publikasi Ilmiah untuk Mahasiswa Tingkat Akhir','Departemen menyelenggarakan workshop penulisan publikasi ilmiah bagi mahasiswa tingkat akhir. Materi mencakup struktur artikel, etika publikasi, dan strategi memilih jurnal tujuan.\n\nKegiatan ini mendukung peningkatan luaran riset mahasiswa dan dosen.','Pengumuman','2026-11-24','2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `research_news` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `researches`
---
-
 DROP TABLE IF EXISTS `researches`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -546,33 +474,24 @@ CREATE TABLE `researches` (
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `researches`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `researches` WRITE;
 /*!40000 ALTER TABLE `researches` DISABLE KEYS */;
 INSERT INTO `researches` VALUES
-(1,1,'Pengembangan Framework Pengujian Otomatis Aplikasi Web Berbasis AI','penelitian','Hibah Penelitian Internal UPI',2025,'Ketua','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(2,1,'Pelatihan DevOps untuk Guru SMK di Jawa Barat','abdimas','DRPM Kemdikbudristek',2024,'Ketua','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(3,2,'Model Deteksi Dini Hama Tanaman Berbasis Deep Learning','penelitian','Hibah Penelitian Dasar Unggulan',2025,'Ketua','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(4,2,'Implementasi Smart Farming di Desa Cibiru','abdimas','Program Kemitraan Masyarakat',2024,'Anggota','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(5,3,'Optimasi Keamanan Jaringan Kampus Berbasis Zero Trust','penelitian','Hibah Penelitian Internal UPI',2024,'Ketua','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(6,3,'Pelatihan Keamanan Digital untuk Perangkat Desa','abdimas','DRPM Kemdikbudristek',2025,'Ketua','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(7,4,'Aplikasi Digitalisasi UMKM Berbasis Web dan Mobile','abdimas','Hibah Abdimas Terpadu',2025,'Ketua','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(8,5,'Chatbot Akademik Multibahasa Berbasis Large Language Model','penelitian','Hibah Kompetitif Nasional',2026,'Ketua','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(9,5,'Pengembangan Korpus Bahasa Indonesia untuk Evaluasi Model Bahasa','penelitian','Kerja Sama Internasional',2024,'Anggota','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(10,6,'Sistem Monitoring Infrastruktur Jaringan Berbasis IoT','penelitian','Hibah Penelitian Internal UPI',2024,'Anggota','2026-12-12 01:21:40','2026-12-12 01:21:40');
+(1,6,'Perencanaan Strategis SI/TI untuk Tata Kelola Program Studi','penelitian','Hibah Internal UPI',2025,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(2,6,'Pendampingan Tata Kelola TI untuk Sekolah Mitra','abdimas','FPMIPA UPI',2024,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(3,2,'Model Prediksi Performa Akademik Mahasiswa Berbasis Machine Learning','penelitian','DRTPM Dikti',2024,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(4,2,'Pelatihan AI Dasar untuk Guru Sekolah Menengah','abdimas','Program Kemitraan Masyarakat',2025,'Anggota','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(5,1,'Pengembangan Media Pembelajaran Multimedia Interaktif','penelitian','Hibah Internal UPI',2024,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(6,15,'Gamifikasi Pembelajaran Algoritma untuk Mahasiswa Baru','penelitian','FPMIPA UPI',2025,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(7,4,'Audit Keamanan Sistem Informasi Akademik','penelitian','Internal Prodi',2023,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(8,3,'Sistem Analisis Teks Umpan Balik Pembelajaran Berbasis NLP','penelitian','DRTPM Dikti',2025,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(9,23,'Aplikasi Mobile Learning untuk Praktikum Jaringan Komputer','penelitian','Hibah Mahasiswa-Dosen',2024,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(10,27,'Sistem Monitoring Lingkungan Kampus Berbasis IoT','penelitian','Internal Prodi',2025,'Ketua','2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `researches` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `sessions`
---
-
 DROP TABLE IF EXISTS `sessions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -589,10 +508,6 @@ CREATE TABLE `sessions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `sessions`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `sessions` WRITE;
 /*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
@@ -600,11 +515,6 @@ LOCK TABLES `sessions` WRITE;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `sync_logs`
---
-
 DROP TABLE IF EXISTS `sync_logs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -624,35 +534,25 @@ CREATE TABLE `sync_logs` (
   KEY `sync_logs_lecturer_id_foreign` (`lecturer_id`),
   KEY `sync_logs_status_index` (`status`),
   CONSTRAINT `sync_logs_lecturer_id_foreign` FOREIGN KEY (`lecturer_id`) REFERENCES `lecturers` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `sync_logs`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `sync_logs` WRITE;
 /*!40000 ALTER TABLE `sync_logs` DISABLE KEYS */;
 INSERT INTO `sync_logs` VALUES
-(1,1,'Dr. Budi Santoso, M.Kom.','both','success','3 publikasi baru • 2 publikasi diperbarui',3,2,'Dr. Budi Santoso, M.Kom.','2026-12-10 01:21:40','2026-12-10 01:21:40'),
-(2,5,'Dr. Dewi Lestari, M.Sc.','both','success','2 publikasi baru • 4 publikasi diperbarui',2,4,'Dr. Budi Santoso, M.Kom.','2026-12-07 01:21:40','2026-12-07 01:21:40'),
-(3,2,'Prof. Dr. Siti Aminah, M.T.','both','success','1 publikasi baru • 3 publikasi diperbarui',1,3,'Admin Prodi','2026-11-23 01:21:40','2026-11-23 01:21:40'),
-(4,3,'Dr. Rina Kartika, M.Kom.','sinta','error','SINTA: koneksi timeout setelah 12 detik. Data cache lama dipertahankan.',0,0,'Admin Prodi','2026-11-02 01:21:40','2026-11-02 01:21:40'),
-(5,4,'Ahmad Fauzi, M.Kom.','both','success','2 publikasi baru • 1 publikasi diperbarui',2,1,'Admin Prodi','2026-10-19 01:21:40','2026-10-19 01:21:40'),
-(6,1,'Dr. Budi Santoso, M.Kom.','both','success','4 publikasi baru • 1 publikasi diperbarui',4,1,'Dr. Budi Santoso, M.Kom.','2026-12-06 01:21:40','2026-12-06 01:21:40'),
-(7,6,'Rizky Pratama, M.T.','sinta','error','SCHOLAR: ID Google Scholar belum diisi.',0,0,'Admin Prodi','2026-10-13 01:21:40','2026-10-13 01:21:40'),
-(8,3,'Dr. Rina Kartika, M.Kom.','both','success','3 publikasi baru • 2 publikasi diperbarui',3,2,'Admin Prodi','2026-11-01 01:21:40','2026-11-01 01:21:40'),
-(9,5,'Dr. Dewi Lestari, M.Sc.','both','success','4 publikasi baru • 1 publikasi diperbarui',4,1,'Admin Prodi','2026-12-12 01:22:08','2026-12-12 01:22:08');
+(1,11,'Rosa Ariani Sukamto, M.T.','both','success','3 publikasi baru, 2 publikasi diperbarui',3,2,'Dosen (sinkronisasi mandiri)','2026-12-12 04:11:49','2026-12-12 04:11:49'),
+(2,3,'Dr. Yudi Wibisono, M.T.','both','success','2 publikasi baru, 4 publikasi diperbarui',2,4,'Dosen (sinkronisasi mandiri)','2026-12-09 04:11:49','2026-12-09 04:11:49'),
+(3,2,'Prof. Dr. Lala Septem Riza, M.T.','both','success','1 publikasi baru, 3 publikasi diperbarui',1,3,'Admin Prodi','2026-11-25 04:11:49','2026-11-25 04:11:49'),
+(4,10,'Dr. Eddy Prasetyo Nugroho, M.T.','sinta','error','SINTA: koneksi timeout setelah 12 detik. Data cache lama dipertahankan.',0,0,'Admin Prodi','2026-11-04 04:11:49','2026-11-04 04:11:49'),
+(5,23,'Erlangga, M.T.','both','success','2 publikasi baru, 1 publikasi diperbarui',2,1,'Admin Prodi','2026-10-21 04:11:49','2026-10-21 04:11:49'),
+(6,1,'Prof. Dr. Munir, M.IT., Ph.D.','both','success','4 publikasi baru, 1 publikasi diperbarui',4,1,'Dosen (sinkronisasi mandiri)','2026-12-08 04:11:49','2026-12-08 04:11:49'),
+(7,25,'Andini Setya Arianti, S.Ds., M.Ds.','sinta','error','SINTA: ID SINTA belum diisi.',0,0,'Admin Prodi','2026-10-15 04:11:49','2026-10-15 04:11:49'),
+(8,6,'Dr. Asep Wahyudin, M.T.','both','success','3 publikasi baru, 2 publikasi diperbarui',3,2,'Admin Prodi','2026-11-03 04:11:49','2026-11-03 04:11:49');
 /*!40000 ALTER TABLE `sync_logs` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `thesis_topics`
---
-
 DROP TABLE IF EXISTS `thesis_topics`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -672,32 +572,23 @@ CREATE TABLE `thesis_topics` (
 ) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `thesis_topics`
---
-
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `thesis_topics` WRITE;
 /*!40000 ALTER TABLE `thesis_topics` DISABLE KEYS */;
 INSERT INTO `thesis_topics` VALUES
-(1,1,'Pengembangan Sistem Informasi Akademik Berbasis Microservices','Perancangan dan implementasi sistem informasi akademik modular menggunakan arsitektur microservices, API gateway, dan container orchestration.',3,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(2,1,'Otomatisasi Pengujian Perangkat Lunak Menggunakan AI','Eksplorasi pemanfaatan model bahasa besar untuk membangkitkan skenario pengujian dan mendeteksi kerentanan pada aplikasi web.',2,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(3,2,'Deteksi Objek Berbasis Deep Learning untuk Pertanian','Implementasi model deteksi objek real-time untuk identifikasi hama dan penyakit tanaman pada citra drone maupun kamera lapangan.',3,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(4,2,'Analisis Sentimen Media Sosial Berbahasa Indonesia','Pengembangan pipeline analisis sentimen untuk kebijakan publik menggunakan IndoBERT dan teknik domain adaptation.',2,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(5,3,'Implementasi Zero Trust Network pada Kampus','Perancangan arsitektur keamanan Zero Trust untuk lingkungan kampus dengan identitas terpusat dan segmentasi akses.',2,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(6,3,'Monitoring Jaringan Berbasis Machine Learning','Deteksi anomali trafik jaringan menggunakan model unsupervised learning dan visualisasi dashboard real-time.',1,'penuh','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(7,4,'Aplikasi Mobile untuk Digitalisasi UMKM','Perancangan aplikasi mobile pencatatan transaksi dan katalog produk untuk UMKM dengan pendekatan design thinking.',2,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(8,5,'Chatbot Akademik Berbasis Large Language Model','Pengembangan asisten virtual akademik dengan retrieval-augmented generation dan evaluasi kualitas jawaban.',3,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40'),
-(9,5,'Deteksi Plagiarisme Teks Bahasa Indonesia','Implementasi model sentence embedding untuk mendeteksi kemiripan semantik pada dokumen akademik berbahasa Indonesia.',1,'tersedia','2026-12-12 01:21:40','2026-12-12 01:21:40');
+(1,6,'Dashboard Tata Kelola SI/TI untuk Program Studi','Perancangan dashboard monitoring tata kelola SI/TI berbasis indikator COBIT untuk kebutuhan akreditasi dan operasional prodi.',3,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(2,11,'Evaluasi Kualitas Kode pada Proyek Perangkat Lunak Mahasiswa','Menganalisis kualitas kode proyek mahasiswa menggunakan metrik maintainability dan code smell.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(3,2,'Prediksi Risiko Dropout Mahasiswa Menggunakan Machine Learning','Membangun model prediksi dini mahasiswa berisiko dropout berdasarkan data akademik dan aktivitas pembelajaran.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(4,3,'Klasifikasi Pertanyaan Akademik Menggunakan Model Bahasa Indonesia','Mengembangkan model klasifikasi intent pertanyaan akademik untuk mendukung layanan informasi prodi.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(5,10,'Monitoring Jaringan Laboratorium Berbasis SNMP dan Dashboard Web','Membangun sistem monitoring perangkat jaringan laboratorium secara real-time.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(6,4,'Implementasi Kriptografi untuk Pengamanan Dokumen Akademik','Penerapan tanda tangan digital dan enkripsi untuk dokumen akademik.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(7,12,'Deteksi Ekspresi Wajah untuk Evaluasi Engagement Pembelajaran','Menggunakan computer vision untuk mengestimasi engagement mahasiswa pada sesi pembelajaran daring.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(8,23,'Media Pembelajaran Jaringan Komputer Berbasis Virtual Reality','Membangun simulasi VR untuk praktikum konsep jaringan komputer.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(9,27,'Sistem Monitoring Kualitas Udara Kelas Berbasis IoT','Perancangan perangkat IoT untuk memantau kualitas udara dan kenyamanan ruang kelas.',2,'tersedia','2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `thesis_topics` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `topic_applications`
---
-
 DROP TABLE IF EXISTS `topic_applications`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -716,32 +607,22 @@ CREATE TABLE `topic_applications` (
   KEY `topic_applications_status_index` (`status`),
   CONSTRAINT `topic_applications_student_id_foreign` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `topic_applications_topic_id_foreign` FOREIGN KEY (`topic_id`) REFERENCES `thesis_topics` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `topic_applications`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `topic_applications` WRITE;
 /*!40000 ALTER TABLE `topic_applications` DISABLE KEYS */;
 INSERT INTO `topic_applications` VALUES
-(1,3,2,'Rencana penelitian mencakup studi literatur, perancangan model, implementasi prototipe, evaluasi, dan penyusunan laporan akhir sesuai dengan topik yang diajukan.','disetujui','Silakan lanjutkan proposal Bab 1-3 dan koordinasikan jadwal bimbingan minggu depan.','2026-11-24 01:21:40','2026-11-24 01:21:40'),
-(2,1,2,'Rencana penelitian mencakup studi literatur, perancangan model, implementasi prototipe, evaluasi, dan penyusunan laporan akhir sesuai dengan topik yang diajukan.','menunggu',NULL,'2026-12-06 01:21:40','2026-12-06 01:21:40'),
-(3,5,2,'Rencana penelitian mencakup studi literatur, perancangan model, implementasi prototipe, evaluasi, dan penyusunan laporan akhir sesuai dengan topik yang diajukan.','ditolak','Topik kurang sesuai dengan rekam jejak riset Anda. Silakan pertimbangkan topik monitoring jaringan.','2026-11-17 01:21:40','2026-11-17 01:21:40'),
-(4,8,3,'Rencana penelitian mencakup studi literatur, perancangan model, implementasi prototipe, evaluasi, dan penyusunan laporan akhir sesuai dengan topik yang diajukan.','menunggu',NULL,'2026-12-08 01:21:40','2026-12-08 01:21:40'),
-(5,4,3,'Rencana penelitian mencakup studi literatur, perancangan model, implementasi prototipe, evaluasi, dan penyusunan laporan akhir sesuai dengan topik yang diajukan.','revisi','Perjelas sumber data dan metrik evaluasi yang akan digunakan pada proposal.','2026-11-30 01:21:40','2026-11-30 01:21:40'),
-(6,6,3,'Rencana penelitian mencakup studi literatur, perancangan model, implementasi prototipe, evaluasi, dan penyusunan laporan akhir sesuai dengan topik yang diajukan.','disetujui','Diterima. Mohon siapkan dataset trafik lab untuk bimbingan pertama.','2026-11-12 01:21:40','2026-11-12 01:21:40');
+(1,3,2,'Tertarik meneliti prediksi risiko dropout menggunakan data nilai dan kehadiran.','disetujui','Silakan siapkan proposal ringkas dan definisi variabel.','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(2,1,2,'Saya ingin membuat dashboard tata kelola SI/TI prodi dengan indikator untuk kebutuhan akreditasi.','menunggu',NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(3,2,2,'Ingin menganalisis kualitas kode proyek mahasiswa dengan SonarQube.','ditolak','Topik perlu pembeda yang lebih spesifik, misalnya fokus pada satu mata kuliah/proyek.','2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(4,4,3,'Saya ingin membangun klasifikasi pertanyaan akademik untuk FAQ prodi.','menunggu',NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49'),
+(5,5,3,'Saya berencana membuat dashboard monitoring jaringan lab berbasis SNMP.','revisi','Fokuskan dulu pada satu ruang lab dan jelaskan metrik pemantauan.','2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `topic_applications` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-
---
--- Table structure for table `users`
---
-
 DROP TABLE IF EXISTS `users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -761,26 +642,43 @@ CREATE TABLE `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
   UNIQUE KEY `users_nim_unique` (`nim`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `users`
---
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(1,'Admin Prodi','admin@scholara.test',NULL,'admin',1,NULL,NULL,'$2y$12$kJ2b3BOOsaFyMJccW8xEZeUgYt8NGwVzECbnMFaMBLoRDHpNun.KO',NULL,'2026-12-12 01:21:37','2026-12-13 04:03:10'),
-(2,'Muhammad Zahwan Sidqi','zahwan@scholara.test','2506630','mahasiswa',1,NULL,NULL,'$2y$12$ujdZZvcPqjwOsmioSODIIeNXsUUklTE2Awv8wFLbw6F7AZ7OYQIXq',NULL,'2026-12-12 01:21:38','2026-12-13 04:03:10'),
-(3,'Nadia Putri Ramadhani','nadia@scholara.test','2506612','mahasiswa',1,NULL,NULL,'$2y$12$QJsmM1pcnccpaJetE1QpaOJ5wK/wKZ5NPMXrupv4fMAqPjOqSpsIq',NULL,'2026-12-12 01:21:38','2026-12-13 04:03:10'),
-(4,'Budi Santoso, M.Kom.','budi@scholara.test',NULL,'dosen',1,NULL,NULL,'$2y$12$MXcgSrepPujodYbGCdSE4eRlC8XjTQvNm2cHSMzY9NNPaKjvpBr4W',NULL,'2026-12-12 01:21:38','2026-12-13 04:03:10'),
-(5,'Siti Aminah, M.T.','siti@scholara.test',NULL,'dosen',1,NULL,NULL,'$2y$12$/RXq6/8dlUKAbNSQeqCjYeT7XwicoAPvq.WTYiagAxtwluIQ7SfzK',NULL,'2026-12-12 01:21:39','2026-12-13 04:03:11'),
-(6,'Rina Kartika, M.Kom.','rina@scholara.test',NULL,'dosen',1,NULL,NULL,'$2y$12$HmqjzjZy3srkuxmwGymrPutSjIMadp81y0HPaq6Go5oQPeL6Xcg4a',NULL,'2026-12-12 01:21:39','2026-12-13 04:03:11'),
-(7,'Ahmad Fauzi, M.Kom.','ahmad@scholara.test',NULL,'dosen',1,NULL,NULL,'$2y$12$tTwQI.6eswpc90KwJFcHw./i/uc3hWxWKzzuze1PfbiovRxsuYX1e',NULL,'2026-12-12 01:21:39','2026-12-13 04:03:11'),
-(8,'Dewi Lestari, M.Sc.','dewi@scholara.test',NULL,'dosen',1,NULL,NULL,'$2y$12$HnebdXmXfpXyXMYvDWNWNun19VD2yG3ahYplrlJvkJh.M3jdK7iES',NULL,'2026-12-12 01:21:39','2026-12-13 04:03:11'),
-(9,'Rizky Pratama, M.T.','rizky@scholara.test',NULL,'dosen',1,NULL,NULL,'$2y$12$/Tk3l4rXnk4ybbZF0jgjF.JOfqeOXzeQFh0MMvMUTrGIflhaTbRim',NULL,'2026-12-12 01:21:40','2026-12-13 04:03:12');
+(1,'Admin Prodi','admin@scholara.test',NULL,'admin',1,NULL,NULL,'$2y$12$8FWe2rqpnS/i5JKkatGwEePulpipib5fUmTGcwOCF2IrHOzaDxdG2',NULL,'2026-12-14 04:11:39','2026-12-14 04:11:39'),
+(2,'Muhammad Zahwan Sidqi','zahwan@scholara.test','2506630','mahasiswa',1,NULL,NULL,'$2y$12$p8F5Rk6Hnkq4pl.L4TQo9ekKxEu0SfTI9GyX/FKAMyk1jDMWWdIdm',NULL,'2026-12-14 04:11:39','2026-12-14 04:11:39'),
+(3,'Nadia Putri Ramadhani','nadia@scholara.test','2506612','mahasiswa',1,NULL,NULL,'$2y$12$fsBngYdNl0uUr/G2kt7lWuQSvpQcL9hYebk9hjN7uOIy2t31bTuWG',NULL,'2026-12-14 04:11:39','2026-12-14 04:11:39'),
+(4,'Munir, M.IT., Ph.D.','munir@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$YY6JcV6Tke7TMUVinc.xKu0TDBxAiFw6bfPNY1W7DxU7Wi1FSwXaS',NULL,'2026-12-14 04:11:40','2026-12-14 04:11:40'),
+(5,'Lala Septem Riza, M.T.','lala.s.riza@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$AuQLk2hlPNycAdckKaIUBeN3tLhQKHUyyG4TtA0g/pSxnYjRiX3fi',NULL,'2026-12-14 04:11:40','2026-12-14 04:11:40'),
+(6,'Yudi Wibisono, M.T.','yudi@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$m98g0N8JKc.nOBAd7LV3N.bqd9I.UF9mElqA4Vsqyx.Qyk59MQGMu',NULL,'2026-12-14 04:11:40','2026-12-14 04:11:40'),
+(7,'Muhammad Nursalman, M.T.','mnursalman@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$kYEAomy95Q0XzenEvSU6jukSVyv0u3o56lKSnHGdhBeE0m6JE7dEW',NULL,'2026-12-14 04:11:41','2026-12-14 04:11:41'),
+(8,'Rani Megasari, M.T.','megasari@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$41egLCPr.zG7H9geR48iRu9rqi3puIJyMoEYOfhPXxWOfNZlJz6NK',NULL,'2026-12-14 04:11:41','2026-12-14 04:11:41'),
+(9,'Asep Wahyudin, M.T.','away@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$X2KwzLYTr0S2UkTv.NRmluEV4YLJwzzGCczpe9arfakUoVS9Bvw2.',NULL,'2026-12-14 04:11:41','2026-12-14 04:11:41'),
+(10,'Rasim, M.T.','rasim@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$usrlVlDvvD2OF2iSPZzwtuCa/.QI2QdCEj3Xayylmm3wV88eeH/Ze',NULL,'2026-12-14 04:11:42','2026-12-14 04:11:42'),
+(11,'Yudi Ahmad Hambali, M.T.','yudi.a.hambali@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$igVeFY.xCz/yi3QnyDuoK.GikMSBJLVA83DIZ1FVmtZH8598JZ.B.',NULL,'2026-12-14 04:11:42','2026-12-14 04:11:42'),
+(12,'Rizky Rachman J., M.Kom.','rizky_rp@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$xhmu26XdouRNtrza2UjrPO7/rEUNDphdhb.je4l3GCNNPJVjOa9p.',NULL,'2026-12-14 04:11:42','2026-12-14 04:11:42'),
+(13,'Eddy Prasetyo Nugroho, M.T.','eddypn@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$MzD4skDbSux3jRQYttTCIe2UjPXyAKOKFeUDbGvDYX8aBkvDZess.',NULL,'2026-12-14 04:11:43','2026-12-14 04:11:43'),
+(14,'Rosa Ariani Sukamto, M.T.','rosa.ariani@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$uI5wxBgDtJKqYB2gkhmO0e9XOm0RunZNlJs7z.NRy1xuc1skBsuMK',NULL,'2026-12-14 04:11:43','2026-12-14 04:11:43'),
+(15,'Yaya Wihardi, S.Kom., M.Kom.','yayawihardi@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$2ZSCUi9Vn6G.BvoFeoR8EOglRCipbHmXjKnCM5QLDkrgLISBhN6se',NULL,'2026-12-14 04:11:43','2026-12-14 04:11:43'),
+(16,'Eka Fitrajaya Rahman, M.T.','ekafitrajaya@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$PBsWB7t1dh1Ir/9y9bFnIego5Cayh8RTycKbwxXgnMSh0koKnLvGa',NULL,'2026-12-14 04:11:44','2026-12-14 04:11:44'),
+(17,'Enjang Ali Nurdin, M.Kom.','enjang@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$2MM3FMuOZjCwycLkcaoKg.jkG3p44sS7/qqF15gyGoAWuN/eniBt.',NULL,'2026-12-14 04:11:44','2026-12-14 04:11:44'),
+(18,'Wahyudin, M.T.','wahyudin_sanusi@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$6vOzyCJAHa5V9A8Cf.x8ueLzbakUJpYDCgBWWU8wpbTBke9SmZxPe',NULL,'2026-12-14 04:11:44','2026-12-14 04:11:44'),
+(19,'Jajang Kusnendar, M.T.','jkusnendar@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$28SD5.h9cn8FKU7JGMbmieRsmeahk6esfjCGwO8MM0kf5jmgtnvd2',NULL,'2026-12-14 04:11:45','2026-12-14 04:11:45'),
+(20,'Herbert Siregar, M.T.','herbert@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$hk3nwXQXr6w6Z56NxHwXL.oYmqjZD5rWZYJsUUm4VbHfbgcJ7uKCC',NULL,'2026-12-14 04:11:45','2026-12-14 04:11:45'),
+(21,'Harsa Wara Prabawa, S.Si., M.Pd.','harsawara@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$b304Mgb63l4qC7UwcyH2p.vRMsKJ4hwgIHupiLSE49UlWKgaG8HbC',NULL,'2026-12-14 04:11:46','2026-12-14 04:11:46'),
+(22,'Budi Laksono Putro, M.T.','budilp@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$BbJ0WsIlVY22k1S3YKR/mODUMLQiIPnCvMIH25Ede1JwdvJqQ1kj6',NULL,'2026-12-14 04:11:46','2026-12-14 04:11:46'),
+(23,'Enjun Junaeti, M.Si.','enjun@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$Rrn9ru7hEfLTbz8vbNvciucW6j3rujLFUUfN2WbTG5fL5jGiqwelC',NULL,'2026-12-14 04:11:46','2026-12-14 04:11:46'),
+(24,'Eki Nugraha, S.Pd., M.Kom.','ekinugraha@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$QTMuMMtolISdVTX4WT.Gre9lpsVt4gKeKGg2cyesImBOoDvRs8FOC',NULL,'2026-12-14 04:11:47','2026-12-14 04:11:47'),
+(25,'Erna Piantari, S.Kom., M.T.','erna.piantari@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$eQ8e1hKN9KCftG6iPWDhruNOS5eUsOjQ/b0yNraEWDIb2ouT.bGcq',NULL,'2026-12-14 04:11:47','2026-12-14 04:11:47'),
+(26,'Erlangga, M.T.','erlangga@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$k0mhe4AMFJteom6R8fbDPeEzJcrK1W8bmARqUkkfS7Q7C4noDjM5u',NULL,'2026-12-14 04:11:47','2026-12-14 04:11:47'),
+(27,'Ani Anisyah, S.Pd., M.T.','anianisyah@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$lmca/2vDMnjCbghcCFQvvuoLlTxeMddt2Ff5c/2iwsYvYpcgAw9Te',NULL,'2026-12-14 04:11:48','2026-12-14 04:11:48'),
+(28,'Andini Setya Arianti, S.Ds., M.Ds.','andini.sa@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$suuf0d1yw.q8qZXhH240F.5pd8ar0MCLgqGMIx3b9u9AeRhrj0sxq',NULL,'2026-12-14 04:11:48','2026-12-14 04:11:48'),
+(29,'Nusuki Syari\'ati Fathimah, S.Pd., M.Pd.','nusuki.sf@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$EI6uuYzcYQo5yFSRwxj.m.BDywSoxXkmwhA4jBCFJTx8XQ53/qywe',NULL,'2026-12-14 04:11:48','2026-12-14 04:11:48'),
+(30,'Didin Wahyudin, M.T., Ph.D.','deewahyu@upi.edu',NULL,'dosen',1,NULL,NULL,'$2y$12$Hif4QiuB1Z6OtZH4kzZF0emjqahio.i6q4/peSQKDjvkSNvGrfT0C',NULL,'2026-12-14 04:11:49','2026-12-14 04:11:49');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -795,4 +693,3 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-13 18:15:45

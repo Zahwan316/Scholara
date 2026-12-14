@@ -31,7 +31,10 @@ class CatalogController extends Controller
             return [
                 'id' => $kbk->id,
                 'name' => $kbk->name,
+                'study_program' => $kbk->study_program,
                 'description' => $kbk->description,
+                'scope' => $kbk->scope,
+                'roadmap_image' => $kbk->roadmap_image,
                 'coordinator_name' => $kbk->coordinator_name,
                 'color_tag' => $kbk->color_tag,
                 'lecturers_count' => $kbk->lecturers_count,

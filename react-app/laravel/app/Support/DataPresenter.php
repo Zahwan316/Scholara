@@ -45,6 +45,7 @@ class DataPresenter
             'id' => $lecturer->id,
             'user_id' => $lecturer->user_id,
             'kbk_id' => $lecturer->kbk_id,
+            'study_programs' => $lecturer->study_programs,
             'nidn' => $lecturer->nidn,
             'title' => $lecturer->title,
             'name' => $name,
@@ -54,9 +55,12 @@ class DataPresenter
             'education' => $lecturer->education,
             'bio' => $lecturer->bio,
             'expertise' => $lecturer->expertise,
+            'subjects' => $lecturer->subjects,
             'photo_url' => $lecturer->photo_url,
             'sinta_id' => $lecturer->sinta_id,
+            'scopus_id' => $lecturer->scopus_id,
             'scholar_id' => $lecturer->scholar_id,
+            'orcid' => $lecturer->orcid,
             'sinta_score_overall' => (float) $lecturer->sinta_score_overall,
             'sinta_score_3yr' => (float) $lecturer->sinta_score_3yr,
             'h_index' => (int) $lecturer->h_index,
@@ -65,6 +69,7 @@ class DataPresenter
             'kbk' => $lecturer->kbk ? [
                 'id' => $lecturer->kbk->id,
                 'name' => $lecturer->kbk->name,
+                'study_program' => $lecturer->kbk->study_program,
                 'color_tag' => $lecturer->kbk->color_tag,
             ] : null,
             'publications_count' => $lecturer->publications_count
