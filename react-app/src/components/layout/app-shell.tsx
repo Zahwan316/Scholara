@@ -182,7 +182,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   className="flex items-center gap-2.5 rounded-full px-3 py-2 text-[12px] font-medium text-[#414752] hover:bg-[#F2F3FB] hover:text-[#181C21]"
                 >
-                  <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: kbk.color_tag }} />
                   <span className="truncate">{kbk.name}</span>
                   <span className="ml-auto font-mono text-[10px] text-[#7A8594]">{kbk.lecturers_count ?? 0}</span>
                 </Link>
@@ -289,7 +288,7 @@ export function DashboardGreeting({ actions }: { actions?: ReactNode }) {
         <h1 className="mt-1.5 font-[family-name:var(--font-display)] text-[26px] font-extrabold tracking-tight text-[#181C21] sm:text-[32px]">
           Selamat datang, {firstName(name)}.
         </h1>
-        <p className="mt-1.5 text-[14px] text-[#414752]">Kelola data akademik, publikasi, dan aktivitas riset dari satu tempat.</p>
+        <p className="mt-1.5 text-[14px] text-[#414752]">Ringkasan data dan aktivitas akademik Anda.</p>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

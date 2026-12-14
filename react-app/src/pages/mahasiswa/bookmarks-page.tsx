@@ -43,7 +43,7 @@ export function MahasiswaBookmarksPage() {
             to="/dosen"
             className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white hover:bg-[#006EC4]"
           >
-            <BookOpen className="size-4" aria-hidden="true" /> Jelajahi Direktori
+            <BookOpen className="size-4" aria-hidden="true" /> Buka Direktori Dosen
           </Link>
         }
       />
@@ -75,13 +75,7 @@ export function MahasiswaBookmarksPage() {
                       NIDN {lecturer.nidn} · {lecturer.functional_position}
                     </p>
                     {lecturer.kbk ? (
-                      <span
-                        className="mt-1.5 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-semibold"
-                        style={{
-                          backgroundColor: `${lecturer.kbk.color_tag}14`,
-                          color: lecturer.kbk.color_tag,
-                        }}
-                      >
+                      <span className="mt-1.5 inline-flex items-center rounded-md bg-[#F2F3FB] px-2.5 py-0.5 text-[11px] font-medium text-[#414752]">
                         {lecturer.kbk.name}
                       </span>
                     ) : null}

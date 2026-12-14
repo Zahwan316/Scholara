@@ -7,7 +7,6 @@ import {
   CalendarDays,
   GraduationCap,
   Search,
-  Users,
 } from 'lucide-react'
 import { BentoCard, SectionTitle } from '@/components/brand/bento-card'
 import { PersonAvatar } from '@/components/brand/avatar'
@@ -22,26 +21,17 @@ const studyPrograms = [
   {
     title: 'S1 Ilmu Komputer',
     level: 'Sarjana',
-    description:
-      'Fokus pada rekayasa perangkat lunak, kecerdasan buatan, sistem cerdas, dan jaringan komputer.',
-    bg: 'bg-[#E8F7F0]',
-    badge: 'bg-white text-[#15803D]',
+    description: 'Rekayasa perangkat lunak, kecerdasan buatan, sistem cerdas, dan jaringan komputer.',
   },
   {
     title: 'S1 Pendidikan Ilmu Komputer',
     level: 'Sarjana Pendidikan',
-    description:
-      'Memadukan penguasaan informatika dengan pedagogi komputasi dan teknologi pembelajaran.',
-    bg: 'bg-[#E9F3FC]',
-    badge: 'bg-white text-[#00559A]',
+    description: 'Informatika, pedagogi komputasi, dan pengembangan media pembelajaran digital.',
   },
   {
     title: 'S2 Pendidikan Ilmu Komputer',
     level: 'Magister',
-    description:
-      'Riset lanjutan pada inovasi pendidikan informatika, komputasi terapan, dan kurikulum digital.',
-    bg: 'bg-[#EFEBF9]',
-    badge: 'bg-white text-[#4B3B78]',
+    description: 'Riset pendidikan informatika, komputasi terapan, dan pengembangan kurikulum.',
   },
 ]
 
@@ -72,106 +62,98 @@ export function HomePage() {
   return (
     <div className="bg-[#F8F9FF]">
       <section className="sky-hero-eased border-b border-black/[0.06]">
-        <div className="mx-auto max-w-[1200px] px-6 pt-12 pb-14 text-center sm:pt-16">
-          <h1 className="mx-auto max-w-3xl font-[family-name:var(--font-display)] text-[32px] leading-[1.15] font-extrabold tracking-tight text-[#181C21] sm:text-[48px]">
-            Portal profil akademik, riset, dan publikasi dosen.
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-[26px] text-[#414752]">
-            Direktori resmi Departemen Pendidikan Ilmu Komputer FPMIPA UPI. Telusuri rekam jejak
-            publikasi, kelompok bidang keahlian, dan topik skripsi dari cache sinkronisasi SINTA
-            dan Google Scholar.
-          </p>
+        <div className="mx-auto grid max-w-[1200px] gap-8 px-6 py-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:py-16">
+          <div>
+            <p className="text-[12px] font-semibold text-[#00559A]">
+              Departemen Pendidikan Ilmu Komputer · FPMIPA UPI
+            </p>
+            <h1 className="mt-2.5 max-w-2xl font-[family-name:var(--font-display)] text-[32px] leading-[1.15] font-extrabold tracking-tight text-[#181C21] sm:text-[44px]">
+              Direktori dosen dan publikasi Ilmu Komputer UPI
+            </h1>
+            <p className="mt-4 max-w-xl text-[16px] leading-[26px] text-[#414752]">
+              Data dosen, daftar publikasi dari SINTA dan Google Scholar, serta topik skripsi yang
+              dibuka untuk mahasiswa.
+            </p>
 
-          <form
-            className="mx-auto mt-8 flex max-w-xl flex-col gap-2 rounded-[24px] border border-[#C1C7D4]/50 bg-white p-2 shadow-md sm:flex-row sm:rounded-full"
-            onSubmit={(event) => {
-              event.preventDefault()
-              navigate(`/dosen?search=${encodeURIComponent(search)}`)
-            }}
-          >
-            <label className="relative flex min-w-0 flex-1 items-center">
-              <Search
-                className="pointer-events-none absolute left-4 size-4 text-[#5C6573]"
-                aria-hidden="true"
-              />
-              <input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Cari nama dosen, NIDN, atau bidang keahlian..."
-                aria-label="Cari nama dosen, NIDN, atau bidang keahlian"
-                className="h-11 w-full rounded-full bg-transparent pl-11 pr-4 text-[14px] text-[#181C21] placeholder:text-[#5C6573] focus:outline-none"
-              />
-            </label>
-            <button
-              type="submit"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#00559A] px-6 text-[14px] font-semibold text-white transition-colors duration-150 hover:bg-[#006EC4]"
+            <form
+              className="mt-7 flex max-w-xl flex-col gap-2 rounded-[20px] border border-black/[0.08] bg-white p-1.5 shadow-[0_4px_16px_rgba(0,85,154,0.08)] sm:flex-row sm:rounded-full"
+              onSubmit={(event) => {
+                event.preventDefault()
+                navigate(`/dosen?search=${encodeURIComponent(search)}`)
+              }}
             >
-              Cari Dosen
-            </button>
-          </form>
-
-          {kbks?.data?.length ? (
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-[12px] font-semibold text-[#414752]">Kelompok keahlian:</span>
-              <Link
-                to="/dosen"
-                className="inline-flex min-h-[36px] items-center rounded-full bg-white/90 px-3.5 py-1.5 text-[12px] font-semibold text-[#00559A] ring-1 ring-[#C1C7D4]/50 transition-colors hover:bg-[#E9F3FC]"
+              <label className="relative flex min-w-0 flex-1 items-center">
+                <Search
+                  className="pointer-events-none absolute left-4 size-4 text-[#414752]"
+                  aria-hidden="true"
+                />
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Cari nama dosen atau bidang keahlian"
+                  aria-label="Cari nama dosen atau bidang keahlian"
+                  className="h-11 w-full rounded-full bg-transparent pl-11 pr-4 text-[14px] text-[#181C21] placeholder:text-[#5C6573] focus:outline-none"
+                />
+              </label>
+              <button
+                type="submit"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#00559A] px-6 text-[14px] font-semibold whitespace-nowrap text-white transition-colors duration-150 hover:bg-[#006EC4]"
               >
-                Semua
-              </Link>
-              {kbks.data.slice(0, 4).map((kbk) => (
+                Cari Dosen
+              </button>
+            </form>
+
+            {kbks?.data?.length ? (
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <span className="text-[12px] font-medium text-[#414752]">Bidang keahlian:</span>
                 <Link
-                  key={kbk.id}
-                  to={`/dosen?kbk=${kbk.id}`}
-                  className="inline-flex min-h-[36px] items-center rounded-full bg-white/90 px-3.5 py-1.5 text-[12px] font-medium text-[#414752] ring-1 ring-[#C1C7D4]/50 transition-colors hover:bg-white hover:text-[#00559A]"
+                  to="/dosen"
+                  className="inline-flex min-h-[36px] items-center rounded-full bg-white px-3.5 text-[12px] font-semibold text-[#00559A] ring-1 ring-black/[0.08] transition-colors hover:bg-[#E6F5FF]"
                 >
-                  {kbk.name}
+                  Semua
                 </Link>
-              ))}
-            </div>
-          ) : null}
-
-          <div className="mx-auto mt-10 max-w-4xl rounded-[24px] border border-[#C1C7D4]/40 bg-white p-6 text-left shadow-lg sm:p-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="font-[family-name:var(--font-display)] text-[20px] font-bold text-[#181C21]">
-                  Ringkasan Metrik Departemen
-                </h2>
-                <p className="mt-1 text-[13px] text-[#414752]">
-                  Angka agregat dari sinkronisasi lokal SINTA dan Google Scholar.
-                </p>
+                {kbks.data.slice(0, 4).map((kbk) => (
+                  <Link
+                    key={kbk.id}
+                    to={`/dosen?kbk=${kbk.id}`}
+                    className="inline-flex min-h-[36px] items-center rounded-full bg-white/90 px-3.5 text-[12px] font-medium text-[#414752] ring-1 ring-black/[0.08] transition-colors hover:bg-white hover:text-[#00559A]"
+                  >
+                    {kbk.name}
+                  </Link>
+                ))}
               </div>
-              <Link
-                to="/dosen"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#00559A] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#006EC4]"
-              >
-                <Users className="size-4" aria-hidden="true" />
-                Direktori Dosen
-              </Link>
-            </div>
+            ) : null}
+          </div>
 
-            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-[16px] bg-[#E9F3FC] p-4">
-                <dt className="text-[12px] font-semibold text-[#00559A]">Dosen Aktif</dt>
-                <dd className="mt-1.5 font-[family-name:var(--font-display)] text-[28px] font-extrabold tabular-nums text-[#181C21]">
+          <div className="bento-card p-6">
+            <h2 className="font-[family-name:var(--font-display)] text-[16px] font-bold text-[#181C21]">
+              Ringkasan Data Departemen
+            </h2>
+            <p className="mt-1 text-[12px] text-[#414752]">
+              Diambil dari cache sinkronisasi SINTA dan Google Scholar.
+            </p>
+            <dl className="mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-[14px] bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] font-medium text-[#414752]">Dosen aktif</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[26px] font-extrabold tabular-nums text-[#181C21]">
                   {formatNumber(totals?.lecturers)}
                 </dd>
               </div>
-              <div className="rounded-[16px] bg-[#E8F7F0] p-4">
-                <dt className="text-[12px] font-semibold text-[#15803D]">Publikasi</dt>
-                <dd className="mt-1.5 font-[family-name:var(--font-display)] text-[28px] font-extrabold tabular-nums text-[#181C21]">
+              <div className="rounded-[14px] bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] font-medium text-[#414752]">Publikasi</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[26px] font-extrabold tabular-nums text-[#181C21]">
                   {formatNumber(totals?.publications)}
                 </dd>
               </div>
-              <div className="rounded-[16px] bg-[#EFEBF9] p-4">
-                <dt className="text-[12px] font-semibold text-[#4B3B78]">Total Sitasi</dt>
-                <dd className="mt-1.5 font-[family-name:var(--font-display)] text-[28px] font-extrabold tabular-nums text-[#181C21]">
+              <div className="rounded-[14px] bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] font-medium text-[#414752]">Total sitasi</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[26px] font-extrabold tabular-nums text-[#181C21]">
                   {formatNumber(totals?.citations)}
                 </dd>
               </div>
-              <div className="rounded-[16px] bg-[#F2F3FB] p-4">
-                <dt className="text-[12px] font-semibold text-[#414752]">Rata-rata SINTA</dt>
-                <dd className="mt-1.5 font-[family-name:var(--font-display)] text-[28px] font-extrabold tabular-nums text-[#181C21]">
+              <div className="rounded-[14px] bg-[#F2F3FB] p-4">
+                <dt className="text-[12px] font-medium text-[#414752]">Rata-rata SINTA</dt>
+                <dd className="mt-1 font-[family-name:var(--font-display)] text-[26px] font-extrabold tabular-nums text-[#181C21]">
                   {formatNumber(totals?.avg_sinta_overall)}
                 </dd>
               </div>
@@ -180,129 +162,118 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-6 py-12">
-        <SectionTitle
-          title="Program Studi di Departemen"
-          subtitle="Tiga jenjang pendidikan yang dikelola Departemen Pendidikan Ilmu Komputer FPMIPA UPI"
-        />
-        <div className="grid gap-5 md:grid-cols-3">
-          {studyPrograms.map((program) => (
-            <div
-              key={program.title}
-              className={`flex h-full flex-col rounded-[24px] p-6 ${program.bg}`}
-            >
-              <span
-                className={`inline-flex w-fit rounded-full px-3 py-1 text-[11px] font-semibold ${program.badge}`}
-              >
-                {program.level}
-              </span>
-              <h3 className="mt-4 font-[family-name:var(--font-display)] text-[20px] font-bold text-[#181C21]">
-                {program.title}
-              </h3>
-              <p className="mt-2 flex-1 text-[14px] leading-6 text-[#414752]">
-                {program.description}
-              </p>
-              <Link
-                to="/dosen"
-                className="mt-5 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-[13px] font-semibold text-[#00559A] hover:text-[#003F73]"
-              >
-                Lihat dosen pengampu <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+      <section className="mx-auto grid max-w-[1200px] gap-8 px-6 py-12 lg:grid-cols-[1fr_1.35fr]">
+        <div className="bento-card p-6">
+          <h2 className="font-[family-name:var(--font-display)] text-[20px] font-bold text-[#181C21]">
+            Program Studi
+          </h2>
+          <p className="mt-1 text-[13px] text-[#414752]">
+            Tiga jenjang pendidikan yang dikelola departemen.
+          </p>
+          <div className="mt-5 divide-y divide-black/[0.06]">
+            {studyPrograms.map((program) => (
+              <div key={program.title} className="py-4 first:pt-0 last:pb-0">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-[family-name:var(--font-display)] text-[15px] font-bold text-[#181C21]">
+                    {program.title}
+                  </h3>
+                  <span className="rounded-md bg-[#E6F5FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#00559A]">
+                    {program.level}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[13px] leading-5 text-[#414752]">{program.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          <BentoCard className="p-6">
+            <h2 className="font-[family-name:var(--font-display)] text-[18px] font-bold text-[#181C21]">
+              Target Publikasi Prodi
+            </h2>
+            <p className="mt-1 text-[13px] text-[#414752]">Capaian tahun berjalan</p>
+            <div className="mt-5 space-y-4">
+              {stats?.progress?.length ? (
+                stats.progress.map((item) => <ProgressRow key={item.key} item={item} />)
+              ) : (
+                <p className="text-[13px] text-[#414752]">Belum ada data target publikasi.</p>
+              )}
             </div>
-          ))}
+          </BentoCard>
+
+          <BentoCard className="p-6">
+            <h2 className="font-[family-name:var(--font-display)] text-[18px] font-bold text-[#181C21]">
+              Distribusi KBK
+            </h2>
+            <p className="mt-1 text-[13px] text-[#414752]">Jumlah dosen per bidang keahlian</p>
+            <div className="mt-5 space-y-3.5">
+              {stats?.kbk_stats?.length ? (
+                stats.kbk_stats.map((kbk) => {
+                  const max = Math.max(
+                    ...stats.kbk_stats.map((item) => item.lecturers_count),
+                    1,
+                  )
+                  return (
+                    <div key={kbk.id} className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[12px]">
+                        <span className="truncate font-semibold text-[#181C21]">{kbk.name}</span>
+                        <span className="shrink-0 font-[family-name:var(--font-mono)] font-medium tabular-nums text-[#414752]">
+                          {kbk.lecturers_count} dosen
+                        </span>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-[#F2F3FB]">
+                        <div
+                          className="h-full rounded-full bg-[#00559A]"
+                          style={{
+                            width: `${Math.round((kbk.lecturers_count / max) * 100)}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  )
+                })
+              ) : (
+                <p className="text-[13px] text-[#414752]">Belum ada data KBK.</p>
+              )}
+            </div>
+          </BentoCard>
         </div>
       </section>
 
-      <section className="border-y border-[#C1C7D4]/40 bg-[#F2F3FB]">
-        <div className="mx-auto grid max-w-[1200px] gap-8 px-6 py-12 lg:grid-cols-[1.6fr_1fr]">
-          <div>
-            <SectionTitle
-              title="Dosen dengan Metrik Tertinggi"
-              subtitle="Diurutkan berdasarkan skor SINTA dari cache sinkronisasi terbaru"
-              action={
-                <Link
-                  to="/dosen"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold text-[#00559A] ring-1 ring-[#C1C7D4]/60 transition-colors hover:bg-[#E9F3FC]"
-                >
-                  Semua dosen <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              }
+      <section className="border-y border-black/[0.06] bg-[#F2F3FB]">
+        <div className="mx-auto max-w-[1200px] px-6 py-12">
+          <SectionTitle
+            title="Dosen Departemen"
+            subtitle="Diurutkan berdasarkan skor SINTA tertinggi"
+            action={
+              <Link
+                to="/dosen"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold whitespace-nowrap text-[#00559A] ring-1 ring-black/[0.08] transition-colors hover:bg-[#E6F5FF]"
+              >
+                Semua dosen <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            }
+          />
+          {lecturersError ? (
+            <ErrorState
+              message={getErrorMessage(lecturersErrorObj)}
+              onRetry={() => void refetchLecturers()}
             />
-            {lecturersError ? (
-              <ErrorState
-                message={getErrorMessage(lecturersErrorObj)}
-                onRetry={() => void refetchLecturers()}
-              />
-            ) : lecturersLoading ? (
-              <LoadingGrid count={6} />
-            ) : lecturers?.data?.length ? (
-              <div className="grid gap-4 sm:grid-cols-2">
-                {lecturers.data.slice(0, 6).map((lecturer) => (
-                  <LecturerCard key={lecturer.id} lecturer={lecturer} />
-                ))}
-              </div>
-            ) : (
-              <EmptyState
-                title="Belum ada data dosen"
-                description="Data dosen akan tampil setelah sinkronisasi atau pengisian awal selesai."
-              />
-            )}
-          </div>
-
-          <div className="space-y-5">
-            <BentoCard className="p-6">
-              <SectionTitle title="Target Publikasi Prodi" subtitle="Capaian tahun berjalan" />
-              <div className="space-y-4">
-                {stats?.progress?.length ? (
-                  stats.progress.map((item) => <ProgressRow key={item.key} item={item} />)
-                ) : (
-                  <p className="text-[13px] text-[#414752]">Belum ada target publikasi yang dicatat.</p>
-                )}
-              </div>
-            </BentoCard>
-
-            <BentoCard className="p-6">
-              <SectionTitle title="Distribusi KBK" subtitle="Jumlah dosen per kelompok keahlian" />
-              <div className="space-y-3.5">
-                {stats?.kbk_stats?.length ? (
-                  stats.kbk_stats.map((kbk) => {
-                    const max = Math.max(
-                      ...stats.kbk_stats.map((item) => item.lecturers_count),
-                      1,
-                    )
-                    return (
-                      <div key={kbk.id} className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-[12px]">
-                          <span className="flex items-center gap-2 font-semibold text-[#181C21]">
-                            <span
-                              className="size-2.5 shrink-0 rounded-full"
-                              style={{ backgroundColor: kbk.color_tag }}
-                              aria-hidden="true"
-                            />
-                            {kbk.name}
-                          </span>
-                          <span className="font-[family-name:var(--font-mono)] font-medium tabular-nums text-[#414752]">
-                            {kbk.lecturers_count} dosen
-                          </span>
-                        </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-[#ECEEF5]">
-                          <div
-                            className="h-full rounded-full"
-                            style={{
-                              width: `${Math.round((kbk.lecturers_count / max) * 100)}%`,
-                              backgroundColor: kbk.color_tag,
-                            }}
-                          />
-                        </div>
-                      </div>
-                    )
-                  })
-                ) : (
-                  <p className="text-[13px] text-[#414752]">Belum ada data KBK.</p>
-                )}
-              </div>
-            </BentoCard>
-          </div>
+          ) : lecturersLoading ? (
+            <LoadingGrid count={6} />
+          ) : lecturers?.data?.length ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {lecturers.data.slice(0, 6).map((lecturer) => (
+                <LecturerCard key={lecturer.id} lecturer={lecturer} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              title="Belum ada data dosen"
+              description="Data dosen akan tampil setelah sinkronisasi atau input awal selesai."
+            />
+          )}
         </div>
       </section>
 
@@ -310,11 +281,11 @@ export function HomePage() {
         <div>
           <SectionTitle
             title="Publikasi Unggulan"
-            subtitle="Karya ilmiah pilihan dosen departemen"
+            subtitle="Karya ilmiah dosen dengan sitasi tertinggi"
             action={
               <Link
                 to="/publikasi"
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#00559A] hover:text-[#003F73]"
+                className="inline-flex min-h-[42px] items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-[#00559A] hover:text-[#006EC4]"
               >
                 Semua publikasi <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
@@ -327,14 +298,14 @@ export function HomePage() {
                   key={publication.id}
                   className="bento-card bento-card-hover flex items-start gap-3.5 p-4"
                 >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#E9F3FC] text-[#00559A]">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#E6F5FF] text-[#00559A]">
                     <BookOpen className="size-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <SourceBadge source={publication.source} />
                       {publication.is_scopus ? (
-                        <span className="rounded-full bg-[#E9F3FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#00559A]">
+                        <span className="rounded-md bg-[#E8F7F0] px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">
                           Scopus
                         </span>
                       ) : null}
@@ -350,7 +321,7 @@ export function HomePage() {
                     </p>
                   </div>
                   <div className="shrink-0 rounded-[12px] bg-[#F2F3FB] px-3 py-2 text-center">
-                    <p className="text-[10px] font-semibold text-[#414752]">Sitasi</p>
+                    <p className="text-[10px] font-medium text-[#414752]">Sitasi</p>
                     <p className="font-[family-name:var(--font-mono)] text-[14px] font-semibold tabular-nums text-[#181C21]">
                       {publication.citations}
                     </p>
@@ -368,12 +339,12 @@ export function HomePage() {
 
         <div>
           <SectionTitle
-            title="Berita & Agenda Riset"
-            subtitle="Informasi terbaru dari departemen"
+            title="Berita Departemen"
+            subtitle="Pengumuman dan agenda kegiatan"
             action={
               <Link
                 to="/berita"
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#00559A] hover:text-[#003F73]"
+                className="inline-flex min-h-[42px] items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-[#00559A] hover:text-[#006EC4]"
               >
                 Semua berita <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
@@ -388,7 +359,7 @@ export function HomePage() {
                   className="bento-card bento-card-hover block p-4"
                 >
                   <div className="flex items-center gap-2 text-[11px] font-semibold text-[#414752]">
-                    <span className="rounded-full bg-[#E9F3FC] px-2.5 py-0.5 text-[#00559A]">
+                    <span className="rounded-md bg-[#E6F5FF] px-2 py-0.5 text-[#00559A]">
                       {item.category}
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -407,36 +378,36 @@ export function HomePage() {
             </div>
           ) : (
             <EmptyState
-              title="Belum ada berita riset"
-              description="Agenda dan berita kegiatan departemen akan tampil di sini."
+              title="Belum ada berita"
+              description="Pengumuman dan berita kegiatan departemen akan tampil di sini."
             />
           )}
         </div>
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 pb-8">
-        <div className="flex flex-col gap-6 rounded-[24px] bg-[#006EC4] p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 rounded-[24px] border border-[#00559A]/15 bg-[#E6F5FF] p-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
-            <h2 className="font-[family-name:var(--font-display)] text-[26px] leading-tight font-extrabold sm:text-[32px]">
-              Siap mengajukan topik skripsi bersama dosen pembimbing?
+            <h2 className="font-[family-name:var(--font-display)] text-[24px] leading-tight font-extrabold text-[#181C21] sm:text-[28px]">
+              Ajukan topik skripsi ke dosen pembimbing
             </h2>
-            <p className="mt-2.5 text-[15px] leading-6 text-[#E6F5FF]">
-              Jelajahi topik penelitian yang dibuka dosen sesuai kelompok bidang keahlian dan
-              pantau status pengajuan Anda.
+            <p className="mt-2 text-[14px] leading-6 text-[#414752]">
+              Pilih topik yang masih memiliki kuota, tulis ringkasan rencana, dan pantau
+              persetujuan dosen.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               to="/topik"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-[14px] font-semibold text-[#00559A] transition-colors hover:bg-[#E6F5FF]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#00559A] px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#006EC4]"
             >
               <GraduationCap className="size-4" aria-hidden="true" /> Lihat Topik Skripsi
             </Link>
             <Link
               to="/masuk"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/70 px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#00559A]/25 bg-white px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-[#00559A] transition-colors hover:bg-[#F8F9FF]"
             >
-              Masuk ke Portal
+              Masuk
             </Link>
           </div>
         </div>

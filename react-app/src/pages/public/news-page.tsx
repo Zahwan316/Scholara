@@ -32,7 +32,7 @@ export function NewsPage() {
         <div className="mx-auto max-w-[1200px] px-6 py-10">
           <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5C6573] uppercase">Kabar</p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-[36px] font-extrabold tracking-tight text-[#181C21] sm:text-[44px]">Berita Riset</h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#414752]">Kabar kegiatan, prestasi, dan pengumuman riset dari Ilmu Komputer UPI.</p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#414752]">Pengumuman dan agenda kegiatan Departemen Pendidikan Ilmu Komputer UPI.</p>
         </div>
       </section>
       <div className="mx-auto max-w-[1200px] px-6 py-8">
