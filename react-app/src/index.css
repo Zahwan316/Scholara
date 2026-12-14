@@ -116,11 +116,15 @@
 
 @layer base {
     * { @apply border-border outline-ring/50; }
-    html { @apply font-sans; scroll-behavior: smooth; }
+    html { @apply font-sans; scroll-behavior: smooth; overflow-x: clip; }
     body {
         @apply bg-background text-foreground antialiased;
         font-feature-settings: "ss01", "cv11";
         line-height: 1.5;
+        overflow-x: clip;
+    }
+    code, pre, kbd, .font-mono, .font-mono-id {
+        font-variant-numeric: tabular-nums slashed-zero;
     }
     h1, h2, h3, .font-heading {
         font-family: var(--font-display);
@@ -169,14 +173,24 @@
     }
 
     .bento-card {
-        @apply rounded-[24px] border border-[#C1C7D4]/40 bg-white;
-        box-shadow: 0 1px 2px rgba(24, 28, 33, 0.04);
+        @apply rounded-[24px] bg-white;
+        border: 1px solid rgba(24, 28, 33, 0.08);
+        box-shadow: 0 1px 3px rgba(0, 85, 154, 0.05);
     }
     .bento-card-hover { @apply transition-all duration-150; }
     .bento-card-hover:hover {
-        box-shadow: 0 8px 24px rgba(24, 28, 33, 0.06);
-        border-color: #B9CCE2;
+        box-shadow: 0 10px 26px rgba(0, 85, 154, 0.08);
+        border-color: rgba(0, 85, 154, 0.22);
         background-color: #FFFFFF;
+    }
+    .sky-hero-eased {
+        background-image: linear-gradient(
+            180deg,
+            #BFE8FF 0%,
+            #CEEFFF 28%,
+            #E6F5FF 64%,
+            #F8F9FF 100%
+        );
     }
 
     /* Compat text/border utilities used in existing code */

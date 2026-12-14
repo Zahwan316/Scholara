@@ -71,7 +71,7 @@ export function HomePage() {
 
   return (
     <div className="bg-[#F8F9FF]">
-      <section className="border-b border-[#C1C7D4]/40 bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
+      <section className="sky-hero-eased border-b border-black/[0.06]">
         <div className="mx-auto max-w-[1200px] px-6 pt-12 pb-14 text-center sm:pt-16">
           <h1 className="mx-auto max-w-3xl font-[family-name:var(--font-display)] text-[32px] leading-[1.15] font-extrabold tracking-tight text-[#181C21] sm:text-[48px]">
             Portal profil akademik, riset, dan publikasi dosen.

@@ -27,7 +27,7 @@ export function PublicLayout() {
   }, [open])
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F9FF] text-[#181C21]">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F8F9FF] text-[#181C21]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#00559A]"
