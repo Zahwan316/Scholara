@@ -14,10 +14,10 @@ export function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
       <div className="flex items-start gap-3">
         <PersonAvatar name={lecturer.display_name} src={lecturer.photo_url} size="md" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13.5px] leading-tight font-bold text-[#111827] group-hover:text-[#4338CA]">
+          <p className="truncate text-[13.5px] leading-tight font-semibold text-[#181C21] group-hover:text-[#00559A]">
             {lecturer.display_name}
           </p>
-          <p className="mt-0.5 truncate text-[11px] font-medium text-[#9CA3AF]">
+          <p className="mt-0.5 truncate text-[11px] font-medium text-[#5C6573]">
             NIDN {lecturer.nidn} · {lecturer.functional_position}
           </p>
           {lecturer.kbk ? (
@@ -38,7 +38,7 @@ export function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
         </div>
       </div>
 
-      <p className="mt-3 line-clamp-2 min-h-[32px] text-[11.5px] leading-relaxed text-[#6B7280]">
+      <p className="mt-3 line-clamp-2 min-h-[32px] text-[11.5px] leading-relaxed text-[#414752]">
         {lecturer.expertise ?? lecturer.bio ?? 'Belum ada deskripsi bidang keahlian.'}
       </p>
 
@@ -48,7 +48,7 @@ export function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
         <Metric label="Sitasi" value={lecturer.total_citations} />
       </div>
 
-      <div className="mt-3 flex items-center justify-between border-t border-[#F1F3F9] pt-2.5 text-[10.5px] font-medium text-[#9CA3AF]">
+      <div className="mt-3 flex items-center justify-between border-t border-[#ECEEF5] pt-2.5 text-[10.5px] font-medium text-[#5C6573]">
         <span className="flex items-center gap-2.5">
           <span className="flex items-center gap-1">
             <BookOpen className="size-3" /> {lecturer.publications_count}
@@ -60,7 +60,7 @@ export function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
             <Quote className="size-3" /> {formatNumber(lecturer.total_citations)}
           </span>
         </span>
-        <span className="flex items-center gap-1 font-semibold text-[#6366F1]">
+        <span className="flex items-center gap-1 font-semibold text-[#00559A]">
           Lihat Profil <ArrowUpRight className="size-3" />
         </span>
       </div>
@@ -70,9 +70,9 @@ export function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
 
 function Metric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg bg-[#F8F9FD] px-1.5 py-1.5 text-center">
-      <p className="text-[9px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
-      <p className={cn('mt-0.5 text-[12px] font-bold text-[#111827]')}>
+    <div>
+      <p className="text-[10px] tracking-wide text-[#5C6573] uppercase">{label}</p>
+      <p className={cn('mt-1 text-[14px] font-semibold tabular-nums text-[#181C21]')}>
         {typeof value === 'number' ? formatNumber(value) : value}
       </p>
     </div>

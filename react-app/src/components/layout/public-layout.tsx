@@ -1,182 +1,182 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import {
-  ArrowUpRight,
-  BookOpen,
-  CalendarDays,
-  GraduationCap,
-  LogIn,
-  Menu,
-  Newspaper,
-  Sparkles,
-  Users,
-} from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { useAuth, dashboardPath } from '@/lib/auth'
+import { NavLink, Outlet, Link } from 'react-router-dom'
+import { GraduationCap, LogIn, Menu, X } from 'lucide-react'
+import { useAuth } from '@/lib/auth'
+import { roleHome } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-const navigation = [
-  { to: '/dosen', label: 'Direktori Dosen', icon: Users },
-  { to: '/publikasi', label: 'Publikasi', icon: BookOpen },
-  { to: '/topik', label: 'Topik Skripsi', icon: GraduationCap },
-  { to: '/berita', label: 'Berita Riset', icon: Newspaper },
+const links = [
+  { to: '/', label: 'Beranda', end: true },
+  { to: '/dosen', label: 'Direktori Dosen' },
+  { to: '/publikasi', label: 'Publikasi' },
+  { to: '/topik', label: 'Topik Skripsi' },
+  { to: '/berita', label: 'Berita' },
 ]
-
-function Logo() {
-  return (
-    <Link to="/" className="flex items-center gap-2.5">
-      <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-[0_8px_18px_-8px_rgba(99,102,241,0.9)]">
-        <Sparkles className="size-4" />
-      </span>
-      <span className="leading-tight">
-        <span className="block text-[15px] font-extrabold tracking-tight text-[#111827]">
-          Scholara
-        </span>
-        <span className="block text-[10px] font-medium tracking-wide text-[#9CA3AF] uppercase">
-          Portal Riset Ilkom
-        </span>
-      </span>
-    </Link>
-  )
-}
 
 export function PublicLayout() {
   const { user } = useAuth()
-  const location = useLocation()
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="bg-bento-grid min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-[#EAECF2]/80 bg-[#F8F9FD]/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Logo />
+    <div className="min-h-screen bg-[#F8F9FF] text-[#181C21]">
+      <div className="bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
+        <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-6 py-4">
+          <Link to="/" className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-[12px] bg-[#00559A] text-white">
+              <GraduationCap className="size-5" />
+            </div>
+            <div className="leading-none">
+              <p className="font-[family-name:var(--font-display)] text-[15px] font-extrabold tracking-tight text-[#181C21]">
+                cs.upi.edu
+              </p>
+              <p className="mt-1 text-[11px] font-medium tracking-[0.06em] text-[#414752]">
+                FPMIPA Universitas Pendidikan Indonesia
+              </p>
+            </div>
+          </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
-            {navigation.map((item) => (
+          <nav className="hidden items-center gap-5 md:flex">
+            {links.map((link) => (
               <NavLink
-                key={item.to}
-                to={item.to}
+                key={link.to}
+                to={link.to}
+                end={link.end}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors',
-                    isActive || location.pathname.startsWith(`${item.to}/`)
-                      ? 'bg-white text-[#4338CA] shadow-sm ring-1 ring-[#EAECF2]'
-                      : 'text-[#6B7280] hover:bg-white/70 hover:text-[#111827]',
+                    'border-b-2 pb-1 text-[14px] font-semibold transition-colors',
+                    isActive
+                      ? 'border-[#00559A] text-[#00559A]'
+                      : 'border-transparent text-[#414752] hover:text-[#181C21]',
                   )
                 }
               >
-                {item.label}
+                {link.label}
               </NavLink>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 md:flex">
+            <span className="rounded-full border border-[#C1C7D4]/60 bg-white/70 px-3 py-2 text-[12px] font-semibold text-[#414752]">
+              ID
+            </span>
             {user ? (
-              <Button
-                asChild
-                className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-semibold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+              <Link
+                to={roleHome(user.role)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#181C21] px-4 py-2.5 text-[14px] font-semibold text-[#EFF0F8] transition-colors hover:bg-[#2C313A]"
               >
-                <Link to={dashboardPath(user.role)}>
-                  Dashboard <ArrowUpRight className="size-3.5" />
-                </Link>
-              </Button>
+                Buka Dashboard
+              </Link>
             ) : (
-              <Button
-                asChild
-                className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-semibold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+              <Link
+                to="/masuk"
+                className="inline-flex items-center gap-2 rounded-full bg-[#181C21] px-4 py-2.5 text-[14px] font-semibold text-[#EFF0F8] transition-colors hover:bg-[#2C313A]"
               >
-                <Link to="/masuk">
-                  <LogIn className="size-3.5" /> Masuk
-                </Link>
-              </Button>
+                <LogIn className="size-4" />
+                Masuk
+              </Link>
             )}
-
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-9 rounded-full border-[#EAECF2] bg-white lg:hidden"
-                  aria-label="Buka menu navigasi"
-                >
-                  <Menu className="size-4" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] bg-[#F8F9FD] p-5">
-                <SheetTitle className="text-left text-base font-bold text-[#111827]">
-                  Navigasi
-                </SheetTitle>
-                <div className="mt-4 space-y-1">
-                  {navigation.map((item) => (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      onClick={() => setOpen(false)}
-                      className={({ isActive }) =>
-                        cn(
-                          'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors',
-                          isActive
-                            ? 'bg-white text-[#4338CA] shadow-sm'
-                            : 'text-[#4B5563] hover:bg-white/70',
-                        )
-                      }
-                    >
-                      <item.icon className="size-4" />
-                      {item.label}
-                    </NavLink>
-                  ))}
-                </div>
-              </SheetContent>
-            </Sheet>
           </div>
-        </div>
-      </header>
 
-      <main className="min-h-[70vh]">
+          <button
+            type="button"
+            aria-label={open ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={open}
+            aria-controls="public-mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-[#C1C7D4]/60 bg-white/80 text-[#414752] md:hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </header>
+
+        {open ? (
+          <nav id="public-mobile-nav" className="mx-auto max-w-[1200px] px-6 pb-4 md:hidden">
+            <div className="rounded-2xl border border-[#DDE2EB] bg-white/95 p-3 shadow-sm">
+              <div className="flex flex-col">
+                {links.map((link) => (
+                  <NavLink
+                    key={link.to}
+                    to={link.to}
+                    end={link.end}
+                    onClick={() => setOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        'rounded-xl px-3 py-2.5 text-sm font-medium',
+                        isActive ? 'bg-[#E9F3FC] text-[#00559A]' : 'text-[#414752] hover:bg-[#F2F3FB]',
+                      )
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                ))}
+              </div>
+              <div className="mt-3 border-t border-[#E6E8EF] pt-3">
+                {user ? (
+                  <Link to={roleHome(user.role)} onClick={() => setOpen(false)} className="inline-flex w-full items-center justify-center rounded-full bg-[#181C21] px-4 py-2.5 text-sm font-semibold text-[#EFF0F8]">
+                    Buka Dashboard
+                  </Link>
+                ) : (
+                  <Link to="/masuk" onClick={() => setOpen(false)} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#181C21] px-4 py-2.5 text-sm font-semibold text-[#EFF0F8]">
+                    <LogIn className="size-4" /> Masuk
+                  </Link>
+                )}
+              </div>
+            </div>
+          </nav>
+        ) : null}
+      </div>
+
+      <main className="min-w-0 flex-1">
         <Outlet />
       </main>
 
-      <footer className="border-t border-[#EAECF2] bg-white/70">
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+      <footer className="mt-12 border-t border-[#DDE2EB] bg-[#F2F3FB]">
+        <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Logo />
-            <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#6B7280]">
-              Portal profil akademik, riset, dan publikasi dosen Program Studi Ilmu Komputer,
-              FPMIPA UPI. Data terintegrasi secara berkala dengan SINTA dan Google Scholar.
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] font-bold tracking-[0.16em] text-[#9CA3AF] uppercase">
-              Jelajahi
-            </p>
-            <div className="mt-3 space-y-2">
-              {navigation.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="block text-xs font-medium text-[#6B7280] hover:text-[#4338CA]"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-[12px] bg-[#00559A] text-white">
+                <GraduationCap className="size-5" />
+              </div>
+              <div>
+                <p className="font-[family-name:var(--font-display)] text-[15px] font-extrabold text-[#181C21]">cs.upi.edu</p>
+                <p className="text-[11px] text-[#5C6573]">Departemen Pendidikan Ilmu Komputer</p>
+              </div>
             </div>
+            <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#414752]">
+              Portal akademik untuk profil dosen, publikasi, KBK, dan topik skripsi Departemen Pendidikan Ilmu Komputer FPMIPA UPI.
+            </p>
           </div>
           <div>
-            <p className="text-[11px] font-bold tracking-[0.16em] text-[#9CA3AF] uppercase">
-              Program Studi
-            </p>
-            <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-[#6B7280]">
-              <CalendarDays className="mt-0.5 size-3.5 shrink-0" />
-              Gedung FPMIPA, Jl. Dr. Setiabudi No. 229, Bandung 40154
-            </p>
-            <p className="mt-2 flex items-center gap-2 text-xs text-[#6B7280]">
-              <GraduationCap className="size-3.5" /> Ilmu Komputer · FPMIPA UPI
-            </p>
+            <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[#181C21]">Navigasi</p>
+            <ul className="mt-3 space-y-2 text-[13px] text-[#414752]">
+              <li><Link className="hover:text-[#00559A]" to="/dosen">Direktori Dosen</Link></li>
+              <li><Link className="hover:text-[#00559A]" to="/publikasi">Publikasi</Link></li>
+              <li><Link className="hover:text-[#00559A]" to="/topik">Topik Skripsi</Link></li>
+              <li><Link className="hover:text-[#00559A]" to="/berita">Berita</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[#181C21]">Program Studi</p>
+            <ul className="mt-3 space-y-2 text-[13px] text-[#414752]">
+              <li>S1 Ilmu Komputer</li>
+              <li>S1 Pendidikan Ilmu Komputer</li>
+              <li>S2 Pendidikan Ilmu Komputer</li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[#181C21]">Kontak</p>
+            <ul className="mt-3 space-y-2 text-[13px] text-[#414752]">
+              <li>FPMIPA, Universitas Pendidikan Indonesia</li>
+              <li>Jl. Dr. Setiabudhi No. 229, Bandung</li>
+              <li><span className="font-mono text-[12px]">cs@upi.edu</span></li>
+            </ul>
           </div>
         </div>
-        <div className="border-t border-[#EAECF2] py-4 text-center text-[11px] text-[#9CA3AF]">
-          © {new Date().getFullYear()} Scholara · Tugas Besar Pemrograman Internet
+        <div className="border-t border-[#DDE2EB]">
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-6 py-4 text-[12px] text-[#5C6573] sm:flex-row sm:items-center sm:justify-between">
+            <p>Departemen Pendidikan Ilmu Komputer, FPMIPA UPI.</p>
+            <p>Metrik publikasi dibaca dari cache lokal.</p>
+          </div>
         </div>
       </footer>
     </div>

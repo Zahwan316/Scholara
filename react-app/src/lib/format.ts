@@ -134,14 +134,7 @@ export function sourceTone(source: string): 'teal' | 'amber' | 'slate' | 'indigo
 }
 
 export function avatarGradient(seed: string): string {
-  const palettes = [
-    'linear-gradient(135deg,#7C6FF6,#6366F1)',
-    'linear-gradient(135deg,#29C7C9,#22B8CF)',
-    'linear-gradient(135deg,#F59E0B,#F97316)',
-    'linear-gradient(135deg,#EC4899,#8B5CF6)',
-    'linear-gradient(135deg,#3B82F6,#6366F1)',
-    'linear-gradient(135deg,#10B981,#14B8A6)',
-  ]
+  const palettes = ['#1F5C45', '#4F7C6A', '#6A7F76', '#7A6F5D', '#5C6F82', '#56706A']
   let hash = 0
   for (let index = 0; index < seed.length; index += 1) {
     hash = (hash * 31 + seed.charCodeAt(index)) % 997
@@ -152,4 +145,18 @@ export function avatarGradient(seed: string): string {
 export function percent(value: number, total: number): number {
   if (!total) return 0
   return Math.min(100, Math.round((value / total) * 100))
+}
+
+
+export function roleHome(role: string): string {
+  switch (role) {
+    case 'admin':
+      return '/admin'
+    case 'dosen':
+      return '/dosen-area'
+    case 'mahasiswa':
+      return '/mahasiswa-area'
+    default:
+      return '/'
+  }
 }

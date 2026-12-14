@@ -3,7 +3,10 @@ export type Role = 'admin' | 'dosen' | 'mahasiswa'
 export interface Kbk {
   id: number
   name: string
+  study_program?: string | null
   description?: string | null
+  scope?: string | null
+  roadmap_image?: string | null
   coordinator_name?: string | null
   color_tag: string
   lecturers_count?: number
@@ -14,6 +17,7 @@ export interface Lecturer {
   id: number
   user_id: number
   kbk_id: number | null
+  study_programs?: string | null
   nidn: string
   title: string | null
   name: string
@@ -23,15 +27,18 @@ export interface Lecturer {
   education: string | null
   bio: string | null
   expertise: string | null
+  subjects?: string | null
   photo_url: string | null
   sinta_id: string | null
+  scopus_id?: string | null
   scholar_id: string | null
+  orcid?: string | null
   sinta_score_overall: number
   sinta_score_3yr: number
   h_index: number
   total_citations: number
   last_synced_at: string | null
-  kbk: Pick<Kbk, 'id' | 'name' | 'color_tag'> | null
+  kbk: Pick<Kbk, 'id' | 'name' | 'study_program' | 'color_tag'> | null
   publications_count: number
   researches_count: number
   thesis_topics_count: number
