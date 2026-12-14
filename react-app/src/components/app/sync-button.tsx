@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { RefreshCw, Sparkles } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { api, getErrorMessage } from '@/lib/api'
 import { cn } from '@/lib/utils'
@@ -70,19 +70,15 @@ export function SyncButton({
       onClick={() => void run()}
       disabled={loading}
       className={cn(
-        'inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-3 text-[11px] font-bold whitespace-nowrap transition-all disabled:opacity-60',
+        'inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-[11px] font-medium whitespace-nowrap transition-colors disabled:opacity-60',
         variant === 'gradient'
-          ? 'bg-gradient-brand text-white shadow-[0_8px_16px_-8px_rgba(99,102,241,0.9)] hover:opacity-92'
-          : 'border-gradient-brand bg-white text-[#4338CA] hover:bg-[#F8F7FF]',
+          ? 'bg-[#00559A] text-white hover:bg-[#00457D]'
+          : 'border border-[#C1C7D4] bg-white text-[#2E3440] hover:bg-[#F2F3FB]',
         className,
       )}
     >
-      {loading ? (
-        <RefreshCw className="size-3 animate-spin" />
-      ) : (
-        <Sparkles className="size-3" />
-      )}
-      {label ?? 'Sync'}
+      <RefreshCw className={cn('size-3', loading && 'animate-spin')} />
+      {label ?? 'Sinkronkan'}
     </button>
   )
 }

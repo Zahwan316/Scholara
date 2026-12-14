@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BadgeCheck, ExternalLink, GraduationCap, Save, Sparkles } from 'lucide-react'
+import { BadgeCheck, ExternalLink, GraduationCap, Save, BookMarked } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/brand/page-header'
 import { BentoCard, CardHeading } from '@/components/brand/bento-card'
@@ -189,9 +189,9 @@ export function DosenProfilePage() {
                 />
               </Field>
 
-              <div className="rounded-xl border border-[#EAECF2] bg-[#FBFCFF] p-3.5">
-                <p className="flex items-center gap-1.5 text-[10.5px] font-bold tracking-wide text-[#6366F1] uppercase">
-                  <Sparkles className="size-3.5" /> Integrasi data eksternal
+              <div className="rounded-xl border border-[#DDE2EB] bg-[#F8F9FF] p-3.5">
+                <p className="flex items-center gap-1.5 text-[10.5px] font-bold tracking-wide text-[#00559A] uppercase">
+                  <BookMarked className="size-3.5" /> Integrasi data eksternal
                 </p>
                 <div className="mt-3">
                   <FormGrid>
@@ -213,11 +213,11 @@ export function DosenProfilePage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#F0F2F8] pt-4">
+              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#E6E8EF] pt-4">
                 <Button
                   type="submit"
                   disabled={saving}
-                  className="h-9 rounded-full bg-gradient-brand px-5 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+                  className="h-9 rounded-md bg-[#00559A] px-5 text-xs font-medium text-white hover:bg-[#00457D]"
                 >
                   <Save className="size-3.5" /> {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
                 </Button>
@@ -231,13 +231,13 @@ export function DosenProfilePage() {
             <div className="flex items-center gap-3">
               <PersonAvatar name={lecturer.display_name} src={lecturer.photo_url} size="lg" />
               <div className="min-w-0">
-                <p className="text-[14px] leading-tight font-extrabold text-[#111827]">
+                <p className="text-[14px] leading-tight font-semibold text-[#181C21]">
                   {lecturer.display_name}
                 </p>
-                <p className="mt-0.5 text-[10.5px] text-[#9CA3AF]">NIDN {lecturer.nidn}</p>
+                <p className="mt-0.5 text-[10.5px] text-[#5C6573]">NIDN {lecturer.nidn}</p>
                 {lecturer.kbk ? (
                   <span
-                    className="mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-semibold"
+                    className="mt-1.5 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold"
                     style={{
                       backgroundColor: `${lecturer.kbk.color_tag}14`,
                       color: lecturer.kbk.color_tag,
@@ -262,7 +262,7 @@ export function DosenProfilePage() {
                   href={`https://sinta.kemdikbud.go.id/authors/profile/${lecturer.sinta_id}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-[#EAECF2] px-3 py-2 text-[10.5px] font-semibold text-[#4338CA] hover:bg-[#F8F7FF]"
+                  className="flex items-center justify-between rounded-xl border border-[#DDE2EB] px-3 py-2 text-[10.5px] font-semibold text-[#00559A] hover:bg-[#F2F3FB]"
                 >
                   Buka profil SINTA <ExternalLink className="size-3" />
                 </a>
@@ -272,14 +272,14 @@ export function DosenProfilePage() {
                   href={`https://scholar.google.com/citations?user=${lecturer.scholar_id}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-[#EAECF2] px-3 py-2 text-[10.5px] font-semibold text-[#0F766E] hover:bg-[#F4FEFD]"
+                  className="flex items-center justify-between rounded-xl border border-[#DDE2EB] px-3 py-2 text-[10.5px] font-semibold text-[#00559A] hover:bg-[#F4FEFD]"
                 >
                   Buka profil Google Scholar <ExternalLink className="size-3" />
                 </a>
               ) : null}
             </div>
 
-            <p className="mt-4 text-[10px] leading-relaxed text-[#9CA3AF]">
+            <p className="mt-4 text-[10px] leading-relaxed text-[#5C6573]">
               Sinkronisasi terakhir {formatDate(lecturer.last_synced_at, true)}.
             </p>
           </BentoCard>
@@ -290,7 +290,7 @@ export function DosenProfilePage() {
               subtitle="Agar data akademik selalu akurat"
               icon={<GraduationCap className="size-4" />}
             />
-            <ul className="mt-3 space-y-2 text-[11px] leading-relaxed text-[#6B7280]">
+            <ul className="mt-3 space-y-2 text-[11px] leading-relaxed text-[#414752]">
               <li>• Pastikan ID SINTA dan Google Scholar terisi dan masih aktif.</li>
               <li>• Nama pada profil sebaiknya sama dengan nama pada sumber eksternal.</li>
               <li>• Jalankan sinkronisasi dari menu Riwayat Sinkronisasi secara berkala.</li>
@@ -305,9 +305,9 @@ export function DosenProfilePage() {
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-[#F8F9FD] p-2.5 text-center">
-      <p className="text-[9px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
-      <p className="mt-0.5 text-base font-extrabold text-[#111827]">{value}</p>
+    <div className="rounded-xl bg-[#F8F9FF] p-2.5 text-center">
+      <p className="text-[9px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
+      <p className="mt-0.5 text-base font-semibold text-[#181C21]">{value}</p>
     </div>
   )
 }

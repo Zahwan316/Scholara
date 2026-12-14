@@ -15,11 +15,12 @@ import { formatNumber } from '@/lib/format'
 import type { KbkStat, TrendPoint } from '@/lib/types'
 
 const tooltipStyle = {
-  borderRadius: 12,
-  border: '1px solid #EAECF2',
-  boxShadow: '0 8px 24px rgba(17,24,39,0.08)',
+  borderRadius: 8,
+  border: '1px solid #DDE2EB',
+  boxShadow: '0 4px 12px rgba(28,28,26,0.06)',
   fontSize: 12,
-  padding: '8px 12px',
+  padding: '8px 10px',
+  color: '#181C21',
 }
 
 export function CitationAreaChart({
@@ -38,32 +39,15 @@ export function CitationAreaChart({
       <AreaChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
         <defs>
           <linearGradient id="citationGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#6366F1" stopOpacity={0.32} />
-            <stop offset="95%" stopColor="#29C7C9" stopOpacity={0.02} />
+            <stop offset="5%" stopColor="#00559A" stopOpacity={0.18} />
+            <stop offset="95%" stopColor="#00559A" stopOpacity={0.01} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="4 6" vertical={false} stroke="#EFF1F8" />
-        <XAxis
-          dataKey="year"
-          tickLine={false}
-          axisLine={false}
-          tick={{ fontSize: 11, fill: '#9CA3AF' }}
-          dy={6}
-        />
-        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
-        <Tooltip
-          contentStyle={tooltipStyle}
-          formatter={(value) => [formatNumber(Number(value)), label]}
-          labelFormatter={(value) => `Tahun ${value}`}
-        />
-        <Area
-          type="monotone"
-          dataKey={dataKey}
-          stroke="#6366F1"
-          strokeWidth={2.5}
-          fill="url(#citationGradient)"
-          activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff', fill: '#6366F1' }}
-        />
+        <CartesianGrid strokeDasharray="3 4" vertical={false} stroke="#E6E8EF" />
+        <XAxis dataKey="year" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#5C6573' }} dy={6} />
+        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#5C6573' }} />
+        <Tooltip contentStyle={tooltipStyle} formatter={(value) => [formatNumber(Number(value)), label]} labelFormatter={(value) => `Tahun ${value}`} />
+        <Area type="monotone" dataKey={dataKey} stroke="#00559A" strokeWidth={2} fill="url(#citationGradient)" activeDot={{ r: 3.5, strokeWidth: 2, stroke: '#fff', fill: '#00559A' }} />
       </AreaChart>
     </ResponsiveContainer>
   )
@@ -82,17 +66,13 @@ export function KbkBarChart({ data, height = 250 }: { data: KbkStat[]; height?: 
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }} barGap={4}>
-        <CartesianGrid strokeDasharray="4 6" vertical={false} stroke="#EFF1F8" />
-        <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} dy={6} />
-        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
+        <CartesianGrid strokeDasharray="3 4" vertical={false} stroke="#E6E8EF" />
+        <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#5C6573' }} dy={6} />
+        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#5C6573' }} />
         <Tooltip contentStyle={tooltipStyle} />
-        <Legend
-          iconType="circle"
-          iconSize={7}
-          wrapperStyle={{ fontSize: 11, color: '#6B7280', paddingTop: 8 }}
-        />
-        <Bar dataKey="Publikasi" fill="#7C6FF6" radius={[6, 6, 0, 0]} maxBarSize={34} />
-        <Bar dataKey="Sitasi" fill="#29C7C9" radius={[6, 6, 0, 0]} maxBarSize={34} />
+        <Legend iconType="square" iconSize={8} wrapperStyle={{ fontSize: 11, color: '#414752', paddingTop: 8 }} />
+        <Bar dataKey="Publikasi" fill="#00559A" radius={[3, 3, 0, 0]} maxBarSize={34} />
+        <Bar dataKey="Sitasi" fill="#9AB8A8" radius={[3, 3, 0, 0]} maxBarSize={34} />
       </BarChart>
     </ResponsiveContainer>
   )
@@ -102,18 +82,11 @@ export function KbkDonutChart({ data, height = 220 }: { data: KbkStat[]; height?
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 4 }}>
-        <CartesianGrid strokeDasharray="4 6" horizontal={false} stroke="#EFF1F8" />
-        <XAxis type="number" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#9CA3AF' }} />
-        <YAxis
-          type="category"
-          dataKey="name"
-          width={170}
-          tickLine={false}
-          axisLine={false}
-          tick={{ fontSize: 11, fill: '#6B7280' }}
-        />
+        <CartesianGrid strokeDasharray="3 4" horizontal={false} stroke="#E6E8EF" />
+        <XAxis type="number" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#5C6573' }} />
+        <YAxis type="category" dataKey="name" width={170} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#414752' }} />
         <Tooltip contentStyle={tooltipStyle} />
-        <Bar dataKey="publications_count" name="Publikasi" radius={[0, 8, 8, 0]} maxBarSize={16}>
+        <Bar dataKey="publications_count" name="Publikasi" radius={[0, 4, 4, 0]} maxBarSize={16}>
           {data.map((entry) => (
             <Cell key={entry.id} fill={entry.color_tag} />
           ))}

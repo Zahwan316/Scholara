@@ -29,7 +29,7 @@ export function PersonAvatar({
       className={cn(
         'shrink-0 font-semibold text-white shadow-sm',
         sizeClasses[size],
-        ring && 'ring-2 ring-white ring-offset-2 ring-offset-[#F1F0FE]',
+        ring && 'ring-2 ring-white ring-offset-2 ring-offset-[#E9F3FC]',
         className,
       )}
       style={{ backgroundImage: avatarGradient(name) }}

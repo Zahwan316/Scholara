@@ -7,7 +7,7 @@ import {
   Database,
   RefreshCw,
   ServerCog,
-  Sparkles,
+  BookMarked,
   XCircle,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -113,17 +113,17 @@ export function AdminSyncPage() {
         subtitle="Tarik publikasi dan metrik terbaru. Halaman publik tetap membaca cache lokal."
         actions={
           <>
-            <div className="flex items-center gap-1 rounded-full border border-[#EAECF2] bg-white p-0.5">
+            <div className="flex items-center gap-1 rounded-md border border-[#DDE2EB] bg-white p-0.5">
               {(['both', 'sinta', 'scholar'] as const).map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setSource(item)}
                   className={cn(
-                    'rounded-full px-3 py-1.5 text-[11px] font-semibold capitalize',
+                    'rounded-md px-3 py-1.5 text-[11px] font-semibold capitalize',
                     source === item
-                      ? 'bg-[#F1F0FE] text-[#4338CA]'
-                      : 'text-[#6B7280] hover:text-[#4338CA]',
+                      ? 'bg-[#E9F3FC] text-[#00559A]'
+                      : 'text-[#414752] hover:text-[#00559A]',
                   )}
                 >
                   {item === 'both' ? 'Keduanya' : item}
@@ -133,7 +133,7 @@ export function AdminSyncPage() {
             <Button
               onClick={() => void runAll()}
               disabled={runningAll}
-              className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+              className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
             >
               <RefreshCw className={cn('size-3.5', runningAll && 'animate-spin')} />
               {runningAll ? 'Menyinkronkan…' : 'Sync Semua Dosen'}
@@ -200,10 +200,10 @@ export function AdminSyncPage() {
                   action={
                     <span
                       className={cn(
-                        'rounded-full px-2 py-0.5 text-[10px] font-bold',
+                        'rounded-md px-2 py-0.5 text-[10px] font-bold',
                         meta.tone === 'rose' && 'bg-[#FEE2E2] text-[#991B1B]',
                         meta.tone === 'amber' && 'bg-[#FEF3C7] text-[#92400E]',
-                        meta.tone === 'teal' && 'bg-[#CCFBF1] text-[#0F766E]',
+                        meta.tone === 'teal' && 'bg-[#DDF0FF] text-[#00559A]',
                       )}
                     >
                       {list.length} dosen
@@ -215,7 +215,7 @@ export function AdminSyncPage() {
                     list.slice(0, 5).map((lecturer) => (
                       <div
                         key={lecturer.id}
-                        className="flex items-center gap-2 rounded-xl border border-[#F0F2F8] p-2"
+                        className="flex items-center gap-2 rounded-xl border border-[#E6E8EF] p-2"
                       >
                         <PersonAvatar
                           name={lecturer.display_name}
@@ -223,10 +223,10 @@ export function AdminSyncPage() {
                           size="sm"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[11px] font-bold text-[#111827]">
+                          <p className="truncate text-[11px] font-semibold text-[#181C21]">
                             {lecturer.display_name}
                           </p>
-                          <p className="truncate text-[9.5px] text-[#9CA3AF]">
+                          <p className="truncate text-[9.5px] text-[#5C6573]">
                             {relativeTime(lecturer.last_synced_at)} ·{' '}
                             {lecturer.kbk?.name ?? 'Tanpa KBK'}
                           </p>
@@ -240,12 +240,12 @@ export function AdminSyncPage() {
                       </div>
                     ))
                   ) : (
-                    <p className="rounded-xl bg-[#F8F9FD] px-3 py-6 text-center text-[10.5px] text-[#9CA3AF]">
+                    <p className="rounded-xl bg-[#F8F9FF] px-3 py-6 text-center text-[10.5px] text-[#5C6573]">
                       Tidak ada dosen pada kategori ini.
                     </p>
                   )}
                   {list.length > 5 ? (
-                    <p className="text-center text-[10px] font-semibold text-[#9CA3AF]">
+                    <p className="text-center text-[10px] font-semibold text-[#5C6573]">
                       +{list.length - 5} dosen lainnya
                     </p>
                   ) : null}
@@ -257,33 +257,33 @@ export function AdminSyncPage() {
       )}
 
       <BentoCard className="overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0F2F8] px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8EF] px-4 py-3">
           <CardHeading
             title="Riwayat Sinkronisasi"
             subtitle="Pemantauan hasil integrasi data akademik terbaru"
-            icon={<Sparkles className="size-4" />}
+            icon={<BookMarked className="size-4" />}
           />
-          <span className="text-[10.5px] font-semibold text-[#9CA3AF]">
+          <span className="text-[10.5px] font-semibold text-[#5C6573]">
             Diperbarui {relativeTime(logs[0]?.created_at)}
           </span>
         </div>
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="border-[#F0F2F8] hover:bg-transparent">
-                <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+              <TableRow className="border-[#E6E8EF] hover:bg-transparent">
+                <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                   Dosen
                 </TableHead>
-                <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                   Sumber
                 </TableHead>
-                <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                   Status
                 </TableHead>
-                <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                   Hasil
                 </TableHead>
-                <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                   Waktu
                 </TableHead>
               </TableRow>
@@ -291,13 +291,13 @@ export function AdminSyncPage() {
             <TableBody>
               {logs.length ? (
                 logs.slice(0, 20).map((log) => (
-                  <TableRow key={log.id} className="border-[#F6F7FB]">
+                  <TableRow key={log.id} className="border-[#F5F5F2]">
                     <TableCell>
-                      <p className="text-[11.5px] font-bold text-[#111827]">{log.lecturer_name}</p>
-                      <p className="max-w-md truncate text-[10px] text-[#9CA3AF]">{log.message}</p>
+                      <p className="text-[11.5px] font-semibold text-[#181C21]">{log.lecturer_name}</p>
+                      <p className="max-w-md truncate text-[10px] text-[#5C6573]">{log.message}</p>
                     </TableCell>
                     <TableCell>
-                      <span className="text-[10.5px] font-semibold text-[#4B5563]">
+                      <span className="text-[10.5px] font-semibold text-[#2E3440]">
                         {statusLabels[log.source] ?? log.source.toUpperCase()}
                       </span>
                     </TableCell>
@@ -305,12 +305,12 @@ export function AdminSyncPage() {
                       <StatusPill status={log.status} />
                     </TableCell>
                     <TableCell>
-                      <span className="text-[10.5px] text-[#6B7280]">
+                      <span className="text-[10.5px] text-[#414752]">
                         +{log.publications_added} baru · {log.publications_updated} update
                       </span>
                     </TableCell>
                     <TableCell>
-                      <span className="text-[10.5px] text-[#6B7280]">
+                      <span className="text-[10.5px] text-[#414752]">
                         {formatDate(log.created_at, true)}
                       </span>
                     </TableCell>
@@ -318,7 +318,7 @@ export function AdminSyncPage() {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={5} className="py-10 text-center text-xs text-[#9CA3AF]">
+                  <TableCell colSpan={5} className="py-10 text-center text-xs text-[#5C6573]">
                     Belum ada riwayat sinkronisasi.
                   </TableCell>
                 </TableRow>
@@ -345,23 +345,23 @@ function SummaryTile({
   note: string
 }) {
   const tones = {
-    indigo: 'bg-[#EEF2FF] text-[#6366F1]',
-    teal: 'bg-[#E6FBFB] text-[#0E9F9F]',
+    indigo: 'bg-[#E9F3FC] text-[#00559A]',
+    teal: 'bg-[#E9F3FC] text-[#006EC4]',
     violet: 'bg-[#F3E8FF] text-[#7E22CE]',
     amber: 'bg-[#FEF3C7] text-[#B45309]',
   }
   return (
     <BentoCard className="p-4">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-semibold tracking-wide text-[#9CA3AF] uppercase">
+        <span className="text-[10px] font-semibold tracking-wide text-[#5C6573] uppercase">
           {label}
         </span>
         <span className={cn('flex size-7 items-center justify-center rounded-lg', tones[tone])}>
           <Icon className="size-3.5" />
         </span>
       </div>
-      <p className="mt-2 text-xl font-extrabold tracking-tight text-[#111827]">{value}</p>
-      <p className="mt-0.5 text-[10px] text-[#9CA3AF]">{note}</p>
+      <p className="mt-2 text-xl font-semibold tracking-tight text-[#181C21]">{value}</p>
+      <p className="mt-0.5 text-[10px] text-[#5C6573]">{note}</p>
     </BentoCard>
   )
 }

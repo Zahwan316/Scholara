@@ -9,7 +9,7 @@ import {
   GraduationCap,
   Quote,
   RefreshCw,
-  Sparkles,
+  BookMarked,
   TrendingUp,
 } from 'lucide-react'
 import { PersonAvatar } from '@/components/brand/avatar'
@@ -39,22 +39,7 @@ export function DosenDashboardPage() {
 
   return (
     <div className="space-y-4">
-      <DashboardGreeting
-        title={`Halo, ${firstName(user?.name ?? 'Pengguna')}`}
-        subtitle="Kelola portofolio riset dan bimbingan skripsi Anda."
-        actions={
-          <>
-            <SyncButton scope="dosen" label="Sync SINTA / Scholar" />
-            <QuickAction icon={BookOpen} label="Tambah Publikasi" to="/dosen-area/publikasi" />
-            <QuickAction
-              icon={GraduationCap}
-              label="Buka Topik"
-              to="/dosen-area/topik"
-              variant="soft"
-            />
-          </>
-        }
-      />
+      <DashboardGreeting />
 
       {isLoading || !data ? (
         <div className="grid gap-3 lg:grid-cols-2">
@@ -73,7 +58,7 @@ export function DosenDashboardPage() {
               {
                 label: 'SINTA Overall',
                 value: formatDecimal(data.metrics.sinta_score_overall),
-                icon: Sparkles,
+                icon: BookMarked,
                 tone: 'indigo',
                 note: `3 tahun: ${formatDecimal(data.metrics.sinta_score_3yr)}`,
               },
@@ -114,7 +99,7 @@ export function DosenDashboardPage() {
                   action={
                     <Link
                       to="/dosen-area/pengajuan"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Kelola semua
                     </Link>
@@ -125,17 +110,17 @@ export function DosenDashboardPage() {
                     data.applications.all.slice(0, 5).map((application) => (
                       <div
                         key={application.id}
-                        className="flex items-start gap-2.5 rounded-xl border border-[#F0F2F8] p-2.5"
+                        className="flex items-start gap-2.5 rounded-xl border border-[#E6E8EF] p-2.5"
                       >
                         <PersonAvatar
                           name={application.student?.name ?? 'Mahasiswa'}
                           size="sm"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[11.5px] font-bold text-[#111827]">
+                          <p className="truncate text-[11.5px] font-semibold text-[#181C21]">
                             {application.student?.name}
                           </p>
-                          <p className="truncate text-[10px] text-[#9CA3AF]">
+                          <p className="truncate text-[10px] text-[#5C6573]">
                             {application.topic?.title}
                           </p>
                         </div>
@@ -143,7 +128,7 @@ export function DosenDashboardPage() {
                       </div>
                     ))
                   ) : (
-                    <p className="py-8 text-center text-[11px] text-[#9CA3AF]">
+                    <p className="py-8 text-center text-[11px] text-[#5C6573]">
                       Belum ada pengajuan minat dari mahasiswa.
                     </p>
                   )}
@@ -169,7 +154,7 @@ export function DosenDashboardPage() {
                   action={
                     <Link
                       to="/dosen-area/publikasi"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Lihat semua
                     </Link>
@@ -180,30 +165,30 @@ export function DosenDashboardPage() {
                     data.recent_publications.slice(0, 5).map((publication) => (
                       <div
                         key={publication.id}
-                        className="flex items-start gap-2.5 rounded-xl border border-[#F0F2F8] p-2.5"
+                        className="flex items-start gap-2.5 rounded-xl border border-[#E6E8EF] p-2.5"
                       >
-                        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#F1F0FE] text-[#6366F1]">
+                        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#E9F3FC] text-[#00559A]">
                           <BookOpen className="size-3.5" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <SourceBadge source={publication.source} />
-                            <span className="text-[9.5px] font-semibold text-[#9CA3AF]">
+                            <span className="text-[9.5px] font-semibold text-[#5C6573]">
                               {publication.year}
                             </span>
                             {publication.is_scopus ? (
-                              <span className="rounded-full bg-[#E0F2FE] px-1.5 py-0.5 text-[8.5px] font-bold text-[#0369A1]">
+                              <span className="rounded-md bg-[#E0F2FE] px-1.5 py-0.5 text-[8.5px] font-bold text-[#0369A1]">
                                 SCOPUS
                               </span>
                             ) : null}
                           </div>
-                          <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#111827]">
+                          <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
                             {publication.link ? (
                               <a
                                 href={publication.link}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-start gap-1 hover:text-[#4338CA]"
+                                className="inline-flex items-start gap-1 hover:text-[#00559A]"
                               >
                                 {publication.title}
                                 <ExternalLink className="mt-0.5 size-2.5 shrink-0 opacity-50" />
@@ -212,14 +197,14 @@ export function DosenDashboardPage() {
                               publication.title
                             )}
                           </p>
-                          <p className="truncate text-[10px] text-[#9CA3AF]">
+                          <p className="truncate text-[10px] text-[#5C6573]">
                             {publication.venue} · {publication.citations} sitasi
                           </p>
                         </div>
                       </div>
                     ))
                   ) : (
-                    <p className="py-8 text-center text-[11px] text-[#9CA3AF]">
+                    <p className="py-8 text-center text-[11px] text-[#5C6573]">
                       Belum ada publikasi tersimpan.
                     </p>
                   )}
@@ -236,15 +221,15 @@ export function DosenDashboardPage() {
                     size="lg"
                   />
                   <div className="min-w-0">
-                    <p className="text-[14px] leading-tight font-extrabold text-[#111827]">
+                    <p className="text-[14px] leading-tight font-semibold text-[#181C21]">
                       {data.lecturer.display_name}
                     </p>
-                    <p className="mt-0.5 text-[10.5px] text-[#9CA3AF]">
+                    <p className="mt-0.5 text-[10.5px] text-[#5C6573]">
                       NIDN {data.lecturer.nidn} · {data.lecturer.functional_position}
                     </p>
                     {data.lecturer.kbk ? (
                       <span
-                        className="mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-semibold"
+                        className="mt-1.5 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold"
                         style={{
                           backgroundColor: `${data.lecturer.kbk.color_tag}14`,
                           color: data.lecturer.kbk.color_tag,
@@ -255,29 +240,29 @@ export function DosenDashboardPage() {
                     ) : null}
                   </div>
                 </div>
-                <div className="mt-3 space-y-1.5 rounded-xl bg-[#F8F9FD] p-2.5 text-[10.5px] text-[#6B7280]">
+                <div className="mt-3 space-y-1.5 rounded-xl bg-[#F8F9FF] p-2.5 text-[10.5px] text-[#414752]">
                   <p className="flex items-center justify-between">
                     <span>SINTA ID</span>
-                    <span className="font-semibold text-[#111827]">
+                    <span className="font-semibold text-[#181C21]">
                       {data.lecturer.sinta_id ?? 'Belum diisi'}
                     </span>
                   </p>
                   <p className="flex items-center justify-between">
                     <span>Google Scholar</span>
-                    <span className="font-semibold text-[#111827]">
+                    <span className="font-semibold text-[#181C21]">
                       {data.lecturer.scholar_id ? 'Terhubung' : 'Belum diisi'}
                     </span>
                   </p>
                   <p className="flex items-center justify-between">
                     <span>Sinkron terakhir</span>
-                    <span className="font-semibold text-[#111827]">
+                    <span className="font-semibold text-[#181C21]">
                       {relativeTime(data.lecturer.last_synced_at)}
                     </span>
                   </p>
                 </div>
                 <Link
                   to="/dosen-area/profil"
-                  className="mt-3 inline-flex h-8 w-full items-center justify-center rounded-full border-gradient-brand text-[11px] font-bold text-[#4338CA] hover:bg-[#F8F7FF]"
+                  className="mt-3 inline-flex h-8 w-full items-center justify-center rounded-md border-gradient-brand text-[11px] font-medium text-[#00559A] hover:bg-[#F2F3FB]"
                 >
                   Lengkapi Profil & ID
                 </Link>
@@ -291,7 +276,7 @@ export function DosenDashboardPage() {
                   action={
                     <Link
                       to="/dosen-area/topik"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Kelola
                     </Link>
@@ -300,9 +285,9 @@ export function DosenDashboardPage() {
                 <div className="mt-3 space-y-2.5">
                   {data.topics.length ? (
                     data.topics.slice(0, 3).map((topic) => (
-                      <div key={topic.id} className="rounded-xl border border-[#F0F2F8] p-2.5">
+                      <div key={topic.id} className="rounded-xl border border-[#E6E8EF] p-2.5">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="line-clamp-2 text-[11px] leading-snug font-bold text-[#111827]">
+                          <p className="line-clamp-2 text-[11px] leading-snug font-semibold text-[#181C21]">
                             {topic.title}
                           </p>
                           <StatusPill status={topic.status} />
@@ -313,7 +298,7 @@ export function DosenDashboardPage() {
                       </div>
                     ))
                   ) : (
-                    <p className="py-6 text-center text-[11px] text-[#9CA3AF]">
+                    <p className="py-6 text-center text-[11px] text-[#5C6573]">
                       Belum ada topik skripsi. Buka topik baru untuk mahasiswa.
                     </p>
                   )}
@@ -328,7 +313,7 @@ export function DosenDashboardPage() {
                   action={
                     <Link
                       to="/dosen-area/sinkronisasi"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Detail
                     </Link>
@@ -339,26 +324,26 @@ export function DosenDashboardPage() {
                     data.sync_logs.slice(0, 4).map((log) => (
                       <div
                         key={log.id}
-                        className="flex items-center gap-2 rounded-lg bg-[#F8F9FD] px-2.5 py-1.5"
+                        className="flex items-center gap-2 rounded-lg bg-[#F8F9FF] px-2.5 py-1.5"
                       >
                         <span
-                          className={`size-1.5 shrink-0 rounded-full ${
-                            log.status === 'success' ? 'bg-[#0F766E]' : 'bg-[#DC2626]'
+                          className={`size-1.5 shrink-0 rounded-md ${
+                            log.status === 'success' ? 'bg-[#00559A]' : 'bg-[#DC2626]'
                           }`}
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[10px] font-semibold text-[#374151]">
+                          <p className="truncate text-[10px] font-semibold text-[#2E3440]">
                             {statusLabels[log.source] ?? log.source.toUpperCase()}
                           </p>
-                          <p className="truncate text-[9px] text-[#9CA3AF]">{log.message}</p>
+                          <p className="truncate text-[9px] text-[#5C6573]">{log.message}</p>
                         </div>
-                        <span className="shrink-0 text-[9px] text-[#9CA3AF]">
+                        <span className="shrink-0 text-[9px] text-[#5C6573]">
                           {relativeTime(log.created_at)}
                         </span>
                       </div>
                     ))
                   ) : (
-                    <p className="py-4 text-center text-[10.5px] text-[#9CA3AF]">
+                    <p className="py-4 text-center text-[10.5px] text-[#5C6573]">
                       Belum ada riwayat sinkronisasi.
                     </p>
                   )}
@@ -377,7 +362,7 @@ export function DosenDashboardPage() {
                   <MiniStat label="Sitasi" value={data.lecturer.total_citations} />
                   <MiniStat label="Publikasi" value={data.lecturer.publications_count} />
                 </div>
-                <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[#9CA3AF]">
+                <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[#5C6573]">
                   <CalendarDays className="size-3" /> Terakhir sync{' '}
                   {formatDate(data.lecturer.last_synced_at, true)}
                 </p>
@@ -392,9 +377,9 @@ export function DosenDashboardPage() {
 
 function MiniStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl bg-[#F8F9FD] p-2.5 text-center">
-      <p className="text-[9px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
-      <p className="mt-0.5 text-lg font-extrabold text-[#111827]">{formatNumber(value)}</p>
+    <div className="rounded-xl bg-[#F8F9FF] p-2.5 text-center">
+      <p className="text-[9px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
+      <p className="mt-0.5 text-lg font-semibold text-[#181C21]">{formatNumber(value)}</p>
     </div>
   )
 }

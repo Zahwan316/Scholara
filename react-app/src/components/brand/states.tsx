@@ -19,15 +19,15 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E1E4EE] bg-[#FBFCFF] px-6 py-10 text-center',
+        'flex flex-col items-center justify-center rounded-lg border border-dashed border-[#E1E4EE] bg-[#F8F9FF] px-6 py-10 text-center',
         className,
       )}
     >
-      <div className="flex size-12 items-center justify-center rounded-2xl bg-[#F1F0FE] text-[#6366F1]">
+      <div className="flex size-12 items-center justify-center rounded-lg bg-[#E9F3FC] text-[#00559A]">
         <Icon className="size-5" />
       </div>
-      <p className="mt-3 text-sm font-semibold text-[#111827]">{title}</p>
-      {description ? <p className="mt-1 max-w-sm text-xs text-[#6B7280]">{description}</p> : null}
+      <p className="mt-3 text-sm font-semibold text-[#181C21]">{title}</p>
+      {description ? <p className="mt-1 max-w-sm text-xs text-[#414752]">{description}</p> : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   )
@@ -45,11 +45,11 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-[#FECACA] bg-[#FFF7F7] px-6 py-10 text-center',
+        'flex flex-col items-center justify-center rounded-lg border border-[#FECACA] bg-[#FFF7F7] px-6 py-10 text-center',
         className,
       )}
     >
-      <div className="flex size-12 items-center justify-center rounded-2xl bg-[#FEE2E2] text-[#DC2626]">
+      <div className="flex size-12 items-center justify-center rounded-lg bg-[#FEE2E2] text-[#DC2626]">
         <AlertCircle className="size-5" />
       </div>
       <p className="mt-3 text-sm font-semibold text-[#7F1D1D]">Gagal memuat data</p>
@@ -82,9 +82,9 @@ export function LoadingGrid({ count = 6 }: { count?: number }) {
             </div>
           </div>
           <div className="mt-5 grid grid-cols-3 gap-2">
-            <div className="h-12 rounded-xl bg-[#F6F7FB]" />
-            <div className="h-12 rounded-xl bg-[#F6F7FB]" />
-            <div className="h-12 rounded-xl bg-[#F6F7FB]" />
+            <div className="h-12 rounded-xl bg-[#F5F5F2]" />
+            <div className="h-12 rounded-xl bg-[#F5F5F2]" />
+            <div className="h-12 rounded-xl bg-[#F5F5F2]" />
           </div>
           <div className="mt-4 h-3 w-1/3 rounded-full bg-[#EEF1F7]" />
         </div>
@@ -99,7 +99,7 @@ export function LoadingRows({ count = 5 }: { count?: number }) {
   return (
     <div className="space-y-2">
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="flex items-center gap-3 rounded-xl border border-[#F0F2F8] p-3">
+        <div key={index} className="flex items-center gap-3 rounded-xl border border-[#E6E8EF] p-3">
           <div className="size-9 animate-pulse rounded-full bg-[#EEF1F7]" />
           <div className="flex-1 space-y-2">
             <div className="h-2.5 w-1/3 animate-pulse rounded-full bg-[#EEF1F7]" />

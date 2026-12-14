@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, GraduationCap, SearchX, Sparkles } from 'lucide-react'
+import { BookOpen, GraduationCap, SearchX, LogIn } from 'lucide-react'
 import { PageHeader } from '@/components/brand/page-header'
 import { PersonAvatar } from '@/components/brand/avatar'
 import { QuotaBar } from '@/components/brand/progress-row'
@@ -48,22 +48,22 @@ export function TopicsPage() {
           user?.role === 'mahasiswa' ? (
             <Link
               to="/mahasiswa-area/pengajuan"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_8px_16px_-8px_rgba(99,102,241,0.9)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white "
             >
               <BookOpen className="size-3.5" /> Status Pengajuan
             </Link>
           ) : (
             <Link
               to="/masuk"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_8px_16px_-8px_rgba(99,102,241,0.9)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white "
             >
-              <Sparkles className="size-3.5" /> Masuk untuk Mengajukan
+              <LogIn className="size-3.5" /> Masuk untuk Mengajukan
             </Link>
           )
         }
       />
 
-      <div className="mt-5 grid gap-2 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)] lg:grid-cols-[1fr_190px_200px]">
+      <div className="mt-5 grid gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none lg:grid-cols-[1fr_190px_200px]">
         <SearchBar
           value={search}
           onChange={(value) => {
@@ -107,14 +107,14 @@ export function TopicsPage() {
                   <div className="flex flex-wrap items-center gap-1.5">
                     {topic.lecturer?.kbk ? (
                       <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[9.5px] font-semibold"
+                        className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[9.5px] font-semibold"
                         style={{
                           backgroundColor: `${topic.lecturer.kbk.color_tag}14`,
                           color: topic.lecturer.kbk.color_tag,
                         }}
                       >
                         <span
-                          className="size-1.5 rounded-full"
+                          className="size-1.5 rounded-md"
                           style={{ backgroundColor: topic.lecturer.kbk.color_tag }}
                         />
                         {topic.lecturer.kbk.name}
@@ -124,9 +124,9 @@ export function TopicsPage() {
                   </div>
                   <span
                     className={cn(
-                      'rounded-full px-2 py-0.5 text-[9.5px] font-bold',
+                      'rounded-md px-2 py-0.5 text-[9.5px] font-bold',
                       topic.remaining_quota > 0
-                        ? 'bg-[#CCFBF1] text-[#0F766E]'
+                        ? 'bg-[#DDF0FF] text-[#00559A]'
                         : 'bg-[#FEE2E2] text-[#991B1B]',
                     )}
                   >
@@ -134,28 +134,28 @@ export function TopicsPage() {
                   </span>
                 </div>
 
-                <h3 className="mt-2 text-[14px] leading-snug font-bold text-[#111827]">
+                <h3 className="mt-2 text-[14px] leading-snug font-semibold text-[#181C21]">
                   {topic.title}
                 </h3>
-                <p className="mt-1 line-clamp-3 flex-1 text-[11px] leading-relaxed text-[#6B7280]">
+                <p className="mt-1 line-clamp-3 flex-1 text-[11px] leading-relaxed text-[#414752]">
                   {topic.description}
                 </p>
 
-                <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#F8F9FD] p-2">
+                <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#F8F9FF] p-2">
                   <PersonAvatar
                     name={topic.lecturer?.display_name ?? '?'}
                     src={topic.lecturer?.photo_url}
                     size="sm"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11.5px] font-bold text-[#111827]">
+                    <p className="truncate text-[11.5px] font-semibold text-[#181C21]">
                       {topic.lecturer?.display_name}
                     </p>
-                    <p className="text-[9.5px] text-[#9CA3AF]">
+                    <p className="text-[9.5px] text-[#5C6573]">
                       {topic.applications_count} pengajuan masuk
                     </p>
                   </div>
-                  <GraduationCap className="size-4 text-[#9CA3AF]" />
+                  <GraduationCap className="size-4 text-[#5C6573]" />
                 </div>
 
                 <div className="mt-3">
@@ -165,7 +165,7 @@ export function TopicsPage() {
                 <div className="mt-3 flex items-center gap-2">
                   <Link
                     to={`/dosen/${topic.lecturer?.id}`}
-                    className="inline-flex h-8 flex-1 items-center justify-center rounded-full border border-[#EAECF2] bg-white text-[11px] font-semibold text-[#4B5563] hover:text-[#4338CA]"
+                    className="inline-flex h-8 flex-1 items-center justify-center rounded-md border border-[#DDE2EB] bg-white text-[11px] font-semibold text-[#2E3440] hover:text-[#00559A]"
                   >
                     Profil Dosen
                   </Link>
@@ -176,10 +176,10 @@ export function TopicsPage() {
                         : '/masuk'
                     }
                     className={cn(
-                      'inline-flex h-8 flex-1 items-center justify-center rounded-full text-[11px] font-bold',
+                      'inline-flex h-8 flex-1 items-center justify-center rounded-md text-[11px] font-bold',
                       topic.status === 'tersedia'
-                        ? 'bg-gradient-brand text-white hover:opacity-95'
-                        : 'pointer-events-none bg-[#F3F4F6] text-[#9CA3AF]',
+                        ? 'bg-[#00559A] text-white hover:bg-[#00457D]'
+                        : 'pointer-events-none bg-[#F2F1EE] text-[#5C6573]',
                     )}
                   >
                     {topic.status === 'tersedia' ? 'Ajukan Minat' : 'Tidak tersedia'}

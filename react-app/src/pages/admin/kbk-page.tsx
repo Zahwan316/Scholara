@@ -29,10 +29,10 @@ const emptyForm: FormState = {
   name: '',
   description: '',
   coordinator_name: '',
-  color_tag: '#7C6FF6',
+  color_tag: '#00559A',
 }
 
-const palette = ['#7C6FF6', '#3B82F6', '#14B8A6', '#F59E0B', '#EC4899', '#10B981', '#6366F1']
+const palette = ['#00559A', '#3B82F6', '#14B8A6', '#F59E0B', '#EC4899', '#10B981', '#00559A']
 
 export function AdminKbkPage() {
   const queryClient = useQueryClient()
@@ -123,7 +123,7 @@ export function AdminKbkPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
           >
             <Plus className="size-3.5" /> Tambah KBK
           </Button>
@@ -153,7 +153,7 @@ export function AdminKbkPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(kbk)}
-                    className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#4B5563] hover:text-[#4338CA]"
+                    className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:text-[#00559A]"
                     aria-label="Ubah KBK"
                   >
                     <Pencil className="size-3" />
@@ -161,32 +161,32 @@ export function AdminKbkPage() {
                   <button
                     type="button"
                     onClick={() => setDeleting(kbk)}
-                    className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                    className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
                     aria-label="Hapus KBK"
                   >
                     <Trash2 className="size-3" />
                   </button>
                 </div>
               </div>
-              <h3 className="mt-3 text-[14px] font-bold text-[#111827]">{kbk.name}</h3>
-              <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-relaxed text-[#6B7280]">
+              <h3 className="mt-3 text-[14px] font-semibold text-[#181C21]">{kbk.name}</h3>
+              <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-relaxed text-[#414752]">
                 {kbk.description ?? 'Belum ada deskripsi kelompok keahlian.'}
               </p>
-              <p className="mt-2 text-[10.5px] text-[#9CA3AF]">
+              <p className="mt-2 text-[10.5px] text-[#5C6573]">
                 Koordinator: {kbk.coordinator_name ?? 'Belum ditentukan'}
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#F1F3F9] pt-3">
-                <div className="rounded-lg bg-[#F8F9FD] px-2 py-1.5 text-center">
-                  <p className="text-sm font-extrabold text-[#111827]">
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#ECEEF5] pt-3">
+                <div className="rounded-lg bg-[#F8F9FF] px-2 py-1.5 text-center">
+                  <p className="text-sm font-semibold text-[#181C21]">
                     {kbk.lecturers_count ?? 0}
                   </p>
-                  <p className="text-[9px] font-semibold text-[#9CA3AF] uppercase">Dosen</p>
+                  <p className="text-[9px] font-semibold text-[#5C6573] uppercase">Dosen</p>
                 </div>
-                <div className="rounded-lg bg-[#F8F9FD] px-2 py-1.5 text-center">
-                  <p className="text-sm font-extrabold text-[#111827]">
+                <div className="rounded-lg bg-[#F8F9FF] px-2 py-1.5 text-center">
+                  <p className="text-sm font-semibold text-[#181C21]">
                     {kbk.publications_count ?? 0}
                   </p>
-                  <p className="text-[9px] font-semibold text-[#9CA3AF] uppercase">Publikasi</p>
+                  <p className="text-[9px] font-semibold text-[#5C6573] uppercase">Publikasi</p>
                 </div>
               </div>
             </div>
@@ -194,11 +194,11 @@ export function AdminKbkPage() {
           <button
             type="button"
             onClick={openCreate}
-            className="flex min-h-[176px] flex-col items-center justify-center rounded-[18px] border border-dashed border-[#D9D4FE] bg-[#FBFAFF] p-5 text-[#6366F1] transition-colors hover:bg-[#F5F3FF]"
+            className="flex min-h-[176px] flex-col items-center justify-center rounded-lg border border-dashed border-[#D9D4FE] bg-[#FBFAFF] p-5 text-[#00559A] transition-colors hover:bg-[#F5F3FF]"
           >
             <Plus className="size-5" />
             <span className="mt-1.5 text-xs font-bold">Tambah KBK baru</span>
-            <span className="mt-0.5 text-[10px] text-[#9CA3AF]">Kelompok bidang keahlian</span>
+            <span className="mt-0.5 text-[10px] text-[#5C6573]">Kelompok bidang keahlian</span>
           </button>
         </div>
       )}
@@ -208,7 +208,7 @@ export function AdminKbkPage() {
       ) : null}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="rounded-2xl sm:max-w-lg">
+        <DialogContent className="rounded-lg sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah KBK' : 'Tambah Kelompok Bidang Keahlian'}
@@ -248,10 +248,10 @@ export function AdminKbkPage() {
                     key={color}
                     type="button"
                     onClick={() => update('color_tag', color)}
-                    className="size-7 rounded-full border-2 transition-transform hover:scale-110"
+                    className="size-7 rounded-md border-2 transition-transform hover:scale-110"
                     style={{
                       backgroundColor: color,
-                      borderColor: form.color_tag === color ? '#111827' : 'transparent',
+                      borderColor: form.color_tag === color ? '#181C21' : 'transparent',
                     }}
                     aria-label={`Pilih warna ${color}`}
                   />
@@ -264,19 +264,19 @@ export function AdminKbkPage() {
               </div>
             </Field>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-[#F0F2F8] pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-[#E6E8EF] pt-4">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-full text-xs"
+                className="h-9 rounded-md text-xs"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white hover:opacity-95"
+                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Tambah KBK'}
               </Button>

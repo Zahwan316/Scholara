@@ -66,14 +66,14 @@ export function MahasiswaApplicationsPage() {
         actions={
           <Link
             to="/mahasiswa-area/topik"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white "
           >
             <Search className="size-3.5" /> Cari Topik Baru
           </Link>
         }
       />
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#EAECF2] bg-white p-2 shadow-[0_8px_24px_rgba(17,24,39,0.04)]">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#DDE2EB] bg-white p-2 shadow-none">
         {[
           { key: 'all', label: 'Semua', count: counts.all },
           { key: 'menunggu', label: 'Menunggu', count: counts.menunggu },
@@ -86,17 +86,17 @@ export function MahasiswaApplicationsPage() {
             type="button"
             onClick={() => setFilter(item.key)}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
+              'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
               filter === item.key
-                ? 'bg-[#F1F0FE] text-[#4338CA]'
-                : 'text-[#6B7280] hover:bg-[#F6F7FB]',
+                ? 'bg-[#E9F3FC] text-[#00559A]'
+                : 'text-[#414752] hover:bg-[#F5F5F2]',
             )}
           >
             {item.label}
             <span
               className={cn(
-                'rounded-full px-1.5 text-[10px] font-bold',
-                filter === item.key ? 'bg-white text-[#4338CA]' : 'bg-[#F3F4F6] text-[#6B7280]',
+                'rounded-md px-1.5 text-[10px] font-bold',
+                filter === item.key ? 'bg-white text-[#00559A]' : 'bg-[#F2F1EE] text-[#414752]',
               )}
             >
               {item.count}
@@ -124,10 +124,10 @@ export function MahasiswaApplicationsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="line-clamp-2 text-[12.5px] leading-snug font-extrabold text-[#111827]">
+                      <p className="line-clamp-2 text-[12.5px] leading-snug font-semibold text-[#181C21]">
                         {application.topic?.title}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-[#9CA3AF]">
+                      <p className="mt-0.5 text-[10px] text-[#5C6573]">
                         {application.topic?.lecturer?.display_name} ·{' '}
                         {application.topic?.lecturer?.kbk?.name ?? 'Tanpa KBK'}
                       </p>
@@ -135,35 +135,35 @@ export function MahasiswaApplicationsPage() {
                     <StatusPill status={application.status} />
                   </div>
 
-                  <div className="mt-2 rounded-xl bg-[#F8F9FD] px-3 py-2">
-                    <p className="text-[9.5px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <div className="mt-2 rounded-xl bg-[#F8F9FF] px-3 py-2">
+                    <p className="text-[9.5px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Ringkasan Rencana
                     </p>
-                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#4B5563]">
+                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#2E3440]">
                       {application.proposal_summary}
                     </p>
                   </div>
 
                   {application.lecturer_note ? (
-                    <div className="mt-2 rounded-xl border border-[#E0E7FF] bg-[#F8F7FF] px-3 py-2">
-                      <p className="flex items-center gap-1 text-[9.5px] font-bold tracking-wide text-[#4338CA] uppercase">
+                    <div className="mt-2 rounded-xl border border-[#DCEAE4] bg-[#F2F3FB] px-3 py-2">
+                      <p className="flex items-center gap-1 text-[9.5px] font-bold tracking-wide text-[#00559A] uppercase">
                         <MessageSquareText className="size-3" /> Catatan Dosen
                       </p>
-                      <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#4B5563]">
+                      <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#2E3440]">
                         {application.lecturer_note}
                       </p>
                     </div>
                   ) : null}
 
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[9.5px] text-[#9CA3AF]">
+                    <span className="text-[9.5px] text-[#5C6573]">
                       Diajukan {formatDate(application.submitted_at, true)}
                     </span>
                     {application.status === 'menunggu' ? (
                       <Button
                         variant="outline"
                         onClick={() => setCancelling(application)}
-                        className="h-7 rounded-full border-[#FECACA] px-3 text-[10.5px] font-bold text-[#B91C1C] hover:bg-[#FEF2F2]"
+                        className="h-7 rounded-md border-[#FECACA] px-3 text-[10.5px] font-bold text-[#B91C1C] hover:bg-[#FEF2F2]"
                       >
                         <Trash2 className="size-3" /> Batalkan
                       </Button>
@@ -182,7 +182,7 @@ export function MahasiswaApplicationsPage() {
           action={
             <Link
               to="/mahasiswa-area/topik"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-gradient-brand px-4 text-[11px] font-bold text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-[11px] font-medium text-white"
             >
               <Search className="size-3" /> Jelajahi Topik
             </Link>

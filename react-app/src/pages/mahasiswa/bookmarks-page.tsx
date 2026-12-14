@@ -41,7 +41,7 @@ export function MahasiswaBookmarksPage() {
         actions={
           <Link
             to="/dosen"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white "
           >
             <BookOpen className="size-3.5" /> Jelajahi Direktori
           </Link>
@@ -68,15 +68,15 @@ export function MahasiswaBookmarksPage() {
                     size="lg"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] leading-tight font-extrabold text-[#111827]">
+                    <p className="truncate text-[13px] leading-tight font-semibold text-[#181C21]">
                       {lecturer.display_name}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-[#9CA3AF]">
+                    <p className="mt-0.5 text-[10px] text-[#5C6573]">
                       NIDN {lecturer.nidn} · {lecturer.functional_position}
                     </p>
                     {lecturer.kbk ? (
                       <span
-                        className="mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-semibold"
+                        className="mt-1.5 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-semibold"
                         style={{
                           backgroundColor: `${lecturer.kbk.color_tag}14`,
                           color: lecturer.kbk.color_tag,
@@ -89,7 +89,7 @@ export function MahasiswaBookmarksPage() {
                   <button
                     type="button"
                     onClick={() => void remove(bookmark)}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[#EAECF2] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
                     aria-label="Hapus dari rujukan"
                   >
                     <Trash2 className="size-3" />
@@ -97,7 +97,7 @@ export function MahasiswaBookmarksPage() {
                 </div>
 
                 {lecturer.expertise ? (
-                  <p className="mt-2 line-clamp-2 text-[10.5px] leading-relaxed text-[#6B7280]">
+                  <p className="mt-2 line-clamp-2 text-[10.5px] leading-relaxed text-[#414752]">
                     {lecturer.expertise}
                   </p>
                 ) : null}
@@ -111,7 +111,7 @@ export function MahasiswaBookmarksPage() {
                 <div className="mt-auto flex items-center gap-2 pt-3">
                   <Link
                     to={`/dosen/${lecturer.id}`}
-                    className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F1F0FE] text-[10.5px] font-bold text-[#4338CA] hover:bg-[#E9E7FD]"
+                    className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#E9F3FC] text-[10.5px] font-medium text-[#00559A] hover:bg-[#E3EFE9]"
                   >
                     Lihat Profil <ExternalLink className="size-3" />
                   </Link>
@@ -128,7 +128,7 @@ export function MahasiswaBookmarksPage() {
           action={
             <Link
               to="/dosen"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-gradient-brand px-4 text-[11px] font-bold text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-[11px] font-medium text-white"
             >
               <BookOpen className="size-3" /> Buka Direktori
             </Link>
@@ -141,9 +141,9 @@ export function MahasiswaBookmarksPage() {
 
 function MiniStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg bg-[#F8F9FD] p-2 text-center">
-      <p className="text-[8.5px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
-      <p className="mt-0.5 text-sm font-extrabold text-[#111827]">{formatNumber(value)}</p>
+    <div className="rounded-lg bg-[#F8F9FF] p-2 text-center">
+      <p className="text-[8.5px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
+      <p className="mt-0.5 text-sm font-semibold text-[#181C21]">{formatNumber(value)}</p>
     </div>
   )
 }

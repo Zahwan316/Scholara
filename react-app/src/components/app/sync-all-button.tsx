@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { RefreshCw, Sparkles } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { api, getErrorMessage } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export function SyncAllButton({
-  label = 'Sync Semua Dosen',
+  label = 'Sinkronkan Semua Dosen',
   variant = 'gradient',
   className,
 }: {
@@ -58,18 +58,14 @@ export function SyncAllButton({
       onClick={() => void run()}
       disabled={loading}
       className={cn(
-        'inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-bold whitespace-nowrap transition-all disabled:opacity-60',
+        'inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-4 text-xs font-medium whitespace-nowrap transition-colors disabled:opacity-60',
         variant === 'gradient'
-          ? 'bg-gradient-brand text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95'
-          : 'bg-white text-[#4338CA] shadow-sm hover:bg-white/90',
+          ? 'bg-[#00559A] text-white hover:bg-[#00457D]'
+          : 'border border-[#C1C7D4] bg-white text-[#2E3440] hover:bg-[#F2F3FB]',
         className,
       )}
     >
-      {loading ? (
-        <RefreshCw className="size-3.5 animate-spin" />
-      ) : (
-        <Sparkles className="size-3.5" />
-      )}
+      <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
       {loading ? 'Menyinkronkan…' : label}
     </button>
   )

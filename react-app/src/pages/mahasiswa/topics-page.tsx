@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpen, GraduationCap, Send, Sparkles } from 'lucide-react'
+import { BookOpen, CheckCircle2, GraduationCap, Send } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/brand/page-header'
 import { PersonAvatar } from '@/components/brand/avatar'
@@ -89,14 +89,14 @@ export function MahasiswaTopicsPage() {
         actions={
           <Link
             to="/mahasiswa-area/pengajuan"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#EAECF2] bg-white px-4 text-xs font-bold text-[#4338CA] hover:bg-[#F8F7FF]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#C1C7D4] bg-white px-4 text-xs font-semibold text-[#00559A] hover:bg-[#F2F3FB]"
           >
             <BookOpen className="size-3.5" /> Status Pengajuan
           </Link>
         }
       />
 
-      <div className="grid gap-2 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)] sm:grid-cols-[1fr_200px]">
+      <div className="grid gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:grid-cols-[1fr_200px]">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -128,14 +128,14 @@ export function MahasiswaTopicsPage() {
                 <div className="flex flex-wrap items-center gap-1.5">
                   {topic.lecturer?.kbk ? (
                     <span
-                      className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[9.5px] font-semibold"
+                      className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[9.5px] font-semibold"
                       style={{
                         backgroundColor: `${topic.lecturer.kbk.color_tag}14`,
                         color: topic.lecturer.kbk.color_tag,
                       }}
                     >
                       <span
-                        className="size-1.5 rounded-full"
+                        className="size-1.5 rounded-md"
                         style={{ backgroundColor: topic.lecturer.kbk.color_tag }}
                       />
                       {topic.lecturer.kbk.name}
@@ -144,10 +144,10 @@ export function MahasiswaTopicsPage() {
                   <StatusPill status={topic.status} />
                 </div>
 
-                <h3 className="mt-2 line-clamp-2 text-[13.5px] leading-snug font-bold text-[#111827]">
+                <h3 className="mt-2 line-clamp-2 text-[13.5px] leading-snug font-semibold text-[#181C21]">
                   {topic.title}
                 </h3>
-                <p className="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-[#6B7280]">
+                <p className="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-[#414752]">
                   {topic.description}
                 </p>
 
@@ -158,10 +158,10 @@ export function MahasiswaTopicsPage() {
                     size="sm"
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-[11px] font-bold text-[#374151]">
+                    <p className="truncate text-[11px] font-bold text-[#2E3440]">
                       {topic.lecturer?.display_name}
                     </p>
-                    <p className="text-[9.5px] text-[#9CA3AF]">
+                    <p className="text-[9.5px] text-[#5C6573]">
                       Dibuka {formatShortDate(topic.created_at)}
                     </p>
                   </div>
@@ -171,16 +171,16 @@ export function MahasiswaTopicsPage() {
                   <QuotaBar approved={topic.approved_count} quota={topic.quota} />
                 </div>
 
-                <div className="mt-3 border-t border-[#F0F2F8] pt-3">
+                <div className="mt-3 border-t border-[#E6E8EF] pt-3">
                   {alreadyApplied ? (
-                    <span className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-full bg-[#F1F0FE] text-[11px] font-bold text-[#4338CA]">
-                      <Sparkles className="size-3" /> Sudah Diajukan
+                    <span className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md bg-[#E9F3FC] text-[11px] font-medium text-[#00559A]">
+                      <CheckCircle2 className="size-3" /> Sudah Diajukan
                     </span>
                   ) : (
                     <Button
                       onClick={() => openApply(topic)}
                       disabled={full}
-                      className="h-8 w-full rounded-full bg-gradient-brand text-[11px] font-bold text-white hover:opacity-95 disabled:opacity-50"
+                      className="h-8 w-full rounded-md bg-[#00559A] text-[11px] font-medium text-white hover:bg-[#00457D] disabled:opacity-50"
                     >
                       <Send className="size-3" /> {full ? 'Kuota Penuh' : 'Ajukan Minat'}
                     </Button>
@@ -199,7 +199,7 @@ export function MahasiswaTopicsPage() {
       )}
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="text-base">Ajukan Minat Bimbingan</DialogTitle>
             <DialogDescription className="text-xs">
@@ -209,8 +209,8 @@ export function MahasiswaTopicsPage() {
 
           {selected ? (
             <div className="space-y-3.5">
-              <div className="rounded-xl bg-[#F8F9FD] p-3 text-[10.5px] leading-relaxed text-[#6B7280]">
-                <p className="mb-1 font-bold text-[#374151]">Deskripsi Topik</p>
+              <div className="rounded-xl bg-[#F8F9FF] p-3 text-[10.5px] leading-relaxed text-[#414752]">
+                <p className="mb-1 font-bold text-[#2E3440]">Deskripsi Topik</p>
                 {selected.description}
               </div>
               <Field
@@ -237,14 +237,14 @@ export function MahasiswaTopicsPage() {
             <Button
               variant="outline"
               onClick={() => setSelected(null)}
-              className="h-9 rounded-full text-xs"
+              className="h-9 rounded-md text-xs"
             >
               Batal
             </Button>
             <Button
               onClick={() => void apply()}
               disabled={saving}
-              className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white hover:opacity-95"
+              className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
             >
               <Send className="size-3.5" /> {saving ? 'Mengirim…' : 'Kirim Pengajuan'}
             </Button>

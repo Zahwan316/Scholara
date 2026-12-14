@@ -9,7 +9,7 @@ import {
   Newspaper,
   Quote,
   Search,
-  Sparkles,
+ 
 } from 'lucide-react'
 import { PageHeader } from '@/components/brand/page-header'
 import { PersonAvatar } from '@/components/brand/avatar'
@@ -37,21 +37,7 @@ export function MahasiswaDashboardPage() {
 
   return (
     <div className="space-y-4">
-      <DashboardGreeting
-        title={`Halo, ${firstName(user?.name ?? 'Pengguna')}`}
-        subtitle="Temukan topik skripsi dan pantau progres pengajuan bimbingan Anda."
-        actions={
-          <>
-            <QuickAction icon={Search} label="Cari Topik" to="/mahasiswa-area/topik" />
-            <QuickAction
-              icon={ClipboardList}
-              label="Status Pengajuan"
-              to="/mahasiswa-area/pengajuan"
-              variant="soft"
-            />
-          </>
-        }
-      />
+      <DashboardGreeting />
 
       {isLoading || !data ? (
         <div className="grid gap-3 lg:grid-cols-2">
@@ -95,7 +81,7 @@ export function MahasiswaDashboardPage() {
                 label: 'Topik Tersedia',
                 value: data.topics.length,
                 suffix: 'topik',
-                icon: Sparkles,
+                icon: GraduationCap,
                 tone: 'violet',
                 note: 'Rekomendasi terbaru',
               },
@@ -112,7 +98,7 @@ export function MahasiswaDashboardPage() {
                   action={
                     <Link
                       to="/mahasiswa-area/pengajuan"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Lihat semua
                     </Link>
@@ -123,7 +109,7 @@ export function MahasiswaDashboardPage() {
                     data.applications.slice(0, 5).map((application) => (
                       <div
                         key={application.id}
-                        className="flex items-start gap-2.5 rounded-xl border border-[#F0F2F8] p-2.5"
+                        className="flex items-start gap-2.5 rounded-xl border border-[#E6E8EF] p-2.5"
                       >
                         <PersonAvatar
                           name={application.topic?.lecturer?.display_name ?? 'Dosen'}
@@ -131,10 +117,10 @@ export function MahasiswaDashboardPage() {
                           size="sm"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="line-clamp-1 text-[11.5px] font-bold text-[#111827]">
+                          <p className="line-clamp-1 text-[11.5px] font-semibold text-[#181C21]">
                             {application.topic?.title}
                           </p>
-                          <p className="truncate text-[10px] text-[#9CA3AF]">
+                          <p className="truncate text-[10px] text-[#5C6573]">
                             {application.topic?.lecturer?.display_name} ·{' '}
                             {formatShortDate(application.submitted_at)}
                           </p>
@@ -143,16 +129,16 @@ export function MahasiswaDashboardPage() {
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-xl border border-dashed border-[#E1E4EE] bg-[#FBFCFF] px-4 py-8 text-center">
-                      <p className="text-[11px] font-semibold text-[#374151]">
+                    <div className="rounded-xl border border-dashed border-[#E1E4EE] bg-[#F8F9FF] px-4 py-8 text-center">
+                      <p className="text-[11px] font-semibold text-[#2E3440]">
                         Belum ada pengajuan
                       </p>
-                      <p className="mt-1 text-[10.5px] text-[#9CA3AF]">
+                      <p className="mt-1 text-[10.5px] text-[#5C6573]">
                         Jelajahi katalog topik dan ajukan minat bimbingan Anda.
                       </p>
                       <Link
                         to="/mahasiswa-area/topik"
-                        className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-gradient-brand px-3.5 text-[10.5px] font-bold text-white"
+                        className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-md bg-[#00559A] px-3.5 text-[10.5px] font-medium text-white"
                       >
                         <Search className="size-3" /> Cari Topik
                       </Link>
@@ -169,7 +155,7 @@ export function MahasiswaDashboardPage() {
                   action={
                     <Link
                       to="/mahasiswa-area/topik"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Katalog lengkap
                     </Link>
@@ -180,12 +166,12 @@ export function MahasiswaDashboardPage() {
                     data.topics.slice(0, 4).map((topic) => (
                       <div
                         key={topic.id}
-                        className="flex flex-col rounded-xl border border-[#F0F2F8] p-3"
+                        className="flex flex-col rounded-xl border border-[#E6E8EF] p-3"
                       >
-                        <p className="line-clamp-2 text-[11.5px] leading-snug font-bold text-[#111827]">
+                        <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
                           {topic.title}
                         </p>
-                        <p className="mt-1 truncate text-[10px] text-[#9CA3AF]">
+                        <p className="mt-1 truncate text-[10px] text-[#5C6573]">
                           {topic.lecturer?.display_name}
                         </p>
                         <div className="mt-auto pt-2">
@@ -194,7 +180,7 @@ export function MahasiswaDashboardPage() {
                       </div>
                     ))
                   ) : (
-                    <p className="py-6 text-center text-[11px] text-[#9CA3AF] sm:col-span-2">
+                    <p className="py-6 text-center text-[11px] text-[#5C6573] sm:col-span-2">
                       Belum ada topik tersedia saat ini.
                     </p>
                   )}
@@ -209,7 +195,7 @@ export function MahasiswaDashboardPage() {
                   action={
                     <Link
                       to="/berita"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Semua berita
                     </Link>
@@ -221,23 +207,23 @@ export function MahasiswaDashboardPage() {
                       <Link
                         key={news.id}
                         to={`/berita/${news.id}`}
-                        className="flex items-start gap-2.5 rounded-xl border border-[#F0F2F8] p-2.5 hover:bg-[#FBFCFF]"
+                        className="flex items-start gap-2.5 rounded-xl border border-[#E6E8EF] p-2.5 hover:bg-[#F8F9FF]"
                       >
-                        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#E6FBFB] text-[#0F766E]">
+                        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#E9F3FC] text-[#00559A]">
                           <Newspaper className="size-3.5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="line-clamp-1 text-[11.5px] font-bold text-[#111827]">
+                          <p className="line-clamp-1 text-[11.5px] font-semibold text-[#181C21]">
                             {news.title}
                           </p>
-                          <p className="text-[9.5px] text-[#9CA3AF]">
+                          <p className="text-[9.5px] text-[#5C6573]">
                             {news.category} · {formatShortDate(news.published_at)}
                           </p>
                         </div>
                       </Link>
                     ))
                   ) : (
-                    <p className="py-6 text-center text-[11px] text-[#9CA3AF]">
+                    <p className="py-6 text-center text-[11px] text-[#5C6573]">
                       Belum ada berita riset.
                     </p>
                   )}
@@ -254,7 +240,7 @@ export function MahasiswaDashboardPage() {
                   action={
                     <Link
                       to="/mahasiswa-area/rujukan"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Kelola
                     </Link>
@@ -266,7 +252,7 @@ export function MahasiswaDashboardPage() {
                       <Link
                         key={bookmark.id}
                         to={`/dosen/${bookmark.lecturer_id}`}
-                        className="flex items-center gap-2.5 rounded-xl border border-[#F0F2F8] p-2.5 hover:bg-[#FBFCFF]"
+                        className="flex items-center gap-2.5 rounded-xl border border-[#E6E8EF] p-2.5 hover:bg-[#F8F9FF]"
                       >
                         <PersonAvatar
                           name={bookmark.lecturer?.display_name ?? 'Dosen'}
@@ -274,17 +260,17 @@ export function MahasiswaDashboardPage() {
                           size="sm"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[11.5px] font-bold text-[#111827]">
+                          <p className="truncate text-[11.5px] font-semibold text-[#181C21]">
                             {bookmark.lecturer?.display_name}
                           </p>
-                          <p className="truncate text-[9.5px] text-[#9CA3AF]">
+                          <p className="truncate text-[9.5px] text-[#5C6573]">
                             {bookmark.lecturer?.kbk?.name ?? 'Tanpa KBK'}
                           </p>
                         </div>
                       </Link>
                     ))
                   ) : (
-                    <p className="py-6 text-center text-[10.5px] text-[#9CA3AF]">
+                    <p className="py-6 text-center text-[10.5px] text-[#5C6573]">
                       Simpan dosen dari direktori untuk rujukan cepat.
                     </p>
                   )}
@@ -300,11 +286,11 @@ export function MahasiswaDashboardPage() {
                 <div className="mt-3 flex items-center gap-3">
                   <PersonAvatar name={data.student.name} size="lg" />
                   <div className="min-w-0">
-                    <p className="text-[13px] leading-tight font-extrabold text-[#111827]">
+                    <p className="text-[13px] leading-tight font-semibold text-[#181C21]">
                       {data.student.name}
                     </p>
-                    <p className="text-[10.5px] text-[#9CA3AF]">NIM {data.student.nim ?? '—'}</p>
-                    <p className="text-[10px] text-[#9CA3AF]">{data.student.email}</p>
+                    <p className="text-[10.5px] text-[#5C6573]">NIM {data.student.nim ?? '—'}</p>
+                    <p className="text-[10px] text-[#5C6573]">{data.student.email}</p>
                   </div>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2">
@@ -313,7 +299,7 @@ export function MahasiswaDashboardPage() {
                   <MiniStat label="Revisi" value={data.summary.revisi} tone="indigo" />
                   <MiniStat label="Rujukan" value={data.summary.bookmarks} tone="violet" />
                 </div>
-                <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[#9CA3AF]">
+                <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[#5C6573]">
                   <CalendarDays className="size-3" /> Terdaftar{' '}
                   {formatDate(data.student.created_at)}
                 </p>
@@ -325,7 +311,7 @@ export function MahasiswaDashboardPage() {
                   subtitle="Etika pengajuan bimbingan"
                   icon={<Quote className="size-4" />}
                 />
-                <ul className="mt-3 space-y-2 text-[10.5px] leading-relaxed text-[#6B7280]">
+                <ul className="mt-3 space-y-2 text-[10.5px] leading-relaxed text-[#414752]">
                   <li>• Baca deskripsi topik dan bidang kepakaran dosen sebelum mengajukan.</li>
                   <li>• Tulis ringkasan rencana riset yang spesifik, minimal 20 karakter.</li>
                   <li>• Pantau status pengajuan dan periksa catatan dosen secara berkala.</li>
@@ -351,14 +337,14 @@ function MiniStat({
 }) {
   const tones = {
     amber: 'text-[#B45309]',
-    teal: 'text-[#0F766E]',
-    indigo: 'text-[#4338CA]',
+    teal: 'text-[#00559A]',
+    indigo: 'text-[#00559A]',
     violet: 'text-[#7E22CE]',
   }
   return (
-    <div className="rounded-xl bg-[#F8F9FD] p-2.5 text-center">
-      <p className="text-[9px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
-      <p className={`mt-0.5 text-lg font-extrabold ${tones[tone]}`}>{value}</p>
+    <div className="rounded-xl bg-[#F8F9FF] p-2.5 text-center">
+      <p className="text-[9px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
+      <p className={`mt-0.5 text-lg font-semibold ${tones[tone]}`}>{value}</p>
     </div>
   )
 }

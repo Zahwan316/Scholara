@@ -59,14 +59,14 @@ export function AdminReportsPage() {
             <Button
               variant="outline"
               onClick={() => void refetch()}
-              className="h-9 rounded-full border-[#EAECF2] text-xs font-semibold"
+              className="h-9 rounded-md border-[#DDE2EB] text-xs font-semibold"
             >
               <RefreshCw className="size-3.5" /> Muat ulang
             </Button>
             <Button
               onClick={() => void exportCsv()}
               disabled={exporting || !data}
-              className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+              className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
             >
               <Download className="size-3.5" /> {exporting ? 'Mengunduh…' : 'Ekspor CSV'}
             </Button>
@@ -146,20 +146,20 @@ export function AdminReportsPage() {
                 {overview.progress.map((item) => (
                   <div key={item.key}>
                     <div className="flex items-center justify-between text-[11.5px]">
-                      <span className="font-semibold text-[#374151]">{item.label}</span>
-                      <span className="font-bold text-[#6366F1]">
+                      <span className="font-semibold text-[#2E3440]">{item.label}</span>
+                      <span className="font-bold text-[#00559A]">
                         {item.current}/{item.target} · {item.percent}%
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#F1F3F9]">
+                    <div className="mt-1.5 h-2 overflow-hidden rounded-md bg-[#ECEEF5]">
                       <div
-                        className="h-full rounded-full bg-gradient-brand"
+                        className="h-full rounded-md bg-[#00559A]"
                         style={{ width: `${item.percent}%` }}
                       />
                     </div>
                   </div>
                 ))}
-                <p className="rounded-xl bg-[#F8F9FD] px-3 py-2 text-[10.5px] leading-relaxed text-[#6B7280]">
+                <p className="rounded-xl bg-[#F8F9FF] px-3 py-2 text-[10.5px] leading-relaxed text-[#414752]">
                   Laporan dihasilkan {formatDate(overview.generated_at, true)} dari cache lokal.
                   Lakukan sinkronisasi terlebih dahulu untuk memperbarui angka.
                 </p>
@@ -168,102 +168,102 @@ export function AdminReportsPage() {
           </div>
 
           <BentoCard className="overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0F2F8] px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8EF] px-4 py-3">
               <CardHeading
                 title="Rincian Kinerja Dosen"
                 subtitle={`${data.lecturers.length} dosen · siap diekspor untuk akreditasi`}
                 icon={<FileText className="size-4" />}
               />
-              <span className="text-[10px] font-semibold text-[#9CA3AF]">
+              <span className="text-[10px] font-semibold text-[#5C6573]">
                 SINTA & Scholar cache · {formatDate(data.generated_at)}
               </span>
             </div>
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow className="border-[#F0F2F8] hover:bg-transparent">
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableRow className="border-[#E6E8EF] hover:bg-transparent">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Dosen
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       KBK
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       SINTA
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       h-index
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Sitasi
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Publikasi
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Riset
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Topik
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Sync
                     </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {data.lecturers.map((lecturer) => (
-                    <TableRow key={lecturer.id} className="border-[#F6F7FB]">
+                    <TableRow key={lecturer.id} className="border-[#F5F5F2]">
                       <TableCell>
-                        <p className="text-[11.5px] font-bold text-[#111827]">{lecturer.name}</p>
-                        <p className="text-[10px] text-[#9CA3AF]">
+                        <p className="text-[11.5px] font-semibold text-[#181C21]">{lecturer.name}</p>
+                        <p className="text-[10px] text-[#5C6573]">
                           NIDN {lecturer.nidn} · {lecturer.functional_position}
                         </p>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[10.5px] text-[#4B5563]">
+                        <span className="text-[10.5px] text-[#2E3440]">
                           {lecturer.kbk ?? '—'}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-bold text-[#111827]">
+                        <span className="text-[11px] font-semibold text-[#181C21]">
                           {formatDecimal(lecturer.sinta_score_overall)}
                         </span>
-                        <p className="text-[9px] text-[#9CA3AF]">
+                        <p className="text-[9px] text-[#5C6573]">
                           3y {formatDecimal(lecturer.sinta_score_3yr)}
                         </p>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-semibold text-[#374151]">
+                        <span className="text-[11px] font-semibold text-[#2E3440]">
                           {lecturer.h_index}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-semibold text-[#374151]">
+                        <span className="text-[11px] font-semibold text-[#2E3440]">
                           {formatNumber(lecturer.total_citations)}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-semibold text-[#374151]">
+                        <span className="text-[11px] font-semibold text-[#2E3440]">
                           {lecturer.publications_count}
                         </span>
-                        <p className="text-[9px] text-[#9CA3AF]">
+                        <p className="text-[9px] text-[#5C6573]">
                           {lecturer.scopus_publications_count} Scopus ·{' '}
                           {lecturer.featured_publications_count} unggulan
                         </p>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-semibold text-[#374151]">
+                        <span className="text-[11px] font-semibold text-[#2E3440]">
                           {lecturer.researches_count}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-semibold text-[#374151]">
+                        <span className="text-[11px] font-semibold text-[#2E3440]">
                           {lecturer.thesis_topics_count}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[10px] text-[#6B7280]">
+                        <span className="text-[10px] text-[#414752]">
                           {formatDate(lecturer.last_synced_at)}
                         </span>
                       </TableCell>

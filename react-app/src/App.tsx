@@ -44,21 +44,21 @@ const queryClient = new QueryClient({
 function NotFoundPage() {
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col items-center px-4 py-20 text-center">
-      <span className="flex size-16 items-center justify-center rounded-3xl bg-[#F1F0FE] text-[#6366F1]">
+      <span className="flex size-16 items-center justify-center rounded-xl bg-[#E9F3FC] text-[#00559A]">
         <Compass className="size-7" />
       </span>
-      <p className="mt-4 text-[11px] font-semibold tracking-[0.18em] text-[#9CA3AF] uppercase">
+      <p className="mt-4 text-[11px] font-semibold tracking-[0.18em] text-[#5C6573] uppercase">
         Kesalahan 404
       </p>
-      <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111827]">
+      <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#181C21]">
         Halaman tidak ditemukan
       </h1>
-      <p className="mt-2 text-sm text-[#6B7280]">
+      <p className="mt-2 text-sm text-[#414752]">
         Tautan yang Anda buka mungkin sudah dipindahkan atau tidak pernah ada.
       </p>
       <a
         href="/"
-        className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)]"
+        className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white "
       >
         <Home className="size-3.5" /> Kembali ke Beranda
       </a>

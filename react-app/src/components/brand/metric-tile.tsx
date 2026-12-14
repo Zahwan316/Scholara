@@ -3,12 +3,12 @@ import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const toneClasses = {
-  indigo: 'bg-[#EEF2FF] text-[#6366F1]',
-  teal: 'bg-[#E6FBFB] text-[#0E9F9F]',
-  amber: 'bg-[#FEF3C7] text-[#B45309]',
-  rose: 'bg-[#FFE4E6] text-[#BE123C]',
-  sky: 'bg-[#E0F2FE] text-[#0284C7]',
-  violet: 'bg-[#F3E8FF] text-[#7E22CE]',
+  indigo: 'bg-[#E9F3FC] text-[#00559A]',
+  teal: 'bg-[#ECF7F4] text-[#2F6F62]',
+  amber: 'bg-[#FBF4E6] text-[#8A6420]',
+  rose: 'bg-[#FBEFEE] text-[#A14A42]',
+  sky: 'bg-[#EFF5F8] text-[#4F6F86]',
+  violet: 'bg-[#F3F1EE] text-[#6B6258]',
 }
 
 export function MetricTile({
@@ -29,22 +29,22 @@ export function MetricTile({
   className?: string
 }) {
   return (
-    <div className={cn('rounded-2xl border border-[#EAECF2] bg-white p-3.5', className)}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium tracking-wide text-[#9CA3AF] uppercase">
+    <div className={cn('rounded-lg border border-[#DDE2EB] bg-white p-4', className)}>
+      <div className="flex items-start justify-between gap-3">
+        <span className="text-[11px] font-medium tracking-[0.08em] text-[#5C6573] uppercase">
           {label}
         </span>
-        <span className={cn('flex size-8 items-center justify-center rounded-xl', toneClasses[tone])}>
+        <span className={cn('flex size-8 items-center justify-center rounded-md', toneClasses[tone])}>
           <Icon className="size-4" />
         </span>
       </div>
-      <div className="mt-2 flex items-baseline gap-1">
-        <span className="text-xl font-bold tracking-tight text-[#111827]">
+      <div className="mt-3 flex items-baseline gap-1.5">
+        <span className="font-[family-name:var(--font-heading)] text-2xl font-semibold tracking-tight text-[#181C21]">
           {typeof value === 'number' ? formatNumber(value) : value}
         </span>
-        {suffix ? <span className="text-xs font-medium text-[#9CA3AF]">{suffix}</span> : null}
+        {suffix ? <span className="text-xs font-medium text-[#5C6573]">{suffix}</span> : null}
       </div>
-      {note ? <p className="mt-1 text-[11px] text-[#9CA3AF]">{note}</p> : null}
+      {note ? <p className="mt-1.5 text-[11px] leading-5 text-[#5C6573]">{note}</p> : null}
     </div>
   )
 }

@@ -11,7 +11,7 @@ import {
   Plus,
   Quote,
   RefreshCw,
-  Sparkles,
+  BookMarked,
   TrendingUp,
   Users,
 } from 'lucide-react'
@@ -57,18 +57,13 @@ export function AdminDashboardPage() {
 
   return (
     <div className="space-y-4">
-      <DashboardGreeting
-        title={`Halo, ${firstName(user?.name ?? 'Pengguna')}`}
-        subtitle="Siap memperbarui data riset hari ini?"
-        actions={
-          <>
-            <SyncAllButton label="Sync SINTA" />
-            <QuickAction icon={Plus} label="Tambah Dosen" to="/admin/dosen?new=1" />
-            <QuickAction icon={Download} label="Ekspor Akreditasi" onClick={() => void exportReport()} />
-            <QuickAction icon={Newspaper} label="Kelola Berita" to="/admin/berita" />
-          </>
-        }
-      />
+      <DashboardGreeting />
+      <div className="flex flex-wrap gap-2">
+        <SyncAllButton label="Sinkronkan SINTA" />
+        <QuickAction icon={Plus} label="Tambah Dosen" to="/admin/dosen?new=1" />
+        <QuickAction icon={Download} label="Ekspor Akreditasi" onClick={() => void exportReport()} />
+        <QuickAction icon={Newspaper} label="Kelola Berita" to="/admin/berita" />
+      </div>
 
       {isLoading || !data || !overview ? (
         <div className="grid gap-3 lg:grid-cols-2">
@@ -128,7 +123,7 @@ export function AdminDashboardPage() {
                   action={
                     <Link
                       to="/admin/sinkronisasi"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Kelola semua
                     </Link>
@@ -182,7 +177,7 @@ export function AdminDashboardPage() {
                   action={
                     <Link
                       to="/admin/kbk"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Kelola
                     </Link>
@@ -192,7 +187,7 @@ export function AdminDashboardPage() {
                   {overview.kbk_stats.map((kbk) => (
                     <div
                       key={kbk.id}
-                      className="rounded-xl border border-[#EAECF2] p-2.5"
+                      className="rounded-xl border border-[#DDE2EB] p-2.5"
                       style={{ backgroundColor: `${kbk.color_tag}08` }}
                     >
                       <span
@@ -201,17 +196,17 @@ export function AdminDashboardPage() {
                       >
                         <GraduationCap className="size-3.5" />
                       </span>
-                      <p className="mt-1.5 line-clamp-2 min-h-[26px] text-[10.5px] leading-tight font-bold text-[#111827]">
+                      <p className="mt-1.5 line-clamp-2 min-h-[26px] text-[10.5px] leading-tight font-semibold text-[#181C21]">
                         {kbk.name}
                       </p>
-                      <p className="mt-1 text-[9.5px] text-[#9CA3AF]">
+                      <p className="mt-1 text-[9.5px] text-[#5C6573]">
                         {kbk.lecturers_count} dosen · {kbk.publications_count} publikasi
                       </p>
                     </div>
                   ))}
                   <Link
                     to="/admin/kbk?new=1"
-                    className="flex min-h-[86px] flex-col items-center justify-center rounded-xl border border-dashed border-[#D9D4FE] bg-[#FBFAFF] p-2.5 text-[#6366F1] hover:bg-[#F5F3FF]"
+                    className="flex min-h-[86px] flex-col items-center justify-center rounded-xl border border-dashed border-[#D9D4FE] bg-[#FBFAFF] p-2.5 text-[#00559A] hover:bg-[#F5F3FF]"
                   >
                     <Plus className="size-4" />
                     <span className="mt-1 text-[10px] font-bold">Tambah KBK</span>
@@ -223,7 +218,7 @@ export function AdminDashboardPage() {
                 <CardHeading
                   title="Ringkasan Konten & Layanan"
                   subtitle="Aktivitas portal terkini"
-                  icon={<Sparkles className="size-4" />}
+                  icon={<BookMarked className="size-4" />}
                 />
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   <MiniStat
@@ -255,7 +250,7 @@ export function AdminDashboardPage() {
                   action={
                     <Link
                       to="/admin/sinkronisasi"
-                      className="text-[10.5px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                      className="text-[10.5px] font-bold text-[#00559A] hover:text-[#00457D]"
                     >
                       Detail
                     </Link>
@@ -289,9 +284,9 @@ function SyncGroup({
   collapsed?: boolean
 }) {
   const toneClasses = {
-    teal: 'bg-[#CCFBF1] text-[#0F766E]',
+    teal: 'bg-[#DDF0FF] text-[#00559A]',
     amber: 'bg-[#FDE68A] text-[#92400E]',
-    slate: 'bg-[#F3F4F6] text-[#374151]',
+    slate: 'bg-[#F2F1EE] text-[#2E3440]',
   }
 
   return (
@@ -299,15 +294,15 @@ function SyncGroup({
       <div className="flex items-center justify-between">
         <span
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9.5px] font-bold tracking-wide uppercase',
+            'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[9.5px] font-bold tracking-wide uppercase',
             toneClasses[tone],
           )}
         >
-          <span className="size-1.5 rounded-full bg-current opacity-70" />
+          <span className="size-1.5 rounded-md bg-current opacity-70" />
           {title}
-          <span className="rounded-full bg-white/60 px-1.5 text-[9px]">{lecturers.length}</span>
+          <span className="rounded-md bg-white/60 px-1.5 text-[9px]">{lecturers.length}</span>
         </span>
-        <span className="text-[9.5px] font-medium text-[#9CA3AF]">
+        <span className="text-[9.5px] font-medium text-[#5C6573]">
           {collapsed ? 'Terkini' : 'Butuh perhatian'}
         </span>
       </div>
@@ -316,25 +311,25 @@ function SyncGroup({
           lecturers.slice(0, collapsed ? 2 : 3).map((lecturer) => (
             <div
               key={lecturer.id}
-              className="flex items-center gap-2 rounded-xl border border-[#F0F2F8] p-2 transition-colors hover:border-[#DDD9FE]"
+              className="flex items-center gap-2 rounded-xl border border-[#E6E8EF] p-2 transition-colors hover:border-[#CFE2D9]"
             >
               <PersonAvatar name={lecturer.display_name} src={lecturer.photo_url} size="sm" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-bold text-[#111827]">
+                <p className="truncate text-[11px] font-semibold text-[#181C21]">
                   {lecturer.display_name}
                 </p>
-                <p className="truncate text-[9.5px] text-[#9CA3AF]">
+                <p className="truncate text-[9.5px] text-[#5C6573]">
                   {lecturer.kbk?.name} · {formatDate(lecturer.last_synced_at, true)}
                 </p>
               </div>
               <span
                 className={cn(
-                  'hidden rounded-full px-2 py-0.5 text-[9px] font-bold sm:inline-flex',
+                  'hidden rounded-md px-2 py-0.5 text-[9px] font-bold sm:inline-flex',
                   tone === 'teal'
                     ? 'bg-[#FEE2E2] text-[#991B1B]'
                     : tone === 'amber'
                       ? 'bg-[#FEF3C7] text-[#92400E]'
-                      : 'bg-[#F3F4F6] text-[#374151]',
+                      : 'bg-[#F2F1EE] text-[#2E3440]',
                 )}
               >
                 {tone === 'teal' ? 'Outdated' : tone === 'amber' ? 'Terjadwal' : 'Verified'}
@@ -343,7 +338,7 @@ function SyncGroup({
             </div>
           ))
         ) : (
-          <p className="rounded-xl bg-[#F8F9FD] px-3 py-2 text-[10.5px] text-[#9CA3AF]">{empty}</p>
+          <p className="rounded-xl bg-[#F8F9FF] px-3 py-2 text-[10.5px] text-[#5C6573]">{empty}</p>
         )}
       </div>
     </div>
@@ -364,31 +359,31 @@ function MiniStat({
   return (
     <Link
       to={to}
-      className="rounded-xl border border-[#EAECF2] p-2.5 text-center transition-colors hover:border-[#DDD9FE] hover:bg-[#FCFBFF]"
+      className="rounded-xl border border-[#DDE2EB] p-2.5 text-center transition-colors hover:border-[#CFE2D9] hover:bg-[#FCFBFF]"
     >
-      <Icon className="mx-auto size-3.5 text-[#6366F1]" />
-      <p className="mt-1 text-lg font-extrabold text-[#111827]">{value}</p>
-      <p className="text-[9px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
+      <Icon className="mx-auto size-3.5 text-[#00559A]" />
+      <p className="mt-1 text-lg font-semibold text-[#181C21]">{value}</p>
+      <p className="text-[9px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
     </Link>
   )
 }
 
 function LogRow({ log }: { log: SyncLog }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg bg-[#F8F9FD] px-2.5 py-1.5">
+    <div className="flex items-center gap-2 rounded-lg bg-[#F8F9FF] px-2.5 py-1.5">
       <span
         className={cn(
-          'size-1.5 shrink-0 rounded-full',
-          log.status === 'success' ? 'bg-[#0F766E]' : 'bg-[#DC2626]',
+          'size-1.5 shrink-0 rounded-md',
+          log.status === 'success' ? 'bg-[#00559A]' : 'bg-[#DC2626]',
         )}
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[10px] font-semibold text-[#374151]">
+        <p className="truncate text-[10px] font-semibold text-[#2E3440]">
           {log.lecturer_name} · {statusLabels[log.source] ?? log.source.toUpperCase()}
         </p>
-        <p className="truncate text-[9px] text-[#9CA3AF]">{log.message}</p>
+        <p className="truncate text-[9px] text-[#5C6573]">{log.message}</p>
       </div>
-      <span className="shrink-0 text-[9px] text-[#9CA3AF]">{relativeTime(log.created_at)}</span>
+      <span className="shrink-0 text-[9px] text-[#5C6573]">{relativeTime(log.created_at)}</span>
     </div>
   )
 }

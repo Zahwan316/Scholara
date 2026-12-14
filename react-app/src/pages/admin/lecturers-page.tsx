@@ -214,14 +214,14 @@ export function AdminLecturersPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
           >
             <Plus className="size-3.5" /> Tambah Dosen
           </Button>
         }
       />
 
-      <div className="flex flex-col gap-2 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:flex-row sm:items-center">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -238,7 +238,7 @@ export function AdminLecturersPage() {
             ]}
           />
         </div>
-        <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F8F9FD] px-3 text-[11px] font-semibold text-[#6B7280]">
+        <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F8F9FF] px-3 text-[11px] font-semibold text-[#414752]">
           <Users className="size-3.5" /> {filtered.length} dosen
         </span>
       </div>
@@ -252,20 +252,20 @@ export function AdminLecturersPage() {
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#F0F2F8] hover:bg-transparent">
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableRow className="border-[#E6E8EF] hover:bg-transparent">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Dosen
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     KBK & Jabatan
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Metrik
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Sinkron Terakhir
                   </TableHead>
-                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Aksi
                   </TableHead>
                 </TableRow>
@@ -275,15 +275,15 @@ export function AdminLecturersPage() {
                   <TableLoading colSpan={5} />
                 ) : filtered.length ? (
                   filtered.map((lecturer) => (
-                    <TableRow key={lecturer.id} className="border-[#F6F7FB]">
+                    <TableRow key={lecturer.id} className="border-[#F5F5F2]">
                       <TableCell>
                         <div className="flex items-center gap-2.5">
                           <PersonAvatar name={lecturer.display_name} size="sm" />
                           <div className="min-w-0">
-                            <p className="truncate text-[11.5px] font-bold text-[#111827]">
+                            <p className="truncate text-[11.5px] font-semibold text-[#181C21]">
                               {lecturer.display_name}
                             </p>
-                            <p className="text-[10px] text-[#9CA3AF]">
+                            <p className="text-[10px] text-[#5C6573]">
                               NIDN {lecturer.nidn} · {lecturer.publications_count} publikasi
                             </p>
                           </div>
@@ -293,7 +293,7 @@ export function AdminLecturersPage() {
                         <div className="flex flex-col gap-1">
                           {lecturer.kbk ? (
                             <span
-                              className="inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-semibold"
+                              className="inline-flex w-fit items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold"
                               style={{
                                 backgroundColor: `${lecturer.kbk.color_tag}14`,
                                 color: lecturer.kbk.color_tag,
@@ -302,9 +302,9 @@ export function AdminLecturersPage() {
                               {lecturer.kbk.name}
                             </span>
                           ) : (
-                            <span className="text-[10px] text-[#9CA3AF]">Tanpa KBK</span>
+                            <span className="text-[10px] text-[#5C6573]">Tanpa KBK</span>
                           )}
-                          <span className="text-[10px] text-[#6B7280]">
+                          <span className="text-[10px] text-[#414752]">
                             {lecturer.functional_position}
                           </span>
                         </div>
@@ -317,7 +317,7 @@ export function AdminLecturersPage() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[10.5px] text-[#6B7280]">
+                        <span className="text-[10.5px] text-[#414752]">
                           {formatDate(lecturer.last_synced_at, true)}
                         </span>
                       </TableCell>
@@ -327,7 +327,7 @@ export function AdminLecturersPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(lecturer)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#4B5563] hover:border-[#DDD9FE] hover:text-[#4338CA]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:border-[#CFE2D9] hover:text-[#00559A]"
                             aria-label="Ubah dosen"
                           >
                             <Pencil className="size-3" />
@@ -335,7 +335,7 @@ export function AdminLecturersPage() {
                           <button
                             type="button"
                             onClick={() => setDeleting(lecturer)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#B91C1C] hover:border-[#FECACA] hover:bg-[#FEF2F2]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:border-[#FECACA] hover:bg-[#FEF2F2]"
                             aria-label="Hapus dosen"
                           >
                             <Trash2 className="size-3" />
@@ -354,7 +354,7 @@ export function AdminLecturersPage() {
                           <Button
                             onClick={openCreate}
                             size="sm"
-                            className="rounded-full bg-gradient-brand text-xs text-white"
+                            className="rounded-md bg-[#00559A] text-xs text-white"
                           >
                             <Plus className="size-3.5" /> Tambah Dosen
                           </Button>
@@ -370,7 +370,7 @@ export function AdminLecturersPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-2xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah Data Dosen' : 'Tambah Dosen Baru'}
@@ -531,19 +531,19 @@ export function AdminLecturersPage() {
               </Field>
             </FormGrid>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-[#F0F2F8] pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-[#E6E8EF] pt-4">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-full text-xs"
+                className="h-9 rounded-md text-xs"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white hover:opacity-95"
+                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Tambah Dosen'}
               </Button>
@@ -568,10 +568,10 @@ function MetricPill({ label, value }: { label: string; value: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-md bg-[#F8F9FD] px-1.5 py-0.5 text-[9px] font-semibold text-[#6B7280]',
+        'inline-flex items-center gap-1 rounded-md bg-[#F8F9FF] px-1.5 py-0.5 text-[9px] font-semibold text-[#414752]',
       )}
     >
-      <span className="text-[#9CA3AF]">{label}</span> {value}
+      <span className="text-[#5C6573]">{label}</span> {value}
     </span>
   )
 }

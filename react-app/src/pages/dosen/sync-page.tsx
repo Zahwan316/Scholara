@@ -5,7 +5,7 @@ import {
   ExternalLink,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
+  BookMarked,
   XCircle,
 } from 'lucide-react'
 import { PageHeader } from '@/components/brand/page-header'
@@ -123,37 +123,37 @@ export function DosenSyncPage() {
               <MiniMetric label="h-index" value={String(lecturer.h_index)} />
               <MiniMetric label="Sitasi" value={formatNumber(lecturer.total_citations)} />
             </div>
-            <p className="mt-4 rounded-xl bg-[#F8F9FD] px-3 py-2 text-[10.5px] leading-relaxed text-[#6B7280]">
+            <p className="mt-4 rounded-xl bg-[#F8F9FF] px-3 py-2 text-[10.5px] leading-relaxed text-[#414752]">
               Terakhir sinkron {formatDate(lecturer.last_synced_at, true)}. Data eksternal hanya
               diambil saat tombol sinkron dijalankan, bukan ketika pengunjung membuka profil publik.
             </p>
           </BentoCard>
 
           <BentoCard className="overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#F0F2F8] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-[#E6E8EF] px-4 py-3">
               <CardHeading
                 title="Log Aktivitas"
                 subtitle="Hasil integrasi terbaru"
-                icon={<Sparkles className="size-4" />}
+                icon={<BookMarked className="size-4" />}
               />
-              <span className="text-[10px] font-semibold text-[#9CA3AF]">
+              <span className="text-[10px] font-semibold text-[#5C6573]">
                 {rows.length} catatan
               </span>
             </div>
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow className="border-[#F0F2F8] hover:bg-transparent">
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableRow className="border-[#E6E8EF] hover:bg-transparent">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Sumber
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Status
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Hasil
                     </TableHead>
-                    <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                    <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                       Waktu
                     </TableHead>
                   </TableRow>
@@ -167,12 +167,12 @@ export function DosenSyncPage() {
                     </TableRow>
                   ) : rows.length ? (
                     rows.map((log) => (
-                      <TableRow key={log.id} className="border-[#F6F7FB]">
+                      <TableRow key={log.id} className="border-[#F5F5F2]">
                         <TableCell>
-                          <span className="text-[10.5px] font-semibold text-[#4B5563]">
+                          <span className="text-[10.5px] font-semibold text-[#2E3440]">
                             {statusLabels[log.source] ?? log.source.toUpperCase()}
                           </span>
-                          <p className="max-w-xs truncate text-[9.5px] text-[#9CA3AF]">
+                          <p className="max-w-xs truncate text-[9.5px] text-[#5C6573]">
                             {log.message}
                           </p>
                         </TableCell>
@@ -180,12 +180,12 @@ export function DosenSyncPage() {
                           <StatusPill status={log.status} />
                         </TableCell>
                         <TableCell>
-                          <span className="text-[10.5px] text-[#6B7280]">
+                          <span className="text-[10.5px] text-[#414752]">
                             +{log.publications_added} baru · {log.publications_updated} update
                           </span>
                         </TableCell>
                         <TableCell>
-                          <span className="text-[10.5px] text-[#6B7280]">
+                          <span className="text-[10.5px] text-[#414752]">
                             {formatDate(log.created_at, true)}
                           </span>
                         </TableCell>
@@ -193,7 +193,7 @@ export function DosenSyncPage() {
                     ))
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={4} className="py-10 text-center text-xs text-[#9CA3AF]">
+                      <TableCell colSpan={4} className="py-10 text-center text-xs text-[#5C6573]">
                         Belum ada riwayat. Jalankan sinkronisasi pertama Anda.
                       </TableCell>
                     </TableRow>
@@ -211,16 +211,16 @@ export function DosenSyncPage() {
           subtitle="Aman, terkontrol, dan tetap tersedia offline"
           icon={<RefreshCw className="size-4" />}
         />
-        <ol className="mt-3 grid gap-2 text-[11px] leading-relaxed text-[#6B7280] sm:grid-cols-3">
-          <li className="rounded-xl border border-[#F0F2F8] p-3">
-            <span className="font-bold text-[#4338CA]">1. Ambil data</span> dari SINTA dan Google
+        <ol className="mt-3 grid gap-2 text-[11px] leading-relaxed text-[#414752] sm:grid-cols-3">
+          <li className="rounded-xl border border-[#E6E8EF] p-3">
+            <span className="font-medium text-[#00559A]">1. Ambil data</span> dari SINTA dan Google
             Scholar berdasarkan ID pada profil Anda.
           </li>
-          <li className="rounded-xl border border-[#F0F2F8] p-3">
-            <span className="font-bold text-[#0F766E]">2. Deduplikasi</span> judul dinormalisasi agar
+          <li className="rounded-xl border border-[#E6E8EF] p-3">
+            <span className="font-bold text-[#00559A]">2. Deduplikasi</span> judul dinormalisasi agar
             publikasi yang sama tidak tercatat ganda.
           </li>
-          <li className="rounded-xl border border-[#F0F2F8] p-3">
+          <li className="rounded-xl border border-[#E6E8EF] p-3">
             <span className="font-bold text-[#B45309]">3. Simpan cache.</span> Halaman publik membaca
             database lokal, bukan API eksternal.
           </li>
@@ -242,17 +242,17 @@ function ConnectionRow({
   tone: 'indigo' | 'teal'
 }) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-[#F0F2F8] px-3 py-2">
+    <div className="flex items-center justify-between rounded-xl border border-[#E6E8EF] px-3 py-2">
       <div className="flex items-center gap-2">
         <span
           className={cn(
-            'size-2 rounded-full',
-            tone === 'indigo' ? 'bg-[#6366F1]' : 'bg-[#14B8A6]',
+            'size-2 rounded-md',
+            tone === 'indigo' ? 'bg-[#00559A]' : 'bg-[#14B8A6]',
           )}
         />
         <div>
-          <p className="text-[11px] font-bold text-[#111827]">{label}</p>
-          <p className="text-[9.5px] text-[#9CA3AF]">{value ?? 'Belum terhubung'}</p>
+          <p className="text-[11px] font-semibold text-[#181C21]">{label}</p>
+          <p className="text-[9.5px] text-[#5C6573]">{value ?? 'Belum terhubung'}</p>
         </div>
       </div>
       {href && value ? (
@@ -260,13 +260,13 @@ function ConnectionRow({
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#4338CA] hover:bg-[#F8F7FF]"
+          className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#00559A] hover:bg-[#F2F3FB]"
           aria-label={`Buka profil ${label}`}
         >
           <ExternalLink className="size-3" />
         </a>
       ) : (
-        <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[9px] font-bold text-[#92400E]">
+        <span className="rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[9px] font-bold text-[#92400E]">
           Kosong
         </span>
       )}
@@ -276,9 +276,9 @@ function ConnectionRow({
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-[#F8F9FD] p-2.5 text-center">
-      <p className="text-[9px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
-      <p className="mt-0.5 text-base font-extrabold text-[#111827]">{value}</p>
+    <div className="rounded-xl bg-[#F8F9FF] p-2.5 text-center">
+      <p className="text-[9px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
+      <p className="mt-0.5 text-base font-semibold text-[#181C21]">{value}</p>
     </div>
   )
 }
@@ -297,23 +297,23 @@ function SummaryTile({
   tone: 'indigo' | 'teal' | 'amber' | 'violet'
 }) {
   const tones = {
-    indigo: 'bg-[#EEF2FF] text-[#6366F1]',
-    teal: 'bg-[#E6FBFB] text-[#0E9F9F]',
+    indigo: 'bg-[#E9F3FC] text-[#00559A]',
+    teal: 'bg-[#E9F3FC] text-[#006EC4]',
     amber: 'bg-[#FEF3C7] text-[#B45309]',
     violet: 'bg-[#F3E8FF] text-[#7E22CE]',
   }
   return (
     <BentoCard className="p-4">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-semibold tracking-wide text-[#9CA3AF] uppercase">
+        <span className="text-[10px] font-semibold tracking-wide text-[#5C6573] uppercase">
           {label}
         </span>
         <span className={cn('flex size-7 items-center justify-center rounded-lg', tones[tone])}>
           <Icon className="size-3.5" />
         </span>
       </div>
-      <p className="mt-2 text-xl font-extrabold tracking-tight text-[#111827]">{value}</p>
-      <p className="mt-0.5 text-[10px] text-[#9CA3AF]">{note}</p>
+      <p className="mt-2 text-xl font-semibold tracking-tight text-[#181C21]">{value}</p>
+      <p className="mt-0.5 text-[10px] text-[#5C6573]">{note}</p>
     </BentoCard>
   )
 }

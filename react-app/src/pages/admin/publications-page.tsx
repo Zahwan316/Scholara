@@ -193,14 +193,14 @@ export function AdminPublicationsPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
           >
             <Plus className="size-3.5" /> Tambah Publikasi
           </Button>
         }
       />
 
-      <div className="flex flex-col gap-2 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:flex-row sm:items-center">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -219,7 +219,7 @@ export function AdminPublicationsPage() {
             ]}
           />
         </div>
-        <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F8F9FD] px-3 text-[11px] font-semibold text-[#6B7280]">
+        <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F8F9FF] px-3 text-[11px] font-semibold text-[#414752]">
           <BookOpen className="size-3.5" /> {filtered.length} karya
         </span>
       </div>
@@ -233,20 +233,20 @@ export function AdminPublicationsPage() {
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#F0F2F8] hover:bg-transparent">
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableRow className="border-[#E6E8EF] hover:bg-transparent">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Publikasi
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Sumber
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Tahun
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Sitasi
                   </TableHead>
-                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Aksi
                   </TableHead>
                 </TableRow>
@@ -256,17 +256,17 @@ export function AdminPublicationsPage() {
                   <TableLoading colSpan={5} />
                 ) : filtered.length ? (
                   filtered.map((publication) => (
-                    <TableRow key={publication.id} className="border-[#F6F7FB]">
+                    <TableRow key={publication.id} className="border-[#F5F5F2]">
                       <TableCell className="max-w-md">
                         <div className="flex items-start gap-2">
                           <button
                             type="button"
                             onClick={() => void toggleFeatured(publication)}
                             className={cn(
-                              'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full',
+                              'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md',
                               publication.is_featured
                                 ? 'bg-[#FEF3C7] text-[#B45309]'
-                                : 'bg-[#F8F9FD] text-[#9CA3AF] hover:text-[#B45309]',
+                                : 'bg-[#F8F9FF] text-[#5C6573] hover:text-[#B45309]',
                             )}
                             aria-label="Tandai publikasi unggulan"
                           >
@@ -275,10 +275,10 @@ export function AdminPublicationsPage() {
                             />
                           </button>
                           <div className="min-w-0">
-                            <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#111827]">
+                            <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
                               {publication.title}
                             </p>
-                            <p className="mt-0.5 truncate text-[10px] text-[#9CA3AF]">
+                            <p className="mt-0.5 truncate text-[10px] text-[#5C6573]">
                               {publication.lecturer?.display_name} · {publication.venue}
                             </p>
                           </div>
@@ -288,22 +288,22 @@ export function AdminPublicationsPage() {
                         <div className="flex flex-col items-start gap-1">
                           <SourceBadge source={publication.source} />
                           {publication.is_scopus ? (
-                            <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[9px] font-bold text-[#0369A1]">
+                            <span className="rounded-md bg-[#E0F2FE] px-2 py-0.5 text-[9px] font-bold text-[#0369A1]">
                               SCOPUS
                             </span>
                           ) : null}
                         </div>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-semibold text-[#374151]">
+                        <span className="text-[11px] font-semibold text-[#2E3440]">
                           {publication.year}
                         </span>
                         {publication.sinta_tier ? (
-                          <p className="text-[9px] text-[#9CA3AF]">SINTA {publication.sinta_tier}</p>
+                          <p className="text-[9px] text-[#5C6573]">SINTA {publication.sinta_tier}</p>
                         ) : null}
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px] font-bold text-[#111827]">
+                        <span className="text-[11px] font-semibold text-[#181C21]">
                           {publication.citations}
                         </span>
                       </TableCell>
@@ -312,7 +312,7 @@ export function AdminPublicationsPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(publication)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#4B5563] hover:text-[#4338CA]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:text-[#00559A]"
                             aria-label="Ubah publikasi"
                           >
                             <Pencil className="size-3" />
@@ -320,7 +320,7 @@ export function AdminPublicationsPage() {
                           <button
                             type="button"
                             onClick={() => setDeleting(publication)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
                             aria-label="Hapus publikasi"
                           >
                             <Trash2 className="size-3" />
@@ -346,7 +346,7 @@ export function AdminPublicationsPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-2xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah Publikasi' : 'Tambah Publikasi'}
@@ -452,19 +452,19 @@ export function AdminPublicationsPage() {
               </Field>
             </FormGrid>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-[#F0F2F8] pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-[#E6E8EF] pt-4">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-full text-xs"
+                className="h-9 rounded-md text-xs"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white hover:opacity-95"
+                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Tambah Publikasi'}
               </Button>

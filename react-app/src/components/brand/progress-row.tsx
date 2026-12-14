@@ -2,9 +2,9 @@ import type { ProgressRow as ProgressRowType } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const toneByKey: Record<string, { bar: string; text: string }> = {
-  sinta_1_2: { bar: 'bg-gradient-to-r from-[#29C7C9] to-[#22B8CF]', text: 'text-[#0E9F9F]' },
+  sinta_1_2: { bar: 'bg-gradient-to-r from-[#29C7C9] to-[#22B8CF]', text: 'text-[#006EC4]' },
   scopus: { bar: 'bg-gradient-to-r from-[#F59E0B] to-[#FBBF24]', text: 'text-[#B45309]' },
-  scholar_id: { bar: 'bg-gradient-to-r from-[#7C6FF6] to-[#6366F1]', text: 'text-[#6366F1]' },
+  scholar_id: { bar: 'bg-gradient-to-r from-[#00559A] to-[#00559A]', text: 'text-[#00559A]' },
 }
 
 export function ProgressRow({
@@ -19,18 +19,18 @@ export function ProgressRow({
   return (
     <div className={cn('space-y-1.5', className)}>
       <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium text-[#374151]">{item.label}</span>
+        <span className="font-medium text-[#2E3440]">{item.label}</span>
         <span className={cn('font-bold', tone.text)}>
           {item.key === 'scholar_id' ? `${item.percent}%` : `${item.percent}%`}
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-[#F1F3F9]">
+      <div className="h-2 overflow-hidden rounded-full bg-[#ECEEF5]">
         <div
           className={cn('h-full rounded-full transition-all duration-700', tone.bar)}
           style={{ width: `${item.percent}%` }}
         />
       </div>
-      <div className="flex items-center justify-between text-[10px] text-[#9CA3AF]">
+      <div className="flex items-center justify-between text-[10px] text-[#5C6573]">
         <span>
           {item.current} dari {item.target} {item.key === 'scholar_id' ? 'dosen' : 'target'}
         </span>
@@ -55,14 +55,14 @@ export function QuotaBar({
       ? 'bg-gradient-to-r from-[#29C7C9] to-[#22B8CF]'
       : tone === 'amber'
         ? 'bg-gradient-to-r from-[#F59E0B] to-[#FBBF24]'
-        : 'bg-gradient-to-r from-[#7C6FF6] to-[#6366F1]'
+        : 'bg-gradient-to-r from-[#00559A] to-[#00559A]'
 
   return (
     <div className="space-y-1.5">
-      <div className="h-2 overflow-hidden rounded-full bg-[#F1F3F9]">
+      <div className="h-2 overflow-hidden rounded-full bg-[#ECEEF5]">
         <div className={cn('h-full rounded-full transition-all duration-700', bar)} style={{ width: `${value}%` }} />
       </div>
-      <p className="text-[11px] text-[#9CA3AF]">
+      <p className="text-[11px] text-[#5C6573]">
         {approved}/{quota} mahasiswa · sisa {Math.max(quota - approved, 0)} kuota
       </p>
     </div>

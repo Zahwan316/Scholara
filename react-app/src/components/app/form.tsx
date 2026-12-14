@@ -33,12 +33,12 @@ export function Field({
   return (
     <FieldContext.Provider value={fieldId}>
       <div className={cn('space-y-1.5', className)}>
-        <Label htmlFor={fieldId} className="text-[11.5px] font-semibold text-[#374151]">
+        <Label htmlFor={fieldId} className="text-[11.5px] font-semibold text-[#2E3440]">
           {label}
           {required ? <span className="ml-0.5 text-[#DC2626]">*</span> : null}
         </Label>
         {children}
-        {hint ? <p className="text-[10.5px] leading-relaxed text-[#9CA3AF]">{hint}</p> : null}
+        {hint ? <p className="text-[10.5px] leading-relaxed text-[#5C6573]">{hint}</p> : null}
       </div>
     </FieldContext.Provider>
   )
@@ -51,7 +51,7 @@ export function TextInput({ id, ...props }: React.ComponentProps<typeof Input>) 
       {...props}
       id={id ?? fieldId}
       className={cn(
-        'h-9 rounded-xl border-[#E2E4EC] bg-white text-[12.5px] placeholder:text-[#B0B6C3] focus-visible:ring-[#7C6FF6]/30',
+        'h-9 rounded-xl border-[#C1C7D4] bg-white text-[12.5px] placeholder:text-[#A8A8A3] focus-visible:ring-[#00559A]/30',
         props.className,
       )}
     />
@@ -65,7 +65,7 @@ export function TextArea({ id, ...props }: React.ComponentProps<typeof Textarea>
       {...props}
       id={id ?? fieldId}
       className={cn(
-        'min-h-20 rounded-xl border-[#E2E4EC] bg-white text-[12.5px] placeholder:text-[#B0B6C3] focus-visible:ring-[#7C6FF6]/30',
+        'min-h-20 rounded-xl border-[#C1C7D4] bg-white text-[12.5px] placeholder:text-[#A8A8A3] focus-visible:ring-[#00559A]/30',
         props.className,
       )}
     />
@@ -92,7 +92,7 @@ export function SelectInput({
     <Select value={value} onValueChange={onValueChange} disabled={disabled}>
       <SelectTrigger
         id={id ?? fieldId}
-        className="h-9 w-full rounded-xl border-[#E2E4EC] bg-white text-[12.5px]"
+        className="h-9 w-full rounded-xl border-[#C1C7D4] bg-white text-[12.5px]"
       >
         <SelectValue placeholder={placeholder ?? 'Pilih'} />
       </SelectTrigger>

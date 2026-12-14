@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -8,9 +8,9 @@ import { Label } from '@/components/ui/label'
 import { dashboardPath, useAuth } from '@/lib/auth'
 
 const demoAccounts = [
-  { label: 'Admin Prodi', login: 'admin@scholara.test', tone: 'bg-[#F1F0FE] text-[#4338CA]' },
-  { label: 'Dosen', login: 'budi@scholara.test', tone: 'bg-[#E6FBFB] text-[#0F766E]' },
-  { label: 'Mahasiswa', login: 'zahwan@scholara.test', tone: 'bg-[#FEF3C7] text-[#92400E]' },
+  { label: 'Admin Prodi', login: 'admin@scholara.test', tone: 'bg-[#E9F3FC] text-[#00559A]' },
+  { label: 'Dosen', login: 'budi@scholara.test', tone: 'bg-[#F3F1EE] text-[#414752]' },
+  { label: 'Mahasiswa', login: 'zahwan@scholara.test', tone: 'bg-[#FBF4E6] text-[#8A6420]' },
 ]
 
 export function LoginPage() {
@@ -29,139 +29,131 @@ export function LoginPage() {
     return <Navigate to={from ?? dashboardPath(user.role)} replace />
   }
 
-  const submit = async (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setError(null)
     setLoading(true)
+    setError(null)
     try {
-      const loggedIn = await login(loginValue.trim(), password)
-      toast.success(`Selamat datang, ${loggedIn.name.split(',')[0]}!`)
+      const loggedIn = await login(loginValue, password)
+      toast.success(`Selamat datang, ${loggedIn.name.split(' ')[0]}.`)
       navigate(from ?? dashboardPath(loggedIn.role), { replace: true })
-    } catch (submitError) {
-      setError((submitError as Error).message)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal masuk.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="bg-bento-grid flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-[24px] border border-[#EAECF2] bg-white shadow-[0_24px_60px_-30px_rgba(17,24,39,0.35)] lg:grid-cols-[0.95fr_1fr]">
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-brand p-8 text-white lg:flex">
-          <div className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-white/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-10 size-64 rounded-full bg-[#29C7C9]/25 blur-3xl" />
-
-          <Link to="/" className="relative flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
-              <Sparkles className="size-4" />
-            </span>
-            <span>
-              <span className="block text-[15px] font-extrabold tracking-tight">Scholara</span>
-              <span className="block text-[10px] font-medium tracking-wide text-white/70 uppercase">
-                Portal Riset Ilkom
+    <div className="bg-[#F8F9FF] py-8 sm:py-12">
+      <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-xl border border-[#DDE2EB] bg-white lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="hidden flex-col justify-between border-r border-[#DDE2EB] bg-[#F8F9FF] p-8 lg:flex">
+          <div>
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <span className="flex size-9 items-center justify-center rounded-md bg-[#00559A] text-white">
+                <BookOpen className="size-4" />
               </span>
-            </span>
-          </Link>
-
-          <div className="relative">
-            <p className="text-[10px] font-bold tracking-[0.2em] text-white/70 uppercase">
-              Portal Akademik Terpadu
-            </p>
-            <h1 className="mt-2 text-[26px] leading-tight font-extrabold tracking-tight">
-              Kelola profil, riset, dan publikasi dalam satu ruang kerja.
-            </h1>
-            <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-white/80">
-              Terintegrasi otomatis dengan SINTA dan Google Scholar untuk data akademik yang selalu
-              relevan.
-            </p>
-            <div className="mt-5 space-y-2">
-              {[
-                'Sinkronisasi metrik SINTA & Scholar',
-                'Portofolio publikasi dan penelitian',
-                'Katalog topik skripsi & bimbingan',
-              ].map((item) => (
-                <p key={item} className="flex items-center gap-2 text-[11.5px] font-medium text-white/90">
-                  <ShieldCheck className="size-3.5" /> {item}
+              <div>
+                <p className="text-base font-semibold tracking-tight text-[#181C21]">Scholara</p>
+                <p className="text-[10px] font-medium tracking-[0.14em] text-[#5C6573] uppercase">
+                  Program Studi Ilmu Komputer
                 </p>
-              ))}
-            </div>
+              </div>
+            </Link>
+            <p className="mt-14 text-[11px] font-semibold tracking-[0.14em] text-[#5C6573] uppercase">
+              Portal akademik
+            </p>
+            <h1 className="mt-3 max-w-sm font-[family-name:var(--font-heading)] text-[34px] leading-tight font-semibold tracking-tight text-[#181C21]">
+              Kelola riset, publikasi, dan bimbingan.
+            </h1>
+            <p className="mt-4 max-w-sm text-sm leading-7 text-[#414752]">
+              Satu tempat untuk memperbarui profil dosen, menyinkronkan metrik SINTA & Google
+              Scholar, serta mengelola pengajuan topik skripsi mahasiswa.
+            </p>
           </div>
-
-          <p className="relative text-[10px] text-white/60">
-            © {new Date().getFullYear()} Program Studi Ilmu Komputer · FPMIPA UPI
-          </p>
+          <div className="space-y-3 border-t border-[#DDE2EB] pt-5">
+            {[
+              'Sinkronisasi metrik SINTA & Google Scholar',
+              'Katalog topik skripsi dengan kuota bimbingan',
+              'Profil dosen publik yang selalu mutakhir',
+            ].map((item) => (
+              <div key={item} className="flex items-start gap-2.5 text-sm text-[#2E3440]">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#00559A]" />
+                <span className="leading-6">{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="p-6 sm:p-9">
+        <div className="p-6 sm:p-8">
           <div className="lg:hidden">
-            <Link to="/" className="mb-6 flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-brand text-white">
-                <Sparkles className="size-4" />
+            <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#00559A]">
+              <span className="flex size-9 items-center justify-center rounded-md bg-[#00559A] text-white">
+                <BookOpen className="size-4" />
               </span>
-              <span className="text-[15px] font-extrabold tracking-tight text-[#111827]">
-                Scholara
-              </span>
+              Scholara
             </Link>
           </div>
 
-          <p className="text-[10px] font-bold tracking-[0.18em] text-[#9CA3AF] uppercase">
-            Masuk ke akun
-          </p>
-          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111827]">
-            Selamat datang kembali
-          </h2>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            Gunakan email, NIM, atau NIDN beserta password Anda.
-          </p>
+          <div className="mt-6 lg:mt-0">
+            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#5C6573] uppercase">Masuk</p>
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-semibold tracking-tight text-[#181C21]">
+              Selamat datang kembali
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-[#414752]">
+              Gunakan email/NIM dan kata sandi akun Scholara Anda.
+            </p>
+          </div>
 
-          <form onSubmit={submit} className="mt-6 space-y-3.5">
+          <form className="mt-6 space-y-4" onSubmit={submit}>
             <div className="space-y-1.5">
-              <Label htmlFor="login" className="text-[11.5px] font-semibold text-[#374151]">
-                Email / NIM / NIDN
+              <Label htmlFor="login" className="text-xs font-medium text-[#2E3440]">
+                Email atau NIM
               </Label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+                <Mail className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#A8A8A3]" />
                 <Input
                   id="login"
                   value={loginValue}
                   onChange={(event) => setLoginValue(event.target.value)}
-                  placeholder="nama@scholara.test"
+                  placeholder="nama@upi.edu / 2506630"
+                  className="h-10 rounded-md border-[#C1C7D4] bg-white pl-9 text-sm"
                   required
-                  autoComplete="username"
-                  className="h-10 rounded-xl border-[#E2E4EC] pl-9 text-xs"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-[11.5px] font-semibold text-[#374151]">
-                Password
-              </Label>
+              <div className="flex items-center justify-between gap-3">
+                <Label htmlFor="password" className="text-xs font-medium text-[#2E3440]">
+                  Kata sandi
+                </Label>
+                <span className="text-[11px] text-[#5C6573]">Demo: 123456</span>
+              </div>
               <div className="relative">
-                <LockKeyhole className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+                <LockKeyhole className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#A8A8A3]" />
                 <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder="••••••"
+                  placeholder="Masukkan kata sandi"
+                  className="h-10 rounded-md border-[#C1C7D4] bg-white pr-10 pl-9 text-sm"
                   required
-                  autoComplete="current-password"
-                  className="h-10 rounded-xl border-[#E2E4EC] pr-10 pl-9 text-xs"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((value) => !value)}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-[#9CA3AF] hover:text-[#4B5563]"
-                  aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#5C6573] hover:bg-[#F2F1EE] hover:text-[#2E3440]"
+                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                 >
-                  {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                 </button>
               </div>
             </div>
 
             {error ? (
-              <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-[11px] font-medium text-[#B91C1C]">
+              <div className="rounded-md border border-[#F2D8D5] bg-[#FBF4F3] px-3 py-2 text-xs text-[#A14A42]">
                 {error}
               </div>
             ) : null}
@@ -169,18 +161,18 @@ export function LoginPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="h-10 w-full rounded-full bg-gradient-brand text-xs font-bold text-white shadow-[0_12px_24px_-12px_rgba(99,102,241,0.9)] hover:opacity-95"
+              className="mt-2 inline-flex h-10 w-full rounded-md bg-[#00559A] text-sm font-medium text-white hover:bg-[#00457D]"
             >
-              {loading ? 'Memproses…' : 'Masuk ke Dashboard'}
-              {!loading ? <ArrowRight className="size-3.5" /> : null}
+              {loading ? 'Memproses…' : 'Masuk ke Portal'}
+              {!loading ? <ArrowRight className="size-4" /> : null}
             </Button>
           </form>
 
-          <div className="mt-6 rounded-xl border border-dashed border-[#E1E4EE] bg-[#FBFCFF] p-3">
-            <p className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
-              Akun demo · password 123456
+          <div className="mt-6 border-t border-[#E6E8EF] pt-5">
+            <p className="text-[11px] font-semibold tracking-[0.12em] text-[#5C6573] uppercase">
+              Akun demo cepat
             </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
               {demoAccounts.map((account) => (
                 <button
                   key={account.login}
@@ -188,18 +180,25 @@ export function LoginPage() {
                   onClick={() => {
                     setLoginValue(account.login)
                     setPassword('123456')
-                    setError(null)
                   }}
-                  className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${account.tone}`}
+                  className="rounded-lg border border-[#DDE2EB] bg-[#F8F9FF] p-3 text-left transition-colors hover:border-[#9BB6D6] hover:bg-white"
                 >
-                  {account.label}
+                  <span className={`inline-flex rounded px-1.5 py-0.5 text-[10px] font-medium ${account.tone}`}>
+                    {account.label}
+                  </span>
+                  <p className="mt-2 truncate text-[11px] font-medium text-[#2E3440]">{account.login}</p>
+                  <p className="mt-0.5 text-[10px] text-[#5C6573]">Kata sandi: 123456</p>
                 </button>
               ))}
             </div>
           </div>
 
-          <p className="mt-5 text-center text-[10.5px] text-[#9CA3AF]">
-            Belum punya akun? Hubungi admin prodi untuk pendaftaran.
+          <p className="mt-6 text-center text-xs text-[#5C6573]">
+            Kembali ke{' '}
+            <Link to="/" className="font-medium text-[#00559A] hover:underline">
+              beranda publik
+            </Link>
+            .
           </p>
         </div>
       </div>

@@ -35,7 +35,7 @@ export function NewsPage() {
         subtitle="Informasi hibah, seminar, prestasi, dan pengumuman akademik terbaru."
       />
 
-      <div className="mt-5 flex flex-col gap-2 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center">
+      <div className="mt-5 flex flex-col gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:flex-row sm:items-center">
         <SearchBar
           value={search}
           onChange={(value) => {
@@ -50,10 +50,10 @@ export function NewsPage() {
             type="button"
             onClick={() => updateParam('category', '')}
             className={cn(
-              'rounded-full px-2.5 py-1 text-[10.5px] font-semibold',
+              'rounded-md px-2.5 py-1 text-[10.5px] font-semibold',
               !category
-                ? 'bg-[#F1F0FE] text-[#4338CA]'
-                : 'border border-[#EAECF2] text-[#6B7280] hover:text-[#4338CA]',
+                ? 'bg-[#E9F3FC] text-[#00559A]'
+                : 'border border-[#DDE2EB] text-[#414752] hover:text-[#00559A]',
             )}
           >
             Semua
@@ -64,10 +64,10 @@ export function NewsPage() {
               type="button"
               onClick={() => updateParam('category', item)}
               className={cn(
-                'rounded-full px-2.5 py-1 text-[10.5px] font-semibold',
+                'rounded-md px-2.5 py-1 text-[10.5px] font-semibold',
                 category === item
-                  ? 'bg-[#F1F0FE] text-[#4338CA]'
-                  : 'border border-[#EAECF2] text-[#6B7280] hover:text-[#4338CA]',
+                  ? 'bg-[#E9F3FC] text-[#00559A]'
+                  : 'border border-[#DDE2EB] text-[#414752] hover:text-[#00559A]',
               )}
             >
               {item}
@@ -94,8 +94,8 @@ export function NewsPage() {
                   index === 0 && 'md:col-span-2 xl:col-span-2',
                 )}
               >
-                <div className="flex items-center gap-2 text-[10px] font-semibold text-[#9CA3AF]">
-                  <span className="rounded-full bg-[#E6FBFB] px-2 py-0.5 text-[#0F766E]">
+                <div className="flex items-center gap-2 text-[10px] font-semibold text-[#5C6573]">
+                  <span className="rounded-md bg-[#E9F3FC] px-2 py-0.5 text-[#00559A]">
                     {item.category}
                   </span>
                   <span className="flex items-center gap-1">
@@ -104,7 +104,7 @@ export function NewsPage() {
                 </div>
                 <h3
                   className={cn(
-                    'mt-2 font-extrabold tracking-tight text-[#111827]',
+                    'mt-2 font-semibold tracking-tight text-[#181C21]',
                     index === 0 ? 'text-lg sm:text-xl' : 'text-[14px]',
                   )}
                 >
@@ -112,17 +112,17 @@ export function NewsPage() {
                 </h3>
                 <p
                   className={cn(
-                    'mt-1.5 flex-1 leading-relaxed text-[#6B7280]',
+                    'mt-1.5 flex-1 leading-relaxed text-[#414752]',
                     index === 0 ? 'line-clamp-4 text-xs' : 'line-clamp-3 text-[11px]',
                   )}
                 >
                   {item.content}
                 </p>
-                <div className="mt-3 flex items-center justify-between border-t border-[#F1F3F9] pt-2.5 text-[10px]">
-                  <span className="flex items-center gap-1 font-medium text-[#9CA3AF]">
+                <div className="mt-3 flex items-center justify-between border-t border-[#ECEEF5] pt-2.5 text-[10px]">
+                  <span className="flex items-center gap-1 font-medium text-[#5C6573]">
                     <UserRound className="size-3" /> {item.author ?? 'Prodi Ilmu Komputer'}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#6366F1]">
+                  <span className="inline-flex items-center gap-1 font-bold text-[#00559A]">
                     Baca selengkapnya <ArrowRight className="size-3" />
                   </span>
                 </div>
@@ -171,13 +171,13 @@ export function NewsDetailPage() {
     <article className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <Link
         to="/berita"
-        className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#6B7280] hover:text-[#4338CA]"
+        className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#414752] hover:text-[#00559A]"
       >
         <ArrowLeft className="size-3.5" /> Semua berita
       </Link>
       <div className="bento-card mt-4 p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-semibold text-[#9CA3AF]">
-          <span className="rounded-full bg-[#E6FBFB] px-2.5 py-1 text-[#0F766E]">
+        <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-semibold text-[#5C6573]">
+          <span className="rounded-md bg-[#E9F3FC] px-2.5 py-1 text-[#00559A]">
             {news.category}
           </span>
           <span className="flex items-center gap-1">
@@ -187,17 +187,17 @@ export function NewsDetailPage() {
             <UserRound className="size-3.5" /> {news.author ?? 'Prodi Ilmu Komputer'}
           </span>
         </div>
-        <h1 className="mt-3 text-2xl leading-tight font-extrabold tracking-tight text-[#111827] sm:text-[28px]">
+        <h1 className="mt-3 text-2xl leading-tight font-semibold tracking-tight text-[#181C21] sm:text-[28px]">
           {news.title}
         </h1>
-        <div className="mt-4 h-px bg-[#EAECF2]" />
-        <div className="mt-4 space-y-3 text-[13px] leading-relaxed text-[#4B5563]">
+        <div className="mt-4 h-px bg-[#DDE2EB]" />
+        <div className="mt-4 space-y-3 text-[13px] leading-relaxed text-[#2E3440]">
           {news.content.split('\n').map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
-        <div className="mt-6 flex items-center gap-2 rounded-xl bg-[#F8F9FD] p-3 text-[11px] text-[#6B7280]">
-          <Newspaper className="size-4 shrink-0 text-[#6366F1]" />
+        <div className="mt-6 flex items-center gap-2 rounded-xl bg-[#F8F9FF] p-3 text-[11px] text-[#414752]">
+          <Newspaper className="size-4 shrink-0 text-[#00559A]" />
           Berita ini dipublikasikan oleh staf prodi melalui portal Scholara.
         </div>
       </div>

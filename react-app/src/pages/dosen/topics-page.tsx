@@ -142,14 +142,14 @@ export function DosenTopicsPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
           >
             <Plus className="size-3.5" /> Buka Topik Baru
           </Button>
         }
       />
 
-      <div className="flex flex-col gap-2 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:flex-row sm:items-center">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -168,7 +168,7 @@ export function DosenTopicsPage() {
             ]}
           />
         </div>
-        <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F8F9FD] px-3 text-[11px] font-semibold text-[#6B7280]">
+        <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F8F9FF] px-3 text-[11px] font-semibold text-[#414752]">
           <GraduationCap className="size-3.5" /> {filtered.length} topik
         </span>
       </div>
@@ -182,20 +182,20 @@ export function DosenTopicsPage() {
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#F0F2F8] hover:bg-transparent">
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableRow className="border-[#E6E8EF] hover:bg-transparent">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Topik
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Kuota
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Pengajuan
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Status
                   </TableHead>
-                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Aksi
                   </TableHead>
                 </TableRow>
@@ -205,12 +205,12 @@ export function DosenTopicsPage() {
                   <TableLoading colSpan={5} />
                 ) : filtered.length ? (
                   filtered.map((topic) => (
-                    <TableRow key={topic.id} className="border-[#F6F7FB]">
+                    <TableRow key={topic.id} className="border-[#F5F5F2]">
                       <TableCell className="max-w-md">
-                        <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#111827]">
+                        <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
                           {topic.title}
                         </p>
-                        <p className="mt-0.5 line-clamp-1 text-[10px] text-[#9CA3AF]">
+                        <p className="mt-0.5 line-clamp-1 text-[10px] text-[#5C6573]">
                           {topic.description}
                         </p>
                       </TableCell>
@@ -218,7 +218,7 @@ export function DosenTopicsPage() {
                         <QuotaBar approved={topic.approved_count} quota={topic.quota} />
                       </TableCell>
                       <TableCell>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#374151]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2E3440]">
                           <Users className="size-3" /> {topic.applications_count}
                         </span>
                       </TableCell>
@@ -230,7 +230,7 @@ export function DosenTopicsPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(topic)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#4B5563] hover:text-[#4338CA]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:text-[#00559A]"
                             aria-label="Ubah topik"
                           >
                             <Pencil className="size-3" />
@@ -238,7 +238,7 @@ export function DosenTopicsPage() {
                           <button
                             type="button"
                             onClick={() => setDeleting(topic)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
                             aria-label="Hapus topik"
                           >
                             <Trash2 className="size-3" />
@@ -264,7 +264,7 @@ export function DosenTopicsPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah Topik Skripsi' : 'Buka Topik Skripsi'}
@@ -314,23 +314,23 @@ export function DosenTopicsPage() {
                 />
               </Field>
             </FormGrid>
-            <p className="rounded-xl bg-[#F8F9FD] px-3 py-2 text-[10.5px] leading-relaxed text-[#6B7280]">
+            <p className="rounded-xl bg-[#F8F9FF] px-3 py-2 text-[10.5px] leading-relaxed text-[#414752]">
               Status akan menyesuaikan otomatis saat pengajuan disetujui hingga kuota terpenuhi.
             </p>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-[#F0F2F8] pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-[#E6E8EF] pt-4">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-full text-xs"
+                className="h-9 rounded-md text-xs"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white hover:opacity-95"
+                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Buka Topik'}
               </Button>

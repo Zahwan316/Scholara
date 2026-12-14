@@ -51,112 +51,78 @@ export function PublicationsPage() {
     : Array.from({ length: 7 }, (_, index) => new Date().getFullYear() - index)
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="py-8">
       <PageHeader
         eyebrow="Repositori Ilmiah"
         title="Publikasi Dosen"
         subtitle="Kumpulan karya ilmiah terindeks SINTA, Google Scholar, dan Scopus."
       />
 
-      <div className="mt-5 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)]">
-        <div className="grid gap-2 lg:grid-cols-[1fr_150px_190px_160px]">
-          <SearchBar
-            value={search}
-            onChange={(value) => {
-              setSearch(value)
-              updateParam('search', value)
-            }}
-            placeholder="Cari judul publikasi atau nama jurnal…"
-          />
-          <SelectInput
-            value={year || 'all'}
-            onValueChange={(value) => updateParam('year', value === 'all' ? '' : value)}
-            options={[
-              { value: 'all', label: 'Semua tahun' },
-              ...years.map((item) => ({ value: String(item), label: String(item) })),
-            ]}
-          />
-          <SelectInput
-            value={kbkId || 'all'}
-            onValueChange={(value) => updateParam('kbk', value === 'all' ? '' : value)}
-            options={[
-              { value: 'all', label: 'Semua KBK' },
-              ...(kbks?.data.map((kbk) => ({ value: String(kbk.id), label: kbk.name })) ?? []),
-            ]}
-          />
-          <SelectInput
-            value={source || 'all'}
-            onValueChange={(value) => updateParam('source', value === 'all' ? '' : value)}
-            options={[
-              { value: 'all', label: 'Semua sumber' },
-              { value: 'sinta', label: 'SINTA' },
-              { value: 'scholar', label: 'Google Scholar' },
-              { value: 'manual', label: 'Input manual' },
-            ]}
-          />
-        </div>
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
-            <Filter className="size-3" /> Filter cepat
-          </span>
-          <ToggleChip active={scopus} onClick={() => updateParam('scopus', scopus ? '' : '1')}>
-            Publikasi Scopus
-          </ToggleChip>
-          <ToggleChip active={featured} onClick={() => updateParam('featured', featured ? '' : '1')}>
-            Publikasi Unggulan
-          </ToggleChip>
-          <span className="ml-auto text-[10.5px] font-semibold text-[#6B7280]">
-            {formatNumber(data?.meta.total ?? 0)} karya ditemukan
-          </span>
-        </div>
-      </div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[260px_1fr] lg:items-start">
+        <aside className="rounded-lg border border-[#DDE2EB] bg-white p-4 lg:sticky lg:top-24">
+          <p className="text-[11px] font-semibold tracking-[0.12em] text-[#5C6573] uppercase">Filter</p>
+          <div className="mt-4 space-y-4">
+            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">Pencarian</p><SearchBar value={search} onChange={(value) => { setSearch(value); updateParam('search', value) }} placeholder="Judul atau jurnal…" /></div>
+            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">Tahun</p><SelectInput value={year || 'all'} onValueChange={(value) => updateParam('year', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua tahun' }, ...years.map((item) => ({ value: String(item), label: String(item) }))]} /></div>
+            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">KBK</p><SelectInput value={kbkId || 'all'} onValueChange={(value) => updateParam('kbk', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua KBK' }, ...(kbks?.data.map((kbk) => ({ value: String(kbk.id), label: kbk.name })) ?? [])]} /></div>
+            <div><p className="mb-1.5 text-xs font-medium text-[#2E3440]">Sumber</p><SelectInput value={source || 'all'} onValueChange={(value) => updateParam('source', value === 'all' ? '' : value)} options={[{ value: 'all', label: 'Semua sumber' }, { value: 'sinta', label: 'SINTA' }, { value: 'scholar', label: 'Google Scholar' }, { value: 'manual', label: 'Input manual' }]} /></div>
+            <div className="border-t border-[#E6E8EF] pt-3">
+              <p className="mb-2 inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.12em] text-[#5C6573] uppercase"><Filter className="size-3" /> Penanda</p>
+              <div className="flex flex-wrap gap-1.5">
+                <ToggleChip active={scopus} onClick={() => updateParam('scopus', scopus ? '' : '1')}>Scopus</ToggleChip>
+                <ToggleChip active={featured} onClick={() => updateParam('featured', featured ? '' : '1')}>Unggulan</ToggleChip>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <div>
 
-      <div className="mt-5">
-        {isError ? (
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-sm text-[#414752]"><span className="font-medium text-[#181C21]">{formatNumber(data?.meta.total ?? 0)}</span> karya ditemukan</p>
+          </div>
+          {isError ? (
           <ErrorState message={(error as Error)?.message} onRetry={() => void refetch()} />
         ) : isLoading ? (
-          <div className="bento-card p-4">
-            <LoadingRows count={6} />
-          </div>
+          <div className="bento-card p-4"><LoadingRows count={6} /></div>
         ) : data?.data.length ? (
-          <div className="space-y-2.5">
+          <div className="overflow-hidden rounded-lg border border-[#DDE2EB] bg-white">
             {data.data.map((publication) => (
               <article
                 key={publication.id}
                 className="bento-card bento-card-hover flex flex-col gap-3 p-4 sm:flex-row sm:items-start"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F1F0FE] text-[#6366F1]">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#E9F3FC] text-[#00559A]">
                   <BookOpen className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <SourceBadge source={publication.source} />
-                    <span className="text-[10px] font-semibold text-[#9CA3AF]">
+                    <span className="text-[10px] font-semibold text-[#5C6573]">
                       {publication.year}
                     </span>
                     {publication.sinta_tier ? (
-                      <span className="rounded-full bg-[#EEF2FF] px-2 py-0.5 text-[9px] font-bold text-[#4338CA]">
+                      <span className="rounded-md bg-[#E9F3FC] px-2 py-0.5 text-[9px] font-medium text-[#00559A]">
                         SINTA {publication.sinta_tier}
                       </span>
                     ) : null}
                     {publication.is_scopus ? (
-                      <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[9px] font-bold text-[#0369A1]">
+                      <span className="rounded-md bg-[#E0F2FE] px-2 py-0.5 text-[9px] font-bold text-[#0369A1]">
                         SCOPUS
                       </span>
                     ) : null}
                     {publication.is_featured ? (
-                      <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[9px] font-bold text-[#92400E]">
+                      <span className="rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[9px] font-bold text-[#92400E]">
                         UNGGULAN
                       </span>
                     ) : null}
                   </div>
-                  <h3 className="mt-1.5 text-[13px] leading-snug font-bold text-[#111827]">
+                  <h3 className="mt-1.5 text-[13px] leading-snug font-semibold text-[#181C21]">
                     {publication.link ? (
                       <a
                         href={publication.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-start gap-1 hover:text-[#4338CA]"
+                        className="inline-flex items-start gap-1 hover:text-[#00559A]"
                       >
                         {publication.title}
                         <ExternalLink className="mt-0.5 size-3 shrink-0 opacity-50" />
@@ -165,10 +131,10 @@ export function PublicationsPage() {
                       publication.title
                     )}
                   </h3>
-                  <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B7280]">
+                  <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#414752]">
                     <Link
                       to={`/dosen/${publication.lecturer?.id}`}
-                      className="font-semibold text-[#4338CA] hover:underline"
+                      className="font-semibold text-[#00559A] hover:underline"
                     >
                       {publication.lecturer?.display_name}
                     </Link>
@@ -177,17 +143,17 @@ export function PublicationsPage() {
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
-                  <div className="rounded-xl bg-[#F8F9FD] px-3 py-1.5 text-center">
-                    <p className="flex items-center justify-center gap-1 text-[9px] font-semibold text-[#9CA3AF] uppercase">
+                  <div className="rounded-xl bg-[#F8F9FF] px-3 py-1.5 text-center">
+                    <p className="flex items-center justify-center gap-1 text-[9px] font-semibold text-[#5C6573] uppercase">
                       <Quote className="size-2.5" /> Sitasi
                     </p>
-                    <p className="text-base font-extrabold text-[#111827]">
+                    <p className="text-base font-semibold text-[#181C21]">
                       {publication.citations}
                     </p>
                   </div>
                   {publication.lecturer?.kbk ? (
                     <span
-                      className="hidden items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-semibold sm:inline-flex"
+                      className="hidden items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold sm:inline-flex"
                       style={{
                         backgroundColor: `${publication.lecturer.kbk.color_tag}14`,
                         color: publication.lecturer.kbk.color_tag,
@@ -201,12 +167,9 @@ export function PublicationsPage() {
             ))}
           </div>
         ) : (
-          <EmptyState
-            icon={SearchX}
-            title="Publikasi tidak ditemukan"
-            description="Coba kosongkan sebagian filter atau gunakan kata kunci lain."
-          />
+          <EmptyState icon={SearchX} title="Publikasi tidak ditemukan" description="Coba kosongkan sebagian filter atau gunakan kata kunci lain." />
         )}
+        </div>
       </div>
     </div>
   )
@@ -226,10 +189,10 @@ function ToggleChip({
       type="button"
       onClick={onClick}
       className={cn(
-        'rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors',
+        'rounded-md px-2.5 py-1 text-[10px] font-semibold transition-colors',
         active
-          ? 'bg-[#F1F0FE] text-[#4338CA]'
-          : 'border border-[#EAECF2] bg-white text-[#6B7280] hover:text-[#4338CA]',
+          ? 'bg-[#E9F3FC] text-[#00559A]'
+          : 'border border-[#DDE2EB] bg-white text-[#414752] hover:text-[#00559A]',
       )}
     >
       {children}

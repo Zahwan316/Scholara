@@ -8,7 +8,6 @@ import {
   GraduationCap,
   Quote,
   Search,
-  Sparkles,
   TrendingUp,
   Users,
 } from 'lucide-react'
@@ -41,57 +40,85 @@ export function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <section className="relative overflow-hidden pt-12 pb-8 text-center sm:pt-16">
-        <div className="pointer-events-none absolute top-6 left-1/2 -z-0 size-64 -translate-x-1/2 rounded-full bg-[#7C6FF6]/10 blur-3xl" />
-        <span className="relative inline-flex items-center gap-1.5 rounded-full border border-[#E5E1FE] bg-white px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#6366F1] uppercase shadow-sm">
-          <Sparkles className="size-3" /> Terintegrasi SINTA & Google Scholar
-        </span>
-        <h1 className="relative mx-auto mt-4 max-w-3xl text-[30px] leading-[1.12] font-extrabold tracking-tight text-[#111827] sm:text-[42px]">
-          Direktori Akademik & Riset Dosen
-        </h1>
-        <p className="relative mx-auto mt-3 max-w-xl text-sm font-semibold text-gradient-brand sm:text-[15px]">
-          Temukan profil dosen, publikasi ilmiah, dan topik skripsi Program Studi Ilmu Komputer
-          dalam satu portal terpadu.
-        </p>
+      <section className="border-b border-[#DDE2EB] pt-12 pb-10 sm:pt-16 sm:pb-12">
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.9fr] lg:items-end">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#5C6573] uppercase">
+              Program Studi Ilmu Komputer · FPMIPA UPI
+            </p>
+            <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-heading)] text-[34px] leading-[1.12] font-semibold tracking-tight text-[#181C21] sm:text-[48px]">
+              Direktori akademik, riset, dan publikasi dosen.
+            </h1>
+            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[#414752]">
+              Temukan profil dosen, rekam jejak publikasi, serta topik skripsi yang tersedia.
+              Data metrik diperbarui secara berkala dari SINTA dan Google Scholar.
+            </p>
 
-        <form
-          className="relative mx-auto mt-6 flex max-w-2xl items-center gap-2 rounded-full border border-[#EAECF2] bg-white p-1.5 shadow-[0_12px_30px_-18px_rgba(17,24,39,0.25)]"
-          onSubmit={(event) => {
-            event.preventDefault()
-            navigate(`/dosen?search=${encodeURIComponent(search)}`)
-          }}
-        >
-          <Search className="ml-3 size-4 shrink-0 text-[#9CA3AF]" />
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Cari nama dosen, bidang keahlian, atau judul publikasi…"
-            className="h-9 min-w-0 flex-1 bg-transparent text-xs text-[#111827] outline-none placeholder:text-[#9CA3AF] sm:text-[13px]"
-          />
-          <button
-            type="submit"
-            className="h-9 shrink-0 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_8px_16px_-8px_rgba(99,102,241,0.9)] hover:opacity-95"
-          >
-            Cari Dosen
-          </button>
-        </form>
-
-        <div className="relative mt-4 flex flex-wrap items-center justify-center gap-1.5">
-          <Link
-            to="/dosen"
-            className="rounded-full bg-[#F1F0FE] px-3 py-1 text-[10.5px] font-semibold text-[#4338CA]"
-          >
-            Semua KBK
-          </Link>
-          {kbks?.data.map((kbk) => (
-            <Link
-              key={kbk.id}
-              to={`/dosen?kbk=${kbk.id}`}
-              className="rounded-full border border-[#EAECF2] bg-white px-3 py-1 text-[10.5px] font-semibold text-[#6B7280] transition-colors hover:border-[#D9D4FE] hover:text-[#4338CA]"
+            <form
+              className="mt-7 flex max-w-2xl flex-col gap-2 sm:flex-row"
+              onSubmit={(event) => {
+                event.preventDefault()
+                navigate(`/dosen?search=${encodeURIComponent(search)}`)
+              }}
             >
-              {kbk.name}
-            </Link>
-          ))}
+              <label className="relative min-w-0 flex-1">
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#5C6573]" />
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Cari nama dosen, bidang keahlian, atau judul publikasi…"
+                  className="h-11 w-full rounded-md border border-[#C1C7D4] bg-white pl-10 pr-3 text-sm text-[#181C21] outline-none transition-colors placeholder:text-[#A8A8A3] focus:border-[#00559A] focus:ring-2 focus:ring-[#00559A]/10"
+                />
+              </label>
+              <button
+                type="submit"
+                className="inline-flex h-11 shrink-0 items-center justify-center rounded-md bg-[#00559A] px-5 text-sm font-medium text-white transition-colors hover:bg-[#00457D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00559A]/30"
+              >
+                Cari Dosen
+              </button>
+            </form>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-medium text-[#5C6573]">Kelompok keahlian:</span>
+              <Link to="/dosen" className="rounded-md border border-[#DDE2EB] bg-[#F2F3FB] px-2.5 py-1 text-[11px] font-medium text-[#00559A] hover:bg-[#E9F3FC]">
+                Semua
+              </Link>
+              {kbks?.data.map((kbk) => (
+                <Link
+                  key={kbk.id}
+                  to={`/dosen?kbk=${kbk.id}`}
+                  className="rounded-md border border-[#DDE2EB] bg-white px-2.5 py-1 text-[11px] font-medium text-[#414752] transition-colors hover:border-[#9BB6D6] hover:text-[#00559A]"
+                >
+                  {kbk.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#DDE2EB] bg-white p-5 sm:p-6">
+            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#5C6573] uppercase">Sekilas program studi</p>
+            <dl className="mt-4 grid grid-cols-2 gap-4">
+              <div>
+                <dt className="text-[11px] text-[#5C6573]">Dosen aktif</dt>
+                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.lecturers)}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] text-[#5C6573]">Publikasi terindeks</dt>
+                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.publications)}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] text-[#5C6573]">Total sitasi</dt>
+                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.citations)}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] text-[#5C6573]">Rata-rata SINTA</dt>
+                <dd className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#181C21]">{formatNumber(totals?.avg_sinta_overall)}</dd>
+              </div>
+            </dl>
+            <p className="mt-4 border-t border-[#E6E8EF] pt-3 text-[11px] leading-5 text-[#6B7280]">
+              Sumber metrik: cache lokal sinkronisasi SINTA & Google Scholar.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -134,7 +161,7 @@ export function HomePage() {
             action={
               <Link
                 to="/dosen"
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#00559A] hover:text-[#00457D]"
               >
                 Semua dosen <ArrowRight className="size-3" />
               </Link>
@@ -169,18 +196,18 @@ export function HomePage() {
                 return (
                   <div key={kbk.id} className="space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="flex items-center gap-1.5 font-semibold text-[#374151]">
+                      <span className="flex items-center gap-1.5 font-semibold text-[#2E3440]">
                         <span
-                          className="size-2 rounded-full"
+                          className="size-2 rounded-md"
                           style={{ backgroundColor: kbk.color_tag }}
                         />
                         {kbk.name}
                       </span>
-                      <span className="font-bold text-[#6B7280]">{kbk.lecturers_count} dosen</span>
+                      <span className="font-bold text-[#414752]">{kbk.lecturers_count} dosen</span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-[#F1F3F9]">
+                    <div className="h-1.5 overflow-hidden rounded-md bg-[#ECEEF5]">
                       <div
-                        className="h-full rounded-full"
+                        className="h-full rounded-md"
                         style={{
                           width: `${Math.round((kbk.lecturers_count / max) * 100)}%`,
                           backgroundColor: kbk.color_tag,
@@ -203,7 +230,7 @@ export function HomePage() {
             action={
               <Link
                 to="/publikasi"
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#00559A] hover:text-[#00457D]"
               >
                 Semua publikasi <ArrowRight className="size-3" />
               </Link>
@@ -215,31 +242,31 @@ export function HomePage() {
                 key={publication.id}
                 className="bento-card bento-card-hover flex items-start gap-3 p-3.5"
               >
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F1F0FE] text-[#6366F1]">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#E9F3FC] text-[#00559A]">
                   <BookOpen className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <SourceBadge source={publication.source} />
                     {publication.is_scopus ? (
-                      <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[9.5px] font-bold text-[#0369A1]">
+                      <span className="rounded-md bg-[#E0F2FE] px-2 py-0.5 text-[9.5px] font-bold text-[#0369A1]">
                         SCOPUS
                       </span>
                     ) : null}
-                    <span className="text-[10px] font-semibold text-[#9CA3AF]">
+                    <span className="text-[10px] font-semibold text-[#5C6573]">
                       {publication.year}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug font-semibold text-[#111827]">
+                  <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug font-semibold text-[#181C21]">
                     {publication.title}
                   </p>
-                  <p className="mt-0.5 truncate text-[10.5px] text-[#6B7280]">
+                  <p className="mt-0.5 truncate text-[10.5px] text-[#414752]">
                     {publication.lecturer?.display_name} · {publication.venue}
                   </p>
                 </div>
-                <div className="shrink-0 rounded-lg bg-[#F8F9FD] px-2 py-1.5 text-center">
-                  <p className="text-[9px] font-semibold text-[#9CA3AF] uppercase">Sitasi</p>
-                  <p className="text-[13px] font-bold text-[#111827]">{publication.citations}</p>
+                <div className="shrink-0 rounded-lg bg-[#F8F9FF] px-2 py-1.5 text-center">
+                  <p className="text-[9px] font-semibold text-[#5C6573] uppercase">Sitasi</p>
+                  <p className="text-[13px] font-semibold text-[#181C21]">{publication.citations}</p>
                 </div>
               </div>
             ))}
@@ -253,7 +280,7 @@ export function HomePage() {
             action={
               <Link
                 to="/berita"
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6366F1] hover:text-[#4338CA]"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#00559A] hover:text-[#00457D]"
               >
                 Semua berita <ArrowRight className="size-3" />
               </Link>
@@ -266,18 +293,18 @@ export function HomePage() {
                 to={`/berita/${item.id}`}
                 className="bento-card bento-card-hover block p-3.5"
               >
-                <div className="flex items-center gap-2 text-[10px] font-semibold text-[#9CA3AF]">
-                  <span className="rounded-full bg-[#E6FBFB] px-2 py-0.5 text-[#0F766E]">
+                <div className="flex items-center gap-2 text-[10px] font-semibold text-[#5C6573]">
+                  <span className="rounded-md bg-[#E9F3FC] px-2 py-0.5 text-[#00559A]">
                     {item.category}
                   </span>
                   <span className="flex items-center gap-1">
                     <CalendarDays className="size-3" /> {formatDate(item.published_at)}
                   </span>
                 </div>
-                <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-snug font-bold text-[#111827]">
+                <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-snug font-semibold text-[#181C21]">
                   {item.title}
                 </p>
-                <p className="mt-1 line-clamp-2 text-[10.5px] leading-relaxed text-[#6B7280]">
+                <p className="mt-1 line-clamp-2 text-[10.5px] leading-relaxed text-[#414752]">
                   {item.content}
                 </p>
               </Link>
@@ -286,36 +313,33 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mt-10 mb-12">
-        <div className="relative overflow-hidden rounded-[22px] bg-gradient-brand p-7 text-white shadow-[0_20px_50px_-25px_rgba(99,102,241,0.9)] sm:p-9">
-          <div className="pointer-events-none absolute -top-10 right-10 size-48 rounded-full bg-white/10 blur-2xl" />
-          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-xl">
-              <p className="text-[10px] font-bold tracking-[0.2em] text-white/70 uppercase">
-                Untuk mahasiswa tingkat akhir
-              </p>
-              <h2 className="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">
-                Temukan topik skripsi dan dosen pembimbingmu
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-white/80">
-                Jelajahi katalog topik yang dibuka dosen, ajukan minat bimbingan, dan pantau status
-                pengajuan dalam satu tempat.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                to="/topik"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-[#4338CA] hover:bg-white/90"
-              >
-                <GraduationCap className="size-3.5" /> Lihat Topik Skripsi
-              </Link>
-              <Link
-                to="/masuk"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/40 px-4 text-xs font-bold text-white hover:bg-white/10"
-              >
-                Masuk <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
+      <section className="mt-10 mb-12 border-t border-[#DDE2EB] pt-10">
+        <div className="grid gap-6 rounded-xl border border-[#DDE2EB] bg-[#F8F9FF] p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#5C6573] uppercase">
+              Untuk mahasiswa tingkat akhir
+            </p>
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-semibold tracking-tight text-[#181C21]">
+              Temukan topik skripsi dan dosen pembimbing.
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-[#414752]">
+              Jelajahi katalog topik yang dibuka dosen, ajukan minat bimbingan, dan pantau status
+              pengajuan dalam satu tempat.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 lg:justify-end">
+            <Link
+              to="/topik"
+              className="inline-flex h-10 items-center gap-1.5 rounded-md bg-[#00559A] px-4 text-sm font-medium text-white transition-colors hover:bg-[#00457D]"
+            >
+              <GraduationCap className="size-4" /> Lihat Topik Skripsi
+            </Link>
+            <Link
+              to="/masuk"
+              className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[#B9CCE2] bg-white px-4 text-sm font-medium text-[#00559A] transition-colors hover:bg-[#F2F3FB]"
+            >
+              Masuk <ArrowRight className="size-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -337,21 +361,21 @@ function StatCard({
   tone: 'indigo' | 'teal' | 'amber' | 'violet'
 }) {
   const tones = {
-    indigo: 'bg-[#EEF2FF] text-[#6366F1]',
-    teal: 'bg-[#E6FBFB] text-[#0E9F9F]',
+    indigo: 'bg-[#E9F3FC] text-[#00559A]',
+    teal: 'bg-[#E9F3FC] text-[#006EC4]',
     amber: 'bg-[#FEF3C7] text-[#B45309]',
     violet: 'bg-[#F3E8FF] text-[#7E22CE]',
   }
   return (
     <BentoCard className="p-3.5" hover>
       <div className="flex items-center justify-between">
-        <p className="text-[10px] font-semibold tracking-wide text-[#9CA3AF] uppercase">{label}</p>
+        <p className="text-[10px] font-semibold tracking-wide text-[#5C6573] uppercase">{label}</p>
         <span className={`flex size-7 items-center justify-center rounded-lg ${tones[tone]}`}>
           <Icon className="size-3.5" />
         </span>
       </div>
-      <p className="mt-2 text-[22px] font-extrabold tracking-tight text-[#111827]">{value}</p>
-      <p className="mt-0.5 text-[10px] text-[#9CA3AF]">{note}</p>
+      <p className="mt-2 text-[22px] font-semibold tracking-tight text-[#181C21]">{value}</p>
+      <p className="mt-0.5 text-[10px] text-[#5C6573]">{note}</p>
     </BentoCard>
   )
 }

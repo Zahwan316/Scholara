@@ -133,14 +133,14 @@ export function AdminNewsPage() {
         actions={
           <Button
             onClick={openCreate}
-            className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white shadow-[0_10px_20px_-10px_rgba(99,102,241,0.9)] hover:opacity-95"
+            className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
           >
             <Plus className="size-3.5" /> Tulis Berita
           </Button>
         }
       />
 
-      <div className="flex flex-col gap-2 rounded-2xl border border-[#EAECF2] bg-white p-3 shadow-[0_8px_24px_rgba(17,24,39,0.04)] sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2 rounded-lg border border-[#DDE2EB] bg-white p-3 shadow-none sm:flex-row sm:items-center">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -157,7 +157,7 @@ export function AdminNewsPage() {
             ]}
           />
         </div>
-        <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F8F9FD] px-3 text-[11px] font-semibold text-[#6B7280]">
+        <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#F8F9FF] px-3 text-[11px] font-semibold text-[#414752]">
           <Newspaper className="size-3.5" /> {filtered.length} berita
         </span>
       </div>
@@ -171,20 +171,20 @@ export function AdminNewsPage() {
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#F0F2F8] hover:bg-transparent">
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                <TableRow className="border-[#E6E8EF] hover:bg-transparent">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Judul Berita
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Kategori
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Tanggal
                   </TableHead>
-                  <TableHead className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Penulis
                   </TableHead>
-                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+                  <TableHead className="text-right text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                     Aksi
                   </TableHead>
                 </TableRow>
@@ -194,27 +194,27 @@ export function AdminNewsPage() {
                   <TableLoading colSpan={5} />
                 ) : filtered.length ? (
                   filtered.map((news) => (
-                    <TableRow key={news.id} className="border-[#F6F7FB]">
+                    <TableRow key={news.id} className="border-[#F5F5F2]">
                       <TableCell className="max-w-md">
-                        <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#111827]">
+                        <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
                           {news.title}
                         </p>
-                        <p className="mt-0.5 line-clamp-1 text-[10px] text-[#9CA3AF]">
+                        <p className="mt-0.5 line-clamp-1 text-[10px] text-[#5C6573]">
                           {news.content}
                         </p>
                       </TableCell>
                       <TableCell>
-                        <span className="rounded-full bg-[#E6FBFB] px-2 py-0.5 text-[9.5px] font-semibold text-[#0F766E]">
+                        <span className="rounded-md bg-[#E9F3FC] px-2 py-0.5 text-[9.5px] font-semibold text-[#00559A]">
                           {news.category}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="flex items-center gap-1 text-[10.5px] text-[#6B7280]">
+                        <span className="flex items-center gap-1 text-[10.5px] text-[#414752]">
                           <CalendarDays className="size-3" /> {formatDate(news.published_at)}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[10.5px] text-[#6B7280]">
+                        <span className="text-[10.5px] text-[#414752]">
                           {news.author ?? 'Admin'}
                         </span>
                       </TableCell>
@@ -223,7 +223,7 @@ export function AdminNewsPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(news)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#4B5563] hover:text-[#4338CA]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#2E3440] hover:text-[#00559A]"
                             aria-label="Ubah berita"
                           >
                             <Pencil className="size-3" />
@@ -231,7 +231,7 @@ export function AdminNewsPage() {
                           <button
                             type="button"
                             onClick={() => setDeleting(news)}
-                            className="flex size-7 items-center justify-center rounded-full border border-[#EAECF2] text-[#B91C1C] hover:bg-[#FEF2F2]"
+                            className="flex size-7 items-center justify-center rounded-md border border-[#DDE2EB] text-[#B91C1C] hover:bg-[#FEF2F2]"
                             aria-label="Hapus berita"
                           >
                             <Trash2 className="size-3" />
@@ -257,7 +257,7 @@ export function AdminNewsPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="text-base">
               {editing ? 'Ubah Berita' : 'Tulis Berita Baru'}
@@ -302,19 +302,19 @@ export function AdminNewsPage() {
               />
             </Field>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-[#F0F2F8] pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-[#E6E8EF] pt-4">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
-                className="h-9 rounded-full text-xs"
+                className="h-9 rounded-md text-xs"
               >
                 Batal
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white hover:opacity-95"
+                className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
               >
                 {saving ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Publikasikan'}
               </Button>

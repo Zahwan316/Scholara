@@ -25,8 +25,8 @@ import { cn } from '@/lib/utils'
 
 const statusOptions: Array<{ value: ApplicationStatus; label: string; tone: string }> = [
   { value: 'menunggu', label: 'Menunggu', tone: 'bg-[#FEF3C7] text-[#92400E]' },
-  { value: 'disetujui', label: 'Setujui', tone: 'bg-[#CCFBF1] text-[#0F766E]' },
-  { value: 'revisi', label: 'Minta Revisi', tone: 'bg-[#E0E7FF] text-[#3730A3]' },
+  { value: 'disetujui', label: 'Setujui', tone: 'bg-[#DDF0FF] text-[#00559A]' },
+  { value: 'revisi', label: 'Minta Revisi', tone: 'bg-[#DCEAE4] text-[#00559A]' },
   { value: 'ditolak', label: 'Tolak', tone: 'bg-[#FECACA] text-[#991B1B]' },
 ]
 
@@ -104,7 +104,7 @@ export function DosenApplicationsPage() {
         subtitle="Tinjau minat mahasiswa pada topik Anda, setujui, minta revisi, atau tolak dengan catatan."
       />
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#EAECF2] bg-white p-2 shadow-[0_8px_24px_rgba(17,24,39,0.04)]">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#DDE2EB] bg-white p-2 shadow-none">
         {[
           { key: 'all', label: 'Semua', count: counts.all },
           { key: 'menunggu', label: 'Menunggu', count: counts.menunggu },
@@ -117,17 +117,17 @@ export function DosenApplicationsPage() {
             type="button"
             onClick={() => setFilter(item.key)}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
+              'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11.5px] font-semibold transition-colors',
               filter === item.key
-                ? 'bg-[#F1F0FE] text-[#4338CA]'
-                : 'text-[#6B7280] hover:bg-[#F6F7FB]',
+                ? 'bg-[#E9F3FC] text-[#00559A]'
+                : 'text-[#414752] hover:bg-[#F5F5F2]',
             )}
           >
             {item.label}
             <span
               className={cn(
-                'rounded-full px-1.5 text-[10px] font-bold',
-                filter === item.key ? 'bg-white text-[#4338CA]' : 'bg-[#F3F4F6] text-[#6B7280]',
+                'rounded-md px-1.5 text-[10px] font-bold',
+                filter === item.key ? 'bg-white text-[#00559A]' : 'bg-[#F2F1EE] text-[#414752]',
               )}
             >
               {item.count}
@@ -158,35 +158,35 @@ export function DosenApplicationsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-[12.5px] font-extrabold text-[#111827]">
+                      <p className="truncate text-[12.5px] font-semibold text-[#181C21]">
                         {application.student?.name}
                       </p>
-                      <p className="text-[10px] text-[#9CA3AF]">
+                      <p className="text-[10px] text-[#5C6573]">
                         NIM {application.student?.nim ?? '—'} · {application.student?.email}
                       </p>
                     </div>
                     <StatusPill status={application.status} />
                   </div>
-                  <p className="mt-2 line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#374151]">
+                  <p className="mt-2 line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#2E3440]">
                     {application.topic?.title}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-[10.5px] leading-relaxed text-[#6B7280]">
+                  <p className="mt-1 line-clamp-2 text-[10.5px] leading-relaxed text-[#414752]">
                     {application.proposal_summary}
                   </p>
                   {application.lecturer_note ? (
-                    <p className="mt-2 rounded-lg bg-[#F8F9FD] px-2.5 py-1.5 text-[10px] leading-relaxed text-[#4B5563]">
-                      <MessageSquareText className="mr-1 inline size-3 text-[#6366F1]" />
+                    <p className="mt-2 rounded-lg bg-[#F8F9FF] px-2.5 py-1.5 text-[10px] leading-relaxed text-[#2E3440]">
+                      <MessageSquareText className="mr-1 inline size-3 text-[#00559A]" />
                       {application.lecturer_note}
                     </p>
                   ) : null}
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[9.5px] text-[#9CA3AF]">
+                    <span className="text-[9.5px] text-[#5C6573]">
                       Diajukan {formatDate(application.submitted_at, true)}
                     </span>
                     <Button
                       variant="outline"
                       onClick={() => openReview(application)}
-                      className="h-7 rounded-full border-[#EAECF2] px-3 text-[10.5px] font-bold"
+                      className="h-7 rounded-md border-[#DDE2EB] px-3 text-[10.5px] font-bold"
                     >
                       Tinjau Pengajuan
                     </Button>
@@ -205,7 +205,7 @@ export function DosenApplicationsPage() {
       )}
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-lg">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-base">Tinjau Pengajuan</DialogTitle>
             <DialogDescription className="text-xs">
@@ -215,17 +215,17 @@ export function DosenApplicationsPage() {
 
           {selected ? (
             <div className="space-y-3.5">
-              <div className="rounded-xl bg-[#F8F9FD] p-3">
-                <p className="text-[10px] font-bold tracking-wide text-[#9CA3AF] uppercase">
+              <div className="rounded-xl bg-[#F8F9FF] p-3">
+                <p className="text-[10px] font-bold tracking-wide text-[#5C6573] uppercase">
                   Ringkasan Rencana
                 </p>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-[#374151]">
+                <p className="mt-1 text-[11.5px] leading-relaxed text-[#2E3440]">
                   {selected.proposal_summary}
                 </p>
               </div>
 
               <div>
-                <p className="mb-1.5 text-[11.5px] font-semibold text-[#374151]">Keputusan</p>
+                <p className="mb-1.5 text-[11.5px] font-semibold text-[#2E3440]">Keputusan</p>
                 <div className="grid grid-cols-2 gap-2">
                   {statusOptions.map((option) => (
                     <button
@@ -235,8 +235,8 @@ export function DosenApplicationsPage() {
                       className={cn(
                         'flex items-center gap-2 rounded-xl border px-3 py-2 text-[11px] font-semibold transition-all',
                         status === option.value
-                          ? 'border-[#7C6FF6] bg-[#F8F7FF] text-[#4338CA]'
-                          : 'border-[#EAECF2] bg-white text-[#6B7280] hover:border-[#D6D9E6]',
+                          ? 'border-[#00559A] bg-[#F2F3FB] text-[#00559A]'
+                          : 'border-[#DDE2EB] bg-white text-[#414752] hover:border-[#CCCECA]',
                       )}
                     >
                       {option.value === 'disetujui' ? (
@@ -255,7 +255,7 @@ export function DosenApplicationsPage() {
               </div>
 
               <div>
-                <p className="mb-1.5 text-[11.5px] font-semibold text-[#374151]">
+                <p className="mb-1.5 text-[11.5px] font-semibold text-[#2E3440]">
                   Catatan untuk mahasiswa
                 </p>
                 <TextArea
@@ -272,14 +272,14 @@ export function DosenApplicationsPage() {
             <Button
               variant="outline"
               onClick={() => setSelected(null)}
-              className="h-9 rounded-full text-xs"
+              className="h-9 rounded-md text-xs"
             >
               Batal
             </Button>
             <Button
               onClick={() => void save()}
               disabled={saving}
-              className="h-9 rounded-full bg-gradient-brand px-4 text-xs font-bold text-white hover:opacity-95"
+              className="h-9 rounded-md bg-[#00559A] px-4 text-xs font-medium text-white hover:bg-[#00457D]"
             >
               {saving ? 'Menyimpan…' : 'Simpan Keputusan'}
             </Button>

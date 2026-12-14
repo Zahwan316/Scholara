@@ -25,12 +25,12 @@ export function SearchBar({
 }) {
   return (
     <div className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#5C6573]" />
       <Input
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-9 rounded-full border-[#E2E4EC] bg-white pl-9 text-xs"
+        className="h-9 rounded-full border-[#C1C7D4] bg-white pl-9 text-xs"
       />
     </div>
   )
@@ -55,7 +55,7 @@ export function ConfirmDialog({
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="rounded-2xl">
+      <AlertDialogContent className="rounded-lg">
         <AlertDialogHeader>
           <AlertDialogTitle className="text-base">{title}</AlertDialogTitle>
           <AlertDialogDescription className="text-xs leading-relaxed">
@@ -86,7 +86,7 @@ export function ConfirmDialog({
 export function TableEmpty({ colSpan, message }: { colSpan: number; message: string }) {
   return (
     <tr>
-      <td colSpan={colSpan} className="px-4 py-10 text-center text-xs text-[#9CA3AF]">
+      <td colSpan={colSpan} className="px-4 py-10 text-center text-xs text-[#5C6573]">
         {message}
       </td>
     </tr>
@@ -97,8 +97,8 @@ export function TableLoading({ colSpan }: { colSpan: number }) {
   return (
     <tr>
       <td colSpan={colSpan} className="px-4 py-10 text-center">
-        <Loader2 className="mx-auto size-5 animate-spin text-[#7C6FF6]" />
-        <p className="mt-2 text-xs text-[#9CA3AF]">Memuat data…</p>
+        <Loader2 className="mx-auto size-5 animate-spin text-[#00559A]" />
+        <p className="mt-2 text-xs text-[#5C6573]">Memuat data…</p>
       </td>
     </tr>
   )
