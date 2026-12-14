@@ -6,7 +6,7 @@ const tones = {
   amber: 'bg-[#FEF3C7] text-[#B45309]',
   rose: 'bg-[#FFDAD6] text-[#BA1A1A]',
   slate: 'bg-[#F2F3FB] text-[#414752]',
-  indigo: 'bg-[#E9F3FC] text-[#00559A]',
+  indigo: 'bg-[#E6F5FF] text-[#00559A]',
 }
 
 export function StatusPill({
@@ -14,7 +14,6 @@ export function StatusPill({
   label,
   tone,
   className,
-  dot = true,
 }: {
   status?: string
   label?: string
@@ -28,30 +27,18 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap',
+        'inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap',
         tones[resolvedTone],
         className,
       )}
     >
-      {dot ? (
-        <span
-          className={cn(
-            'size-1.5 rounded-full',
-            resolvedTone === 'teal' && 'bg-[#15803D]',
-            resolvedTone === 'amber' && 'bg-[#B45309]',
-            resolvedTone === 'rose' && 'bg-[#BA1A1A]',
-            resolvedTone === 'slate' && 'bg-[#5C6573]',
-            resolvedTone === 'indigo' && 'bg-[#00559A]',
-          )}
-        />
-      ) : null}
       {text}
     </span>
   )
 }
 
 export function SourceBadge({ source }: { source: string }) {
-  if (source === 'sinta') return <StatusPill label="SINTA" tone="indigo" dot={false} />
-  if (source === 'scholar') return <StatusPill label="Scholar" tone="teal" dot={false} />
-  return <StatusPill label="Manual" tone="slate" dot={false} />
+  if (source === 'sinta') return <StatusPill label="SINTA" tone="indigo" />
+  if (source === 'scholar') return <StatusPill label="Scholar" tone="teal" />
+  return <StatusPill label="Manual" tone="slate" />
 }

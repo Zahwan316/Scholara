@@ -55,7 +55,7 @@ export function PublicationsPage() {
         <div className="mx-auto max-w-[1200px] px-6 py-10">
           <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5C6573] uppercase">Katalog</p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-[36px] font-extrabold tracking-tight text-[#181C21] sm:text-[44px]">Publikasi Ilmiah</h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#414752]">Kumpulan karya ilmiah terindeks SINTA, Google Scholar, dan Scopus.</p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#414752]">Daftar artikel jurnal dan prosiding dosen dari SINTA, Google Scholar, dan input manual.</p>
         </div>
       </section>
       <div className="mx-auto max-w-[1200px] px-6 py-8">
@@ -153,13 +153,7 @@ export function PublicationsPage() {
                     </p>
                   </div>
                   {publication.lecturer?.kbk ? (
-                    <span
-                      className="hidden items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold sm:inline-flex"
-                      style={{
-                        backgroundColor: `${publication.lecturer.kbk.color_tag}14`,
-                        color: publication.lecturer.kbk.color_tag,
-                      }}
-                    >
+                    <span className="hidden items-center rounded-md bg-[#F2F3FB] px-2.5 py-0.5 text-[11px] font-medium text-[#414752] sm:inline-flex">
                       {publication.lecturer.kbk.name}
                     </span>
                   ) : null}

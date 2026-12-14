@@ -87,12 +87,12 @@ export function LecturerDetailPage() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   {lecturer.kbk ? (
-                    <span className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold" style={{ backgroundColor: `${lecturer.kbk.color_tag}18`, color: lecturer.kbk.color_tag }}>
+                    <span className="inline-flex items-center rounded-md bg-[#F2F3FB] px-2.5 py-1 text-[11px] font-semibold text-[#414752]">
                       {lecturer.kbk.name}
                     </span>
                   ) : null}
-                  <span className="inline-flex items-center rounded-full bg-[#E9F3FC] px-3 py-1 text-[11px] font-semibold text-[#00559A]">{lecturer.functional_position}</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F7F0] px-3 py-1 text-[11px] font-semibold text-[#15803D]"><BadgeCheck className="size-3.5" />Profil terverifikasi</span>
+                  <span className="inline-flex items-center rounded-md bg-[#E6F5FF] px-2.5 py-1 text-[11px] font-semibold text-[#00559A]">{lecturer.functional_position}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[#E8F7F0] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]"><BadgeCheck className="size-3.5" />Profil terverifikasi</span>
                 </div>
                 <h1 className="mt-3 font-[family-name:var(--font-display)] text-[28px] font-extrabold tracking-tight text-[#181C21] sm:text-[34px]">{lecturer.display_name}</h1>
                 <p className="mt-2 max-w-3xl text-[14px] leading-7 text-[#414752]">{lecturer.bio ?? 'Belum ada deskripsi profil.'}</p>
@@ -121,28 +121,28 @@ export function LecturerDetailPage() {
 
       <div className="mx-auto w-full max-w-[1200px] px-6 py-8">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-[24px] border border-[#C1C7D4]/30 bg-[#E9F3FC] p-5">
+          <div className="rounded-[20px] border border-black/[0.08] bg-white p-5">
             <p className="text-[12px] font-semibold text-[#00559A]">SINTA Overall</p>
             <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
               {formatDecimal(lecturer.sinta_score_overall)}
             </p>
             <p className="mt-1 text-[12px] text-[#414752]">Skor kumulatif</p>
           </div>
-          <div className="rounded-[24px] border border-[#C1C7D4]/30 bg-[#E8F7F0] p-5">
+          <div className="rounded-[20px] border border-black/[0.08] bg-white p-5">
             <p className="text-[12px] font-semibold text-[#15803D]">SINTA 3Yr</p>
             <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
               {formatDecimal(lecturer.sinta_score_3yr)}
             </p>
             <p className="mt-1 text-[12px] text-[#414752]">3 tahun terakhir</p>
           </div>
-          <div className="rounded-[24px] border border-[#C1C7D4]/30 bg-[#EFEBF9] p-5">
-            <p className="text-[12px] font-semibold text-[#4B3B78]">Total Sitasi</p>
+          <div className="rounded-[20px] border border-black/[0.08] bg-white p-5">
+            <p className="text-[12px] font-semibold text-[#414752]">Total Sitasi</p>
             <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
               {formatNumber(lecturer.total_citations)}
             </p>
             <p className="mt-1 text-[12px] text-[#414752]">Google Scholar</p>
           </div>
-          <div className="rounded-[24px] border border-[#C1C7D4]/40 bg-white p-5">
+          <div className="rounded-[20px] border border-black/[0.08] bg-white p-5">
             <p className="text-[12px] font-semibold text-[#414752]">h-index</p>
             <p className="mt-2 font-[family-name:var(--font-mono)] text-[28px] font-semibold tracking-tight tabular-nums text-[#181C21]">
               {formatNumber(lecturer.h_index)}

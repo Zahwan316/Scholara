@@ -236,13 +236,7 @@ export function DosenProfilePage() {
                 </p>
                 <p className="mt-0.5 text-[10.5px] text-[#5C6573]">NIDN {lecturer.nidn}</p>
                 {lecturer.kbk ? (
-                  <span
-                    className="mt-1.5 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold"
-                    style={{
-                      backgroundColor: `${lecturer.kbk.color_tag}14`,
-                      color: lecturer.kbk.color_tag,
-                    }}
-                  >
+                  <span className="mt-1.5 inline-flex items-center rounded-md bg-[#F2F3FB] px-2.5 py-0.5 text-[11px] font-medium text-[#414752]">
                     {lecturer.kbk.name}
                   </span>
                 ) : null}

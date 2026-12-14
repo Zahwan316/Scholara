@@ -228,13 +228,7 @@ export function DosenDashboardPage() {
                       NIDN {data.lecturer.nidn} · {data.lecturer.functional_position}
                     </p>
                     {data.lecturer.kbk ? (
-                      <span
-                        className="mt-1.5 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-semibold"
-                        style={{
-                          backgroundColor: `${data.lecturer.kbk.color_tag}14`,
-                          color: data.lecturer.kbk.color_tag,
-                        }}
-                      >
+                      <span className="mt-1.5 inline-flex items-center rounded-md bg-[#F2F3FB] px-2.5 py-0.5 text-[11px] font-medium text-[#414752]">
                         {data.lecturer.kbk.name}
                       </span>
                     ) : null}

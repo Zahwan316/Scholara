@@ -3,21 +3,12 @@ import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const toneClasses = {
-  indigo: 'bg-[#E9F3FC] text-[#00559A]',
+  indigo: 'bg-[#E6F5FF] text-[#00559A]',
   teal: 'bg-[#E8F7F0] text-[#15803D]',
   amber: 'bg-[#FEF3C7] text-[#B45309]',
   rose: 'bg-[#FFDAD6] text-[#BA1A1A]',
-  sky: 'bg-[#E9F3FC] text-[#00559A]',
-  violet: 'bg-[#EFEBF9] text-[#4B3B78]',
-}
-
-const cardToneClasses = {
-  indigo: 'bg-white border-[#C1C7D4]/40',
-  teal: 'bg-[#E8F7F0]/70 border-[#15803D]/15',
-  amber: 'bg-white border-[#C1C7D4]/40',
-  rose: 'bg-white border-[#C1C7D4]/40',
-  sky: 'bg-[#E9F3FC]/70 border-[#00559A]/15',
-  violet: 'bg-[#EFEBF9]/70 border-[#4B3B78]/15',
+  sky: 'bg-[#E6F5FF] text-[#00559A]',
+  violet: 'bg-[#F2F3FB] text-[#414752]',
 }
 
 export function MetricTile({
@@ -40,8 +31,7 @@ export function MetricTile({
   return (
     <div
       className={cn(
-        'rounded-[24px] border p-5 shadow-[0_1px_2px_rgba(24,28,33,0.04)]',
-        cardToneClasses[tone],
+        'rounded-[20px] border border-black/[0.08] bg-white p-5 shadow-[0_1px_3px_rgba(0,85,154,0.05)]',
         className,
       )}
     >

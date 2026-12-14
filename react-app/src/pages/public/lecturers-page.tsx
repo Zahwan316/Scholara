@@ -59,8 +59,8 @@ export function LecturersPage() {
                 Direktori Dosen
               </h1>
               <p className="mt-2.5 max-w-2xl text-[15px] leading-6 text-[#414752]">
-                Telusuri profil, bidang keahlian, SINTA ID, Google Scholar ID, dan rekam jejak
-                publikasi dosen Departemen Pendidikan Ilmu Komputer.
+                Daftar dosen Departemen Pendidikan Ilmu Komputer beserta ID SINTA, Google Scholar,
+                dan jumlah publikasi.
               </p>
             </div>
             <SearchBar
@@ -110,13 +110,6 @@ export function LecturersPage() {
                     : 'text-[#414752] hover:bg-[#F2F3FB] hover:text-[#181C21]',
                 )}
               >
-                <span
-                  className="size-2 rounded-full"
-                  style={{
-                    backgroundColor: kbkId === String(kbk.id) ? '#FFFFFF' : kbk.color_tag,
-                  }}
-                  aria-hidden="true"
-                />
                 {kbk.name}
                 <span className="font-[family-name:var(--font-mono)] text-[11px] opacity-80">
                   {kbk.lecturers_count ?? 0}

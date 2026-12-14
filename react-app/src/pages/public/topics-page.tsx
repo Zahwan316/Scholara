@@ -103,18 +103,7 @@ export function TopicsPage() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {topic.lecturer?.kbk ? (
-                      <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                        style={{
-                          backgroundColor: `${topic.lecturer.kbk.color_tag}14`,
-                          color: topic.lecturer.kbk.color_tag,
-                        }}
-                      >
-                        <span
-                          className="size-1.5 rounded-full"
-                          style={{ backgroundColor: topic.lecturer.kbk.color_tag }}
-                          aria-hidden="true"
-                        />
+                      <span className="inline-flex items-center rounded-md bg-[#F2F3FB] px-2.5 py-0.5 text-[11px] font-medium text-[#414752]">
                         {topic.lecturer.kbk.name}
                       </span>
                     ) : null}
