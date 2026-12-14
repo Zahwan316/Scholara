@@ -14,11 +14,11 @@ return [
     ],
 
     'sync' => [
-        'mode' => env('SYNC_MODE', 'demo'),
+        'mode' => env('SYNC_MODE', 'http'),
         'stale_after_days' => 30,
         'schedule_window_days' => 14,
-        'timeout' => 12,
+        'timeout' => 20,
         'serpapi_key' => env('SERPAPI_KEY'),
-        'user_agent' => 'ScholaraAcademicPortal/1.0 (+https://ilkom.upi.edu)',
+        'user_agent' => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     ],
 ];

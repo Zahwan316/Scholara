@@ -147,26 +147,28 @@ class AcademicSyncManager
         $sinta = $metrics['sinta'] ?? [];
         $scholar = $metrics['scholar'] ?? [];
 
-        if (isset($sinta['sinta_score_overall'])) {
-            $lecturer->sinta_score_overall = max((float) $lecturer->sinta_score_overall, (float) $sinta['sinta_score_overall']);
+        if (isset($sinta['sinta_score_overall']) && (float) $sinta['sinta_score_overall'] > 0) {
+            $lecturer->sinta_score_overall = (float) $sinta['sinta_score_overall'];
         }
-        if (isset($sinta['sinta_score_3yr'])) {
-            $lecturer->sinta_score_3yr = max((float) $lecturer->sinta_score_3yr, (float) $sinta['sinta_score_3yr']);
+        if (isset($sinta['sinta_score_3yr']) && (float) $sinta['sinta_score_3yr'] > 0) {
+            $lecturer->sinta_score_3yr = (float) $sinta['sinta_score_3yr'];
         }
 
         $hIndexValues = array_filter([
-            $lecturer->h_index,
             $sinta['h_index'] ?? null,
             $scholar['h_index'] ?? null,
-        ], fn ($value) => $value !== null);
-        $lecturer->h_index = (int) max($hIndexValues ?: [0]);
+        ], fn ($value) => $value !== null && (int) $value > 0);
+        if (! empty($hIndexValues)) {
+            $lecturer->h_index = (int) max($hIndexValues);
+        }
 
         $citationValues = array_filter([
-            $lecturer->total_citations,
             $sinta['total_citations'] ?? null,
             $scholar['total_citations'] ?? null,
-        ], fn ($value) => $value !== null);
-        $lecturer->total_citations = (int) max($citationValues ?: [0]);
+        ], fn ($value) => $value !== null && (int) $value > 0);
+        if (! empty($citationValues)) {
+            $lecturer->total_citations = (int) max($citationValues);
+        }
     }
 
     private function normalizeTitle(string $title): string
