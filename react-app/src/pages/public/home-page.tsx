@@ -61,8 +61,8 @@ export function HomePage() {
 
   return (
     <div className="bg-[#F8F9FF]">
-      <section className="sky-hero-eased border-b border-black/[0.06]">
-        <div className="mx-auto grid max-w-[1200px] gap-8 px-6 py-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:py-16">
+      <section className="sky-hero-eased">
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-28 pb-16 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:pt-36 lg:pb-24">
           <div>
             <p className="text-[12px] font-semibold text-[#00559A]">
               Departemen Pendidikan Ilmu Komputer · FPMIPA UPI
@@ -162,7 +162,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1200px] gap-8 px-6 py-12 lg:grid-cols-[1fr_1.35fr]">
+      <section className="mx-auto grid max-w-[1200px] gap-10 px-6 py-16 lg:grid-cols-[1fr_1.35fr] lg:py-24">
         <div className="bento-card p-6">
           <h2 className="font-[family-name:var(--font-display)] text-[20px] font-bold text-[#181C21]">
             Program Studi
@@ -241,8 +241,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-black/[0.06] bg-[#F2F3FB]">
-        <div className="mx-auto max-w-[1200px] px-6 py-12">
+      <section className="bg-gradient-to-b from-[#F8F9FF] via-[#F2F3FB] to-[#F8F9FF]">
+        <div className="mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
           <SectionTitle
             title="Dosen Departemen"
             subtitle="Diurutkan berdasarkan skor SINTA tertinggi"
@@ -277,7 +277,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1200px] gap-8 px-6 py-12 lg:grid-cols-[1.45fr_1fr]">
+      <section className="mx-auto grid max-w-[1200px] gap-10 px-6 py-16 lg:grid-cols-[1.45fr_1fr] lg:py-24">
         <div>
           <SectionTitle
             title="Publikasi Unggulan"
@@ -385,8 +385,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-6 pb-8">
-        <div className="flex flex-col gap-6 rounded-[24px] border border-[#00559A]/15 bg-[#E6F5FF] p-8 lg:flex-row lg:items-center lg:justify-between">
+      <section className="mx-auto max-w-[1200px] px-6 pb-12 lg:pb-16">
+        <div className="flex flex-col gap-8 rounded-[24px] bg-gradient-to-br from-[#E6F5FF] to-[#F2F3FB] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <h2 className="font-[family-name:var(--font-display)] text-[24px] leading-tight font-extrabold text-[#181C21] sm:text-[28px]">
               Ajukan topik skripsi ke dosen pembimbing

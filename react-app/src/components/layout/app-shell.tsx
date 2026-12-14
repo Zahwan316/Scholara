@@ -231,7 +231,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-[100dvh] bg-[#F8F9FF]">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] border-r border-[#DDE2EB] bg-white px-4 py-5 lg:flex lg:flex-col">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] bg-white px-5 py-6 shadow-[1px_0_0_rgba(0,85,154,0.06)] lg:flex lg:flex-col">
         <SidebarBody />
       </aside>
 
@@ -243,7 +243,7 @@ export function AppShell() {
       </Sheet>
 
       <div className="lg:pl-[260px]">
-        <div className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-[#DDE2EB] bg-gradient-to-r from-[#E6F5FF] to-[#F8F9FF]/95 px-4 backdrop-blur-md sm:px-6">
+        <div className="sticky top-0 z-20 flex h-16 items-center gap-3 bg-[#F8F9FF]/85 px-6 backdrop-blur-md sm:px-8 lg:px-10">
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -266,8 +266,8 @@ export function AppShell() {
           </Link>
         </div>
 
-        <main className="min-w-0 p-5 sm:p-7 lg:p-8">
-          <div className="mx-auto max-w-[1400px]">
+        <main className="min-w-0 p-6 sm:p-8 lg:p-10">
+          <div className="mx-auto max-w-[1360px]">
             <Outlet />
           </div>
         </main>
@@ -282,7 +282,7 @@ export function DashboardGreeting({ actions }: { actions?: ReactNode }) {
   if (!user) return null
   const name = user.role === 'dosen' && user.lecturer ? user.lecturer.display_name : user.name
   return (
-    <div className="flex flex-col gap-4 rounded-[24px] border border-[#C1C7D4]/40 bg-gradient-to-b from-[#E6F5FF]/75 to-white p-5 sm:p-6 lg:flex-row lg:items-end lg:justify-between">
+    <div className="flex flex-col gap-5 rounded-[24px] bg-gradient-to-b from-[#E6F5FF]/80 to-white p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <p className="text-[12px] font-semibold tracking-[0.04em] text-[#00559A]">Portal Akademik</p>
         <h1 className="mt-1.5 font-[family-name:var(--font-display)] text-[26px] font-extrabold tracking-tight text-[#181C21] sm:text-[32px]">

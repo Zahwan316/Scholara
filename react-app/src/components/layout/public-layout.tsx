@@ -16,6 +16,14 @@ const links = [
 export function PublicLayout() {
   const { user } = useAuth()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -35,7 +43,14 @@ export function PublicLayout() {
         Loncat ke konten
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-[#00559A]/10 bg-[#BFE8FF]/85 backdrop-blur-md">
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-40 transition-colors duration-200',
+          scrolled
+            ? 'bg-[#F8F9FF]/85 backdrop-blur-md shadow-[0_4px_24px_rgba(0,85,154,0.06)]'
+            : 'bg-transparent',
+        )}
+      >
         <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-6 py-3.5">
           <Link to="/" className="flex items-center gap-3 rounded-xl py-1">
             <div className="flex size-10 items-center justify-center rounded-[12px] bg-[#00559A] text-white">
@@ -151,8 +166,8 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="mt-16 border-t border-[#C1C7D4]/40 bg-[#F2F3FB]">
-        <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <footer className="mt-20 bg-gradient-to-b from-[#F8F9FF] via-[#F2F3FB] to-[#F2F3FB]">
+        <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-6 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
               <div className="flex size-10 items-center justify-center rounded-[12px] bg-[#00559A] text-white">
@@ -193,8 +208,8 @@ export function PublicLayout() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-[#C1C7D4]/40">
-          <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-6 py-5 text-[12px] text-[#5C6573] sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-6 py-6 text-[12px] text-[#5C6573] sm:flex-row sm:items-center sm:justify-between">
             <p>Departemen Pendidikan Ilmu Komputer, FPMIPA UPI.</p>
             <p>Metrik publikasi dibaca dari cache lokal.</p>
           </div>

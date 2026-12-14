@@ -50,8 +50,8 @@ export function LecturersPage() {
 
   return (
     <div className="bg-[#F8F9FF]">
-      <section className="border-b border-[#C1C7D4]/40 bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
-        <div className="mx-auto max-w-[1200px] px-6 py-10">
+      <section className="sky-hero-eased">
+        <div className="mx-auto max-w-[1200px] px-6 pt-28 pb-12 sm:pt-32">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-[12px] font-semibold text-[#00559A]">Direktori Akademik</p>
@@ -120,7 +120,7 @@ export function LecturersPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] px-6 py-8">
+      <div className="mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
         <div className="mb-6 flex flex-col gap-3 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3 text-[13px] text-[#414752]">
             <span>

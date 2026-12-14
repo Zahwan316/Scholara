@@ -56,7 +56,7 @@ export function AdminDashboardPage() {
   const queue = data?.sync_queue
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <DashboardGreeting
         actions={
           <>

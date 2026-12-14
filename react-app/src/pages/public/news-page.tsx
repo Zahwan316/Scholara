@@ -28,14 +28,14 @@ export function NewsPage() {
 
   return (
     <div className="bg-[#F8F9FF]">
-      <section className="border-b border-[#DDE2EB] bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
-        <div className="mx-auto max-w-[1200px] px-6 py-10">
+      <section className="sky-hero-eased">
+        <div className="mx-auto max-w-[1200px] px-6 pt-28 pb-12 sm:pt-32">
           <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5C6573] uppercase">Kabar</p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-[36px] font-extrabold tracking-tight text-[#181C21] sm:text-[44px]">Berita Riset</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#414752]">Pengumuman dan agenda kegiatan Departemen Pendidikan Ilmu Komputer UPI.</p>
         </div>
       </section>
-      <div className="mx-auto max-w-[1200px] px-6 py-8">
+      <div className="mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
       <div className="flex flex-col gap-3 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
         <SearchBar
           value={search}
@@ -170,7 +170,7 @@ export function NewsDetailPage() {
   const news = data.data
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <article className="mx-auto w-full max-w-3xl px-6 pt-28 pb-16 sm:pt-32">
       <Link
         to="/berita"
         className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#414752] hover:text-[#00559A]"

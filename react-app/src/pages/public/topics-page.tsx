@@ -39,8 +39,8 @@ export function TopicsPage() {
 
   return (
     <div className="bg-[#F8F9FF]">
-      <section className="border-b border-[#DDE2EB] bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
-        <div className="mx-auto max-w-[1200px] px-6 py-10">
+      <section className="sky-hero-eased">
+        <div className="mx-auto max-w-[1200px] px-6 pt-28 pb-12 sm:pt-32">
           <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5C6573] uppercase">Bimbingan</p>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -59,7 +59,7 @@ export function TopicsPage() {
           </div>
         </div>
       </section>
-      <div className="mx-auto max-w-[1200px] px-6 py-8">
+      <div className="mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
       <div className="grid gap-3 rounded-[24px] border border-[#C1C7D4]/40 bg-white p-4 shadow-sm lg:grid-cols-[1fr_190px_200px]">
         <SearchBar
           value={search}

@@ -73,8 +73,8 @@ export function LecturerDetailPage() {
 
   return (
     <div className="bg-[#F8F9FF]">
-      <section className="border-b border-[#DDE2EB] bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
-        <div className="mx-auto w-full max-w-[1200px] px-6 pt-6 pb-8">
+      <section className="sky-hero-eased">
+        <div className="mx-auto w-full max-w-[1200px] px-6 pt-28 pb-10 sm:pt-32">
           <nav className="mb-5 flex items-center gap-2 text-[12px] text-[#5C6573]" aria-label="Breadcrumb">
             <Link to="/dosen" className="inline-flex items-center gap-1.5 font-medium hover:text-[#00559A]"><ArrowLeft className="size-3.5" /> Staff Members</Link>
             <span>/</span>
@@ -119,7 +119,7 @@ export function LecturerDetailPage() {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[1200px] px-6 py-8">
+      <div className="mx-auto w-full max-w-[1200px] px-6 py-12 lg:py-16">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="rounded-[20px] border border-black/[0.08] bg-white p-5">
             <p className="text-[12px] font-semibold text-[#00559A]">SINTA Overall</p>

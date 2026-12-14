@@ -51,14 +51,14 @@ export function PublicationsPage() {
 
   return (
     <div className="bg-[#F8F9FF]">
-      <section className="border-b border-[#DDE2EB] bg-gradient-to-b from-[#BFE8FF] via-[#E6F5FF] to-[#F8F9FF]">
-        <div className="mx-auto max-w-[1200px] px-6 py-10">
+      <section className="sky-hero-eased">
+        <div className="mx-auto max-w-[1200px] px-6 pt-28 pb-12 sm:pt-32">
           <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5C6573] uppercase">Katalog</p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-[36px] font-extrabold tracking-tight text-[#181C21] sm:text-[44px]">Publikasi Ilmiah</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#414752]">Daftar artikel jurnal dan prosiding dosen dari SINTA, Google Scholar, dan input manual.</p>
         </div>
       </section>
-      <div className="mx-auto max-w-[1200px] px-6 py-8">
+      <div className="mx-auto max-w-[1200px] px-6 py-12 lg:py-16">
       <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:items-start">
         <aside className="rounded-[24px] border border-[#C1C7D4]/40 bg-white p-5 lg:sticky lg:top-24">
           <p className="text-[12px] font-semibold text-[#00559A]">Filter Publikasi</p>
