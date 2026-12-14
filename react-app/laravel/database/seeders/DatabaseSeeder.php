@@ -131,8 +131,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::create([
-            'name' => 'Nadia Putri Ramadhani',
-            'email' => 'nadia@scholara.test',
+            'name' => 'Columbina Hypotalesia',
+            'email' => 'columbina@scholara.test',
             'nim' => '2506612',
             'role' => 'mahasiswa',
             'is_active' => true,
