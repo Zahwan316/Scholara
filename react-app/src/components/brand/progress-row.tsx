@@ -2,9 +2,9 @@ import type { ProgressRow as ProgressRowType } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const toneByKey: Record<string, { bar: string; text: string }> = {
-  sinta_1_2: { bar: 'bg-gradient-to-r from-[#29C7C9] to-[#22B8CF]', text: 'text-[#006EC4]' },
-  scopus: { bar: 'bg-gradient-to-r from-[#F59E0B] to-[#FBBF24]', text: 'text-[#B45309]' },
-  scholar_id: { bar: 'bg-gradient-to-r from-[#00559A] to-[#00559A]', text: 'text-[#00559A]' },
+  sinta_1_2: { bar: 'bg-[#38BDF8]', text: 'text-[#111111]' },
+  scopus: { bar: 'bg-[#FACC15]', text: 'text-[#111111]' },
+  scholar_id: { bar: 'bg-[#4ADE80]', text: 'text-[#111111]' },
 }
 
 export function ProgressRow({
@@ -19,18 +19,18 @@ export function ProgressRow({
   return (
     <div className={cn('space-y-1.5', className)}>
       <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium text-[#2E3440]">{item.label}</span>
-        <span className={cn('font-bold', tone.text)}>
-          {item.key === 'scholar_id' ? `${item.percent}%` : `${item.percent}%`}
+        <span className="font-bold text-[#111111]">{item.label}</span>
+        <span className={cn('font-[family-name:var(--font-mono)] font-bold', tone.text)}>
+          {item.percent}%
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-[#ECEEF5]">
+      <div className="h-3.5 overflow-hidden rounded-[4px] border-2 border-[#111111] bg-[#FFFDF5]">
         <div
-          className={cn('h-full rounded-full transition-all duration-700', tone.bar)}
+          className={cn('h-full border-r-2 border-[#111111] transition-all duration-500', tone.bar)}
           style={{ width: `${item.percent}%` }}
         />
       </div>
-      <div className="flex items-center justify-between text-[10px] text-[#5C6573]">
+      <div className="flex items-center justify-between font-[family-name:var(--font-mono)] text-[10px] font-medium text-[#4B5563]">
         <span>
           {item.current} dari {item.target} {item.key === 'scholar_id' ? 'dosen' : 'target'}
         </span>
@@ -52,17 +52,20 @@ export function QuotaBar({
   const value = quota ? Math.min(100, Math.round((approved / quota) * 100)) : 0
   const bar =
     tone === 'teal'
-      ? 'bg-gradient-to-r from-[#29C7C9] to-[#22B8CF]'
+      ? 'bg-[#4ADE80]'
       : tone === 'amber'
-        ? 'bg-gradient-to-r from-[#F59E0B] to-[#FBBF24]'
-        : 'bg-gradient-to-r from-[#00559A] to-[#00559A]'
+        ? 'bg-[#FACC15]'
+        : 'bg-[#38BDF8]'
 
   return (
     <div className="space-y-1.5">
-      <div className="h-2 overflow-hidden rounded-full bg-[#ECEEF5]">
-        <div className={cn('h-full rounded-full transition-all duration-700', bar)} style={{ width: `${value}%` }} />
+      <div className="h-3 overflow-hidden rounded-[4px] border-2 border-[#111111] bg-[#FFFDF5]">
+        <div
+          className={cn('h-full transition-all duration-500', value > 0 && 'border-r-2 border-[#111111]', bar)}
+          style={{ width: `${value}%` }}
+        />
       </div>
-      <p className="text-[11px] text-[#5C6573]">
+      <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium text-[#4B5563]">
         {approved}/{quota} mahasiswa · sisa {Math.max(quota - approved, 0)} kuota
       </p>
     </div>

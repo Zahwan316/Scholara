@@ -4,7 +4,6 @@ import {
   BookOpen,
   CalendarDays,
   ClipboardList,
-  ExternalLink,
   FileText,
   GraduationCap,
   Quote,
@@ -22,6 +21,7 @@ import { ErrorState, LoadingRows } from '@/components/brand/states'
 import { QuickAction } from '@/components/brand/quick-action'
 import { DashboardGreeting } from '@/components/layout/app-shell'
 import { SyncButton } from '@/components/app/sync-button'
+import { PublicationExternalBadges, PublicationTitleLink } from '@/components/app/publication-links'
 import { api, getErrorMessage } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 import { firstName, formatDate, formatDecimal, formatNumber, relativeTime, statusLabels } from '@/lib/format'
@@ -183,23 +183,16 @@ export function DosenDashboardPage() {
                             ) : null}
                           </div>
                           <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
-                            {publication.link ? (
-                              <a
-                                href={publication.link}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-start gap-1 hover:text-[#00559A]"
-                              >
-                                {publication.title}
-                                <ExternalLink className="mt-0.5 size-2.5 shrink-0 opacity-50" />
-                              </a>
-                            ) : (
-                              publication.title
-                            )}
+                            <PublicationTitleLink publication={publication} fallbackLecturer={data.lecturer} />
                           </p>
                           <p className="truncate text-[10px] text-[#5C6573]">
                             {publication.venue} · {publication.citations} sitasi
                           </p>
+                          <PublicationExternalBadges
+                            publication={publication}
+                            fallbackLecturer={data.lecturer}
+                            className="mt-1.5"
+                          />
                         </div>
                       </div>
                     ))

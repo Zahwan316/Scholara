@@ -3,12 +3,12 @@ import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const toneClasses = {
-  indigo: 'bg-[#E6F5FF] text-[#00559A]',
-  teal: 'bg-[#E8F7F0] text-[#15803D]',
-  amber: 'bg-[#FEF3C7] text-[#B45309]',
-  rose: 'bg-[#FFDAD6] text-[#BA1A1A]',
-  sky: 'bg-[#E6F5FF] text-[#00559A]',
-  violet: 'bg-[#F2F3FB] text-[#414752]',
+  indigo: 'bg-[#38BDF8] text-[#111111]',
+  teal: 'bg-[#4ADE80] text-[#111111]',
+  amber: 'bg-[#FACC15] text-[#111111]',
+  rose: 'bg-[#FB7185] text-[#111111]',
+  sky: 'bg-[#38BDF8] text-[#111111]',
+  violet: 'bg-[#C084FC] text-[#111111]',
 }
 
 export function MetricTile({
@@ -30,26 +30,37 @@ export function MetricTile({
 }) {
   return (
     <div
+      data-ui="kpi-card"
       className={cn(
-        'rounded-[20px] border border-black/[0.08] bg-white p-5 shadow-[0_1px_3px_rgba(0,85,154,0.05)]',
+        'rounded-[6px] border-2 border-[#111111] bg-white p-5 shadow-[4px_4px_0px_#111111]',
         className,
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="text-[12px] font-semibold text-[#414752]">
+        <span className="font-[family-name:var(--font-mono)] text-[11px] font-bold tracking-wide text-[#4B5563] uppercase">
           {label}
         </span>
-        <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-[12px]', toneClasses[tone])}>
-          <Icon className="size-4" aria-hidden="true" />
+        <span
+          data-ui="kpi-icon"
+          className={cn(
+            'flex size-9 shrink-0 items-center justify-center rounded-[4px] border-2 border-[#111111]',
+            toneClasses[tone],
+          )}
+        >
+          <Icon className="size-4" strokeWidth={2.5} aria-hidden="true" />
         </span>
       </div>
       <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="font-[family-name:var(--font-display)] text-[28px] leading-none font-extrabold tracking-tight tabular-nums text-[#181C21]">
+        <span className="font-[family-name:var(--font-display)] text-[30px] leading-none font-extrabold tracking-tight tabular-nums text-[#111111]">
           {typeof value === 'number' ? formatNumber(value) : value}
         </span>
-        {suffix ? <span className="text-[12px] font-medium text-[#5C6573]">{suffix}</span> : null}
+        {suffix ? (
+          <span className="font-[family-name:var(--font-mono)] text-[12px] font-bold text-[#4B5563]">
+            {suffix}
+          </span>
+        ) : null}
       </div>
-      {note ? <p className="mt-2 text-[12px] leading-5 text-[#414752]">{note}</p> : null}
+      {note ? <p className="mt-2 text-[12px] leading-5 font-medium text-[#4B5563]">{note}</p> : null}
     </div>
   )
 }
@@ -70,8 +81,9 @@ export function MetricStrip({
 }) {
   return (
     <div
+      data-ui="kpi-card"
       className={cn(
-        'grid gap-3',
+        'grid gap-4',
         columns === 2 && 'grid-cols-2',
         columns === 3 && 'grid-cols-2 lg:grid-cols-3',
         columns === 4 && 'grid-cols-2 xl:grid-cols-4',

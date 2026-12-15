@@ -76,6 +76,8 @@ export interface Publication {
     display_name: string
     nidn: string
     photo_url: string | null
+    sinta_id?: string | null
+    scholar_id?: string | null
     kbk: Pick<Kbk, 'id' | 'name' | 'color_tag'> | null
   } | null
 }

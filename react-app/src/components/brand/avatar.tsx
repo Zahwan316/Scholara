@@ -26,14 +26,14 @@ export function PersonAvatar({
   return (
     <Avatar
       className={cn(
-        'shrink-0 border border-[#00559A]/15 bg-[#E9F3FC] shadow-[0_2px_8px_rgba(0,85,154,0.08)]',
+        'shrink-0 rounded-[4px] border-2 border-[#111111] bg-[#38BDF8] shadow-[3px_3px_0px_#111111]',
         sizeClasses[size],
-        ring && 'ring-2 ring-white ring-offset-2 ring-offset-[#E9F3FC]',
+        ring && 'ring-2 ring-[#FACC15] ring-offset-2 ring-offset-white',
         className,
       )}
     >
-      {src ? <AvatarImage src={src} alt={name} className="object-cover" /> : null}
-      <AvatarFallback className="bg-[#E9F3FC] p-0">
+      {src ? <AvatarImage src={src} alt={name} className="rounded-[2px] object-cover" /> : null}
+      <AvatarFallback className="rounded-[2px] bg-[#38BDF8] p-0">
         <img src="/user.svg" alt="" width={96} height={96} className="size-full object-cover" />
       </AvatarFallback>
     </Avatar>

@@ -10,7 +10,15 @@ import { Button } from '@/components/ui/button'
 import { Field, FormGrid, SelectInput, TextArea, TextInput } from '@/components/app/form'
 import { api, getErrorMessage } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
-import { formatDate, formatDecimal, formatNumber } from '@/lib/format'
+import {
+  formatDate,
+  formatDecimal,
+  formatNumber,
+  getLecturerOrcidUrl,
+  getLecturerScholarUrl,
+  getLecturerScopusUrl,
+  getLecturerSintaUrl,
+} from '@/lib/format'
 
 const positions = ['Asisten Ahli', 'Lektor', 'Lektor Kepala', 'Guru Besar']
 const titles = ['', 'Dr.', 'Prof. Dr.', 'Prof.', 'Dr. Eng.']
@@ -253,22 +261,42 @@ export function DosenProfilePage() {
             <div className="mt-4 space-y-2">
               {lecturer.sinta_id ? (
                 <a
-                  href={`https://sinta.kemdiktisaintek.go.id/authors/profile/${lecturer.sinta_id}`}
+                  href={getLecturerSintaUrl(lecturer.sinta_id)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-[#DDE2EB] px-3 py-2 text-[10.5px] font-semibold text-[#00559A] hover:bg-[#F2F3FB]"
+                  className="flex items-center justify-between rounded-[4px] border-2 border-[#111111] bg-[#38BDF8] px-3 py-2 text-[11px] font-bold text-[#111111] shadow-[2px_2px_0px_#111111]"
                 >
                   Buka profil SINTA <ExternalLink className="size-3" />
                 </a>
               ) : null}
               {lecturer.scholar_id ? (
                 <a
-                  href={`https://scholar.google.com/citations?user=${lecturer.scholar_id}`}
+                  href={getLecturerScholarUrl(lecturer.scholar_id)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-[#DDE2EB] px-3 py-2 text-[10.5px] font-semibold text-[#00559A] hover:bg-[#F4FEFD]"
+                  className="flex items-center justify-between rounded-[4px] border-2 border-[#111111] bg-[#4ADE80] px-3 py-2 text-[11px] font-bold text-[#111111] shadow-[2px_2px_0px_#111111]"
                 >
                   Buka profil Google Scholar <ExternalLink className="size-3" />
+                </a>
+              ) : null}
+              {lecturer.scopus_id ? (
+                <a
+                  href={getLecturerScopusUrl(lecturer.scopus_id)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-[4px] border-2 border-[#111111] bg-[#FACC15] px-3 py-2 text-[11px] font-bold text-[#111111] shadow-[2px_2px_0px_#111111]"
+                >
+                  Buka profil Scopus <ExternalLink className="size-3" />
+                </a>
+              ) : null}
+              {lecturer.orcid ? (
+                <a
+                  href={getLecturerOrcidUrl(lecturer.orcid)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-[4px] border-2 border-[#111111] bg-white px-3 py-2 text-[11px] font-bold text-[#111111] shadow-[2px_2px_0px_#111111]"
+                >
+                  Buka ORCID <ExternalLink className="size-3" />
                 </a>
               ) : null}
             </div>

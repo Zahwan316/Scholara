@@ -1,14 +1,28 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./styles/themes.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
-    --font-sans: 'Radio Canada Big', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, monospace;
-    --font-heading: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+    /* Neo-Brutalism Tokens (design.md) */
+    --color-brutal-canvas: #FFFDF5;
+    --color-brutal-surface: #FFFFFF;
+    --color-brutal-ink: #111111;
+    --color-brutal-muted: #4B5563;
+    --color-brutal-blue: #38BDF8;
+    --color-brutal-yellow: #FACC15;
+    --color-brutal-mint: #4ADE80;
+    --color-brutal-violet: #C084FC;
+    --color-brutal-coral: #FB7185;
+    --color-brutal-orange: #FB923C;
+
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -40,78 +54,49 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    /* design.md tokens */
-    --color-sky-hero: #BFE8FF;
-    --color-sky-hero-soft: #E6F5FF;
-    --color-cta-sky: #006EC4;
-    --color-tint-mint: #E8F7F0;
-    --color-tint-sky: #E9F3FC;
-    --color-tint-lavender: #EFEBF9;
-    --color-accent-gold: #D97706;
-    --color-success: #15803D;
-    --color-warning: #B45309;
-    --color-light-primary: #00559A;
-    --color-light-primary-container: #006EC4;
-    --color-light-secondary: #476082;
-    --color-light-surface: #F8F9FF;
-    --color-light-surface-lowest: #FFFFFF;
-    --color-light-surface-low: #F2F3FB;
-    --color-light-surface-container: #ECEEF5;
-    --color-light-on-surface: #181C21;
-    --color-light-on-surface-variant: #414752;
-    --color-light-outline-variant: #C1C7D4;
-    /* compat aliases used across existing components */
-    --color-canvas: #F8F9FF;
-    --color-brand: #00559A;
-    --color-brand-strong: #003F73;
-    --color-teal-accent: #006EC4;
-    --color-cyan-accent: #476082;
-    --color-ink: #181C21;
-    --color-ink-soft: #414752;
-    --color-ink-muted: #5C6573;
-    --color-line: #C1C7D4;
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
-    --radius-2xl: 24px;
-    --radius-3xl: 28px;
-    --radius-4xl: 32px;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 6px;
+    --radius-xl: 6px;
+    --radius-2xl: 6px;
+    --radius-3xl: 6px;
+    --radius-4xl: 6px;
 }
 
 :root {
-    --background: #F8F9FF;
-    --foreground: #181C21;
+    --background: #FFFDF5;
+    --foreground: #111111;
     --card: #FFFFFF;
-    --card-foreground: #181C21;
+    --card-foreground: #111111;
     --popover: #FFFFFF;
-    --popover-foreground: #181C21;
-    --primary: #00559A;
-    --primary-foreground: #FFFFFF;
-    --secondary: #F2F3FB;
-    --secondary-foreground: #181C21;
-    --muted: #F2F3FB;
-    --muted-foreground: #414752;
-    --accent: #E9F3FC;
-    --accent-foreground: #00559A;
-    --destructive: #BA1A1A;
-    --border: #D7DCE6;
-    --input: #C1C7D4;
-    --ring: #00559A;
-    --chart-1: #00559A;
-    --chart-2: #006EC4;
-    --chart-3: #D97706;
-    --chart-4: #15803D;
-    --chart-5: #476082;
-    --radius: 12px;
+    --popover-foreground: #111111;
+    --primary: #38BDF8;
+    --primary-foreground: #111111;
+    --secondary: #FACC15;
+    --secondary-foreground: #111111;
+    --muted: #FFFDF5;
+    --muted-foreground: #4B5563;
+    --accent: #FACC15;
+    --accent-foreground: #111111;
+    --destructive: #FB7185;
+    --border: #111111;
+    --input: #111111;
+    --ring: #111111;
+    --chart-1: #38BDF8;
+    --chart-2: #4ADE80;
+    --chart-3: #C084FC;
+    --chart-4: #FACC15;
+    --chart-5: #FB923C;
+    --radius: 6px;
     --sidebar: #FFFFFF;
-    --sidebar-foreground: #181C21;
-    --sidebar-primary: #00559A;
-    --sidebar-primary-foreground: #FFFFFF;
-    --sidebar-accent: #E9F3FC;
-    --sidebar-accent-foreground: #00559A;
-    --sidebar-border: #DDE2EB;
-    --sidebar-ring: #00559A;
+    --sidebar-foreground: #111111;
+    --sidebar-primary: #38BDF8;
+    --sidebar-primary-foreground: #111111;
+    --sidebar-accent: #FACC15;
+    --sidebar-accent-foreground: #111111;
+    --sidebar-border: #111111;
+    --sidebar-ring: #111111;
 }
 
 @layer base {
@@ -119,19 +104,21 @@
     html { @apply font-sans; scroll-behavior: smooth; overflow-x: clip; }
     body {
         @apply bg-background text-foreground antialiased;
-        font-feature-settings: "ss01", "cv11";
+        background-color: #FFFDF5;
+        color: #111111;
         line-height: 1.5;
         overflow-x: clip;
     }
     code, pre, kbd, .font-mono, .font-mono-id {
+        font-family: var(--font-mono);
         font-variant-numeric: tabular-nums slashed-zero;
     }
     h1, h2, h3, .font-heading {
         font-family: var(--font-display);
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
     }
     .grid > * { min-width: 0; }
-    ::selection { background: #D6E8F8; color: #003F73; }
+    ::selection { background: #FACC15; color: #111111; }
     a[href],
     button:not(:disabled),
     summary,
@@ -151,7 +138,7 @@
         cursor: not-allowed;
     }
     :focus-visible {
-        outline: 2px solid #00559A;
+        outline: 2px solid #111111;
         outline-offset: 2px;
     }
 }
@@ -166,74 +153,91 @@
 }
 
 @layer utilities {
-    /* Compat: old class name, now maps to design.md light surface */
-    .bg-\[\#FAFAF8\] {
-        background-color: #F8F9FF;
-        background-image: none;
-    }
-
+    /* Neo-Brutalism core surfaces & shadows */
     .bento-card {
-        @apply rounded-[24px] bg-white;
-        border: 1px solid rgba(24, 28, 33, 0.08);
-        box-shadow: 0 1px 3px rgba(0, 85, 154, 0.05);
+        @apply rounded-[6px] bg-white;
+        border: 2px solid #111111;
+        box-shadow: 4px 4px 0px #111111;
     }
-    .bento-card-hover { @apply transition-all duration-150; }
+    .bento-card-hover {
+        @apply transition-all duration-150;
+    }
     .bento-card-hover:hover {
-        box-shadow: 0 10px 26px rgba(0, 85, 154, 0.08);
-        border-color: rgba(0, 85, 154, 0.22);
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #111111;
         background-color: #FFFFFF;
     }
+    .brutal-hero {
+        @apply rounded-[6px] bg-white;
+        border: 3px solid #111111;
+        box-shadow: 6px 6px 0px #111111;
+    }
+    .brutal-btn {
+        border: 2px solid #111111;
+        box-shadow: 3px 3px 0px #111111;
+        transition: all 0.15s ease;
+    }
+    .brutal-btn:hover:not(:disabled) {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #111111;
+    }
+    .brutal-dots {
+        background-color: #FFFDF5;
+        background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
     .sky-hero-eased {
-        background-image: linear-gradient(
-            180deg,
-            #BFE8FF 0%,
-            #CEEFFF 28%,
-            #E6F5FF 64%,
-            #F8F9FF 100%
-        );
+        background-color: #FFFDF5;
+        background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
+        background-size: 18px 18px;
     }
 
-    /* Compat text/border utilities used in existing code */
-    .text-\[\#1F5C45\] { color: #00559A; background-image: none; -webkit-background-clip: unset; background-clip: unset; }
-    .text-\[\#184735\] { color: #003F73; }
-    .text-\[\#1A4D3A\] { color: #00559A; }
-    .text-\[\#1C1C1A\] { color: #181C21; }
-    .text-\[\#3A3A37\] { color: #2E3440; }
-    .text-\[\#5C5C58\] { color: #414752; }
-    .text-\[\#6B7280\], .text-\[\#7A7A76\], .text-\[\#6B7C74\] { color: #5C6573; }
-    .bg-\[\#1F5C45\] { background-color: #00559A; }
-    .bg-\[\#184735\] { background-color: #003F73; }
-    .bg-\[\#EDF5F1\], .bg-\[\#F4F8F6\] { background-color: #E9F3FC; }
-    .bg-\[\#FCFCFA\] { background-color: #F8F9FF; }
-    .border-\[\#E4E3DE\], .border-\[\#EBEAE6\], .border-\[\#E6E5E1\] { border-color: #DDE2EB; }
-    .border-\[\#DAD9D4\] { border-color: #C1C7D4; }
-    .border-\[\#C9D9D1\], .border-\[\#DCE8E2\], .border-\[\#BFD4CA\] { border-color: #B9CCE2; }
-    .hover\:bg-\[\#184735\]:hover { background-color: #00457D; }
-    .hover\:bg-\[\#EDF5F1\]:hover, .hover\:bg-\[\#F7FAF8\]:hover { background-color: #E9F3FC; }
-    .hover\:text-\[\#1A4D3A\]:hover, .hover\:text-\[\#1F5C45\]:hover { color: #00559A; }
-    .hover\:border-\[\#C9D9D1\]:hover, .hover\:border-\[\#BFD4CA\]:hover { border-color: #9BB6D6; }
-    .focus\:border-\[\#1F5C45\]:focus { border-color: #00559A; }
-    .focus\:ring-\[\#1F5C45\]\/10:focus { --tw-ring-color: rgb(0 85 154 / 0.12); }
-    .focus-visible\:ring-\[\#1F5C45\]\/30:focus-visible { --tw-ring-color: rgb(0 85 154 / 0.30); }
-    .placeholder\:text-\[\#A8A8A3\]::placeholder { color: #7A8594; }
-    .ring-offset-\[\#EDF5F1\] { --tw-ring-offset-color: #E9F3FC; }
+    /* Compat mappings to Neo-Brutalism palette (only when neobrutalism is active) */
+    [data-theme="neobrutalism"] .bg-\[\#F8F9FF\],
+    [data-theme="neobrutalism"] .bg-\[\#FAFAF8\],
+    [data-theme="neobrutalism"] .bg-\[\#FCFCFA\],
+    [data-theme="neobrutalism"] .bg-\[\#F2F3FB\] {
+        background-color: #FFFDF5;
+    }
+    [data-theme="neobrutalism"] .bg-\[\#E9F3FC\],
+    [data-theme="neobrutalism"] .bg-\[\#E6F5FF\],
+    [data-theme="neobrutalism"] .bg-\[\#EDF5F1\],
+    [data-theme="neobrutalism"] .bg-\[\#F4F8F6\] {
+        background-color: #E0F2FE;
+    }
+    [data-theme="neobrutalism"] .bg-\[\#E8F7F0\] { background-color: #DCFCE7; }
+    [data-theme="neobrutalism"] .bg-\[\#FEF3C7\] { background-color: #FACC15; }
+    [data-theme="neobrutalism"] .text-\[\#181C21\],
+    [data-theme="neobrutalism"] .text-\[\#1C1C1A\],
+    [data-theme="neobrutalism"] .text-\[\#2E3440\] { color: #111111; }
+    [data-theme="neobrutalism"] .text-\[\#414752\],
+    [data-theme="neobrutalism"] .text-\[\#5C6573\],
+    [data-theme="neobrutalism"] .text-\[\#5C5C58\],
+    [data-theme="neobrutalism"] .text-\[\#6B7280\],
+    [data-theme="neobrutalism"] .text-\[\#7A8594\] {
+        color: #4B5563;
+    }
+    [data-theme="neobrutalism"] .text-\[\#00559A\],
+    [data-theme="neobrutalism"] .text-\[\#006EC4\],
+    [data-theme="neobrutalism"] .text-\[\#003F73\] {
+        color: #111111;
+    }
+    [data-theme="neobrutalism"] .border-\[\#E6E8EF\],
+    [data-theme="neobrutalism"] .border-\[\#DDE2EB\],
+    [data-theme="neobrutalism"] .border-\[\#E4E3DE\],
+    [data-theme="neobrutalism"] .border-\[\#EBEAE6\],
+    [data-theme="neobrutalism"] .border-\[\#C1C7D4\],
+    [data-theme="neobrutalism"] .border-\[\#D7DCE6\] {
+        border-color: #111111;
+    }
     .font-mono-id { font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
-
-    .text-gradient-teal { background-image: none; -webkit-background-clip: unset; background-clip: unset; color: #006EC4; }
-    .bg-gradient-brand { background-image: none; background-color: #00559A; }
-    .bg-gradient-teal { background-image: none; background-color: #006EC4; }
-    .border-gradient-brand { border: 1px solid #B9CCE2; background: #FFFFFF; }
-    .pill { border-radius: 9999px; }
-    .glow-orb { box-shadow: none; }
-    .ring-soft { box-shadow: inset 0 0 0 1px #DDE2EB; }
     .scrollbar-soft::-webkit-scrollbar { width: 6px; height: 6px; }
-    .scrollbar-soft::-webkit-scrollbar-thumb { background: #C1C7D4; border-radius: 9999px; }
-    .scrollbar-soft::-webkit-scrollbar-track { background: transparent; }
-    .animate-float { animation: none; }
-    .animate-rise { animation: rise 0.25s ease-out both; }
+    .scrollbar-soft::-webkit-scrollbar-thumb { background: #111111; border-radius: 0px; }
+    .scrollbar-soft::-webkit-scrollbar-track { background: #FFFDF5; }
+    .animate-rise { animation: rise 0.2s ease-out both; }
 }
 
 @keyframes rise {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }

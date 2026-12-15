@@ -22,7 +22,15 @@ import {
 import { StatusPill } from '@/components/brand/status-pill'
 import { SyncButton } from '@/components/app/sync-button'
 import { api, getErrorMessage } from '@/lib/api'
-import { formatDate, formatNumber, relativeTime, statusLabels } from '@/lib/format'
+import {
+  formatDate,
+  formatNumber,
+  getLecturerScholarUrl,
+  getLecturerScopusUrl,
+  getLecturerSintaUrl,
+  relativeTime,
+  statusLabels,
+} from '@/lib/format'
 import type { SyncLog } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -99,22 +107,20 @@ export function DosenSyncPage() {
               <ConnectionRow
                 label="SINTA"
                 value={lecturer.sinta_id}
-                href={
-                  lecturer.sinta_id
-                    ? `https://sinta.kemdiktisaintek.go.id/authors/profile/${lecturer.sinta_id}`
-                    : undefined
-                }
+                href={lecturer.sinta_id ? getLecturerSintaUrl(lecturer.sinta_id) : undefined}
                 tone="indigo"
               />
               <ConnectionRow
                 label="Google Scholar"
                 value={lecturer.scholar_id}
-                href={
-                  lecturer.scholar_id
-                    ? `https://scholar.google.com/citations?user=${lecturer.scholar_id}`
-                    : undefined
-                }
+                href={lecturer.scholar_id ? getLecturerScholarUrl(lecturer.scholar_id) : undefined}
                 tone="teal"
+              />
+              <ConnectionRow
+                label="Scopus"
+                value={lecturer.scopus_id ?? null}
+                href={lecturer.scopus_id ? getLecturerScopusUrl(lecturer.scopus_id) : undefined}
+                tone="blue"
               />
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2">
@@ -239,7 +245,7 @@ function ConnectionRow({
   label: string
   value: string | null
   href?: string
-  tone: 'indigo' | 'teal'
+  tone: 'indigo' | 'teal' | 'blue'
 }) {
   return (
     <div className="flex items-center justify-between rounded-xl border border-[#E6E8EF] px-3 py-2">
@@ -247,7 +253,7 @@ function ConnectionRow({
         <span
           className={cn(
             'size-2 rounded-md',
-            tone === 'indigo' ? 'bg-[#00559A]' : 'bg-[#14B8A6]',
+            tone === 'indigo' ? 'bg-[#00559A]' : tone === 'blue' ? 'bg-[#2563EB]' : 'bg-[#14B8A6]',
           )}
         />
         <div>

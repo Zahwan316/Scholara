@@ -7,6 +7,7 @@ import { AppShell } from '@/components/layout/app-shell'
 import { PublicLayout } from '@/components/layout/public-layout'
 import { RequireAuth } from '@/components/app/require-auth'
 import { AuthProvider } from '@/lib/auth'
+import { ThemeProvider } from '@/lib/theme'
 import { HomePage } from '@/pages/public/home-page'
 import { LecturersPage } from '@/pages/public/lecturers-page'
 import { LecturerDetailPage } from '@/pages/public/lecturer-detail-page'
@@ -73,8 +74,9 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <BrowserRouter>
+      <ThemeProvider>
+        <AuthProvider>
+          <BrowserRouter>
           <Routes>
             <Route element={<PublicLayout />}>
               <Route index element={<HomePage />} />
@@ -142,8 +144,9 @@ export default function App() {
             </Route>
           </Routes>
           <Toaster richColors position="top-right" />
-        </BrowserRouter>
-      </AuthProvider>
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   )
 }

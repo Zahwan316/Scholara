@@ -17,24 +17,24 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-5 rounded-[24px] bg-gradient-to-b from-[#E6F5FF]/80 to-white p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between',
+        'brutal-hero flex flex-col gap-5 bg-white p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between',
         className,
       )}
     >
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="mb-1 text-[12px] font-semibold tracking-[0.04em] text-[#00559A]">
+          <span className="mb-2 inline-block rounded-[4px] border-2 border-[#111111] bg-[#FACC15] px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] font-bold text-[#111111] uppercase">
             {eyebrow}
-          </p>
+          </span>
         ) : null}
-        <h1 className="font-[family-name:var(--font-display)] text-[24px] leading-tight font-extrabold tracking-tight text-[#181C21] sm:text-[30px]">
+        <h1 className="font-[family-name:var(--font-display)] text-[24px] leading-tight font-extrabold tracking-tight text-[#111111] uppercase sm:text-[30px]">
           {title}
         </h1>
         {subtitle ? (
-          <p className="mt-1.5 max-w-2xl text-[14px] leading-6 text-[#414752]">{subtitle}</p>
+          <p className="mt-1.5 max-w-2xl text-[14px] leading-6 font-medium text-[#4B5563]">{subtitle}</p>
         ) : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-2.5">{actions}</div> : null}
     </div>
   )
 }

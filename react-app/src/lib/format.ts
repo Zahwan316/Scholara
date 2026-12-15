@@ -160,3 +160,84 @@ export function roleHome(role: string): string {
       return '/'
   }
 }
+
+export interface PublicationLinkTarget {
+  title: string
+  link?: string | null
+  source?: string | null
+  is_scopus?: boolean
+  lecturer?: {
+    display_name?: string | null
+    sinta_id?: string | null
+    scholar_id?: string | null
+  } | null
+}
+
+export function getLecturerSintaUrl(sintaId: string): string {
+  return `https://sinta.kemdiktisaintek.go.id/authors/profile/${encodeURIComponent(sintaId.trim())}`
+}
+
+export function getLecturerScholarUrl(scholarId: string): string {
+  return `https://scholar.google.com/citations?user=${encodeURIComponent(scholarId.trim())}&hl=id`
+}
+
+export function getLecturerScopusUrl(scopusId: string): string {
+  return `https://www.scopus.com/authid/detail.uri?authorId=${encodeURIComponent(scopusId.trim())}`
+}
+
+export function getLecturerOrcidUrl(orcid: string): string {
+  return `https://orcid.org/${encodeURIComponent(orcid.trim())}`
+}
+
+/**
+ * Direct Google Scholar URL for a publication (never 404s or opens an author profile).
+ */
+export function getScholarPublicationUrl(
+  publication: PublicationLinkTarget,
+  _fallbackLecturer?: { display_name?: string | null; scholar_id?: string | null } | null,
+): string {
+  const link = publication.link?.trim()
+  if (link && /^https:\/\/scholar\.google\.com\/scholar\?/i.test(link)) {
+    return link
+  }
+  return `https://scholar.google.com/scholar?q=${encodeURIComponent(publication.title)}`
+}
+
+/**
+ * Direct SINTA / Scopus URL for the publication itself (never directs to the lecturer's profile).
+ */
+export function getSintaPublicationUrl(
+  publication: PublicationLinkTarget,
+  _fallbackLecturer?: { display_name?: string | null; sinta_id?: string | null } | null,
+): string {
+  const link = publication.link?.trim()
+  if (
+    link &&
+    /^https?:\/\//i.test(link) &&
+    !/\/authors\/profile\//i.test(link) &&
+    !/^https:\/\/scholar\.google\.com\//i.test(link)
+  ) {
+    return link
+  }
+  if (publication.is_scopus || publication.source === 'sinta') {
+    return `https://sinta.kemdiktisaintek.go.id/scopus?q=${encodeURIComponent(publication.title)}`
+  }
+  return `https://sinta.kemdiktisaintek.go.id/journals?q=${encodeURIComponent(publication.title)}`
+}
+
+/**
+ * Primary direct URL when clicking a publication title: SINTA for sinta-sourced items, Scholar otherwise.
+ */
+export function getPrimaryPublicationUrl(
+  publication: PublicationLinkTarget,
+  fallbackLecturer?: {
+    display_name?: string | null
+    sinta_id?: string | null
+    scholar_id?: string | null
+  } | null,
+): string {
+  if (publication.source === 'sinta') {
+    return getSintaPublicationUrl(publication, fallbackLecturer)
+  }
+  return getScholarPublicationUrl(publication, fallbackLecturer)
+}

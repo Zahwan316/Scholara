@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpen, ExternalLink, Pencil, Plus, Star, Trash2 } from 'lucide-react'
+import { BookOpen, Pencil, Plus, Star, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/brand/page-header'
 import { SourceBadge } from '@/components/brand/status-pill'
@@ -23,7 +23,9 @@ import {
 } from '@/components/ui/table'
 import { ConfirmDialog, SearchBar } from '@/components/app/primitives'
 import { Field, FormGrid, SelectInput, TextInput } from '@/components/app/form'
+import { PublicationExternalBadges, PublicationTitleLink } from '@/components/app/publication-links'
 import { api, getErrorMessage } from '@/lib/api'
+import { useAuth } from '@/lib/auth'
 import type { Publication } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -52,6 +54,7 @@ const emptyForm = (): FormState => ({
 })
 
 export function DosenPublicationsPage() {
+  const { user } = useAuth()
   const queryClient = useQueryClient()
   const [search, setSearch] = useState('')
   const [sourceFilter, setSourceFilter] = useState('')
@@ -272,23 +275,19 @@ export function DosenPublicationsPage() {
                           </button>
                           <div className="min-w-0">
                             <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
-                              {publication.link ? (
-                                <a
-                                  href={publication.link}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-start gap-1 hover:text-[#00559A]"
-                                >
-                                  {publication.title}
-                                  <ExternalLink className="mt-0.5 size-2.5 shrink-0 opacity-50" />
-                                </a>
-                              ) : (
-                                publication.title
-                              )}
+                              <PublicationTitleLink
+                                publication={publication}
+                                fallbackLecturer={user?.lecturer}
+                              />
                             </p>
                             <p className="mt-0.5 truncate text-[10px] text-[#5C6573]">
                               {publication.venue}
                             </p>
+                            <PublicationExternalBadges
+                              publication={publication}
+                              fallbackLecturer={user?.lecturer}
+                              className="mt-1.5"
+                            />
                           </div>
                         </div>
                       </TableCell>

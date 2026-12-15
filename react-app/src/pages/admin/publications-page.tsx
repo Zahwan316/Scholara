@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/table'
 import { ConfirmDialog, SearchBar } from '@/components/app/primitives'
 import { Field, FormGrid, SelectInput, TextInput } from '@/components/app/form'
+import { PublicationExternalBadges, PublicationTitleLink } from '@/components/app/publication-links'
 import { api, getErrorMessage } from '@/lib/api'
 import type { Publication } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -276,11 +277,12 @@ export function AdminPublicationsPage() {
                           </button>
                           <div className="min-w-0">
                             <p className="line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#181C21]">
-                              {publication.title}
+                              <PublicationTitleLink publication={publication} />
                             </p>
                             <p className="mt-0.5 truncate text-[10px] text-[#5C6573]">
                               {publication.lecturer?.display_name} · {publication.venue}
                             </p>
+                            <PublicationExternalBadges publication={publication} className="mt-1.5" />
                           </div>
                         </div>
                       </TableCell>

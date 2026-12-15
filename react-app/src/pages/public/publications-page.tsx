@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router-dom'
-import { BookOpen, ExternalLink, Filter, Quote, SearchX } from 'lucide-react'
+import { BookOpen, Filter, Quote, SearchX } from 'lucide-react'
 import { EmptyState, ErrorState, LoadingRows } from '@/components/brand/states'
 import { SourceBadge } from '@/components/brand/status-pill'
 import { SelectInput } from '@/components/app/form'
 import { SearchBar } from '@/components/app/primitives'
+import { PublicationExternalBadges, PublicationTitleLink } from '@/components/app/publication-links'
 import { api } from '@/lib/api'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -118,19 +119,7 @@ export function PublicationsPage() {
                     ) : null}
                   </div>
                   <h3 className="mt-2 font-[family-name:var(--font-display)] text-[15px] leading-snug font-bold text-[#181C21]">
-                    {publication.link ? (
-                      <a
-                        href={publication.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-start gap-1 hover:text-[#00559A]"
-                      >
-                        {publication.title}
-                        <ExternalLink className="mt-0.5 size-3 shrink-0 opacity-50" />
-                      </a>
-                    ) : (
-                      publication.title
-                    )}
+                    <PublicationTitleLink publication={publication} />
                   </h3>
                   <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#414752]">
                     <Link
@@ -142,6 +131,7 @@ export function PublicationsPage() {
                     <span className="text-[#D1D5DB]">·</span>
                     <span>{publication.venue}</span>
                   </p>
+                  <PublicationExternalBadges publication={publication} className="mt-2" />
                 </div>
                 <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
                   <div className="rounded-xl bg-[#F8F9FF] px-3 py-1.5 text-center">

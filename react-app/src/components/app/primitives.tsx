@@ -25,13 +25,13 @@ export function SearchBar({
 }) {
   return (
     <div className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[#5C6573]" aria-hidden="true" />
+      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#111111]" strokeWidth={2.5} aria-hidden="true" />
       <Input
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-11 rounded-full border-[#C1C7D4]/70 bg-white pl-10 pr-4 text-[13px] text-[#181C21] placeholder:text-[#5C6573]"
+        className="h-11 rounded-[4px] border-2 border-[#111111] bg-white pl-10 pr-4 text-[13px] font-medium text-[#111111] shadow-[3px_3px_0px_#111111] placeholder:text-[#4B5563] focus-visible:shadow-[3px_3px_0px_#38BDF8]"
       />
     </div>
   )
@@ -56,15 +56,15 @@ export function ConfirmDialog({
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="rounded-lg">
+      <AlertDialogContent className="rounded-[6px] border-2 border-[#111111] bg-white shadow-[6px_6px_0px_#111111]">
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-base">{title}</AlertDialogTitle>
-          <AlertDialogDescription className="text-xs leading-relaxed">
+          <AlertDialogTitle className="text-base font-extrabold text-[#111111]">{title}</AlertDialogTitle>
+          <AlertDialogDescription className="text-xs leading-relaxed text-[#4B5563]">
             {description ?? 'Tindakan ini tidak dapat dibatalkan.'}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="rounded-full text-xs" disabled={loading}>
+          <AlertDialogCancel className="rounded-[4px] border-2 border-[#111111] text-xs font-bold" disabled={loading}>
             Batal
           </AlertDialogCancel>
           <AlertDialogAction
@@ -73,7 +73,7 @@ export function ConfirmDialog({
               onConfirm()
             }}
             disabled={loading}
-            className="rounded-full bg-[#DC2626] text-xs text-white hover:bg-[#B91C1C]"
+            className="rounded-[4px] border-2 border-[#111111] bg-[#FB7185] text-xs font-extrabold text-[#111111] shadow-[3px_3px_0px_#111111] hover:bg-[#fb7185]/90"
           >
             {loading ? <Loader2 className="size-3.5 animate-spin" /> : null}
             {confirmLabel}

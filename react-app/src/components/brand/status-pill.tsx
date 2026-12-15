@@ -2,11 +2,11 @@ import { statusLabels, statusTone } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const tones = {
-  teal: 'bg-[#E8F7F0] text-[#15803D]',
-  amber: 'bg-[#FEF3C7] text-[#B45309]',
-  rose: 'bg-[#FFDAD6] text-[#BA1A1A]',
-  slate: 'bg-[#F2F3FB] text-[#414752]',
-  indigo: 'bg-[#E6F5FF] text-[#00559A]',
+  teal: 'bg-[#4ADE80] text-[#111111]',
+  amber: 'bg-[#FB923C] text-[#111111]',
+  rose: 'bg-[#FB7185] text-[#111111]',
+  slate: 'bg-white text-[#111111]',
+  indigo: 'bg-[#38BDF8] text-[#111111]',
 }
 
 export function StatusPill({
@@ -26,8 +26,10 @@ export function StatusPill({
 
   return (
     <span
+      data-ui="badge"
+      data-tone={resolvedTone}
       className={cn(
-        'inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap',
+        'inline-flex items-center rounded-[4px] border-2 border-[#111111] px-2 py-0.5 font-[family-name:var(--font-mono)] text-[10.5px] font-bold whitespace-nowrap uppercase',
         tones[resolvedTone],
         className,
       )}

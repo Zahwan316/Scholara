@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
 const base =
-  'inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full px-4 text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60'
+  'brutal-btn inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[4px] px-4 text-[12.5px] font-extrabold whitespace-nowrap uppercase disabled:cursor-not-allowed disabled:opacity-60'
 
 export function QuickAction({
   icon: Icon,
@@ -27,16 +27,15 @@ export function QuickAction({
 }) {
   const classes = cn(
     base,
-    variant === 'gradient' && 'bg-[#00559A] text-white hover:bg-[#006EC4]',
-    variant === 'outline' &&
-      'border border-[#C1C7D4]/70 bg-white text-[#181C21] hover:bg-[#E9F3FC] hover:text-[#00559A]',
-    variant === 'soft' && 'bg-[#F2F3FB] text-[#181C21] hover:bg-[#ECEEF5]',
+    variant === 'gradient' && 'bg-[#38BDF8] text-[#111111]',
+    variant === 'outline' && 'bg-white text-[#111111] hover:bg-[#FFFDF5]',
+    variant === 'soft' && 'bg-[#FACC15] text-[#111111]',
     className,
   )
 
   const content = (
     <>
-      {loading ? <Loader2 className="size-3.5 animate-spin" /> : <Icon className="size-3.5" />}
+      {loading ? <Loader2 className="size-3.5 animate-spin" /> : <Icon className="size-3.5" strokeWidth={2.5} />}
       {label}
     </>
   )

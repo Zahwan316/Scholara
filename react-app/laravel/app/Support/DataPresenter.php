@@ -105,6 +105,8 @@ class DataPresenter
                 'display_name' => $publication->lecturer->displayName(),
                 'nidn' => $publication->lecturer->nidn,
                 'photo_url' => $publication->lecturer->photo_url,
+                'sinta_id' => $publication->lecturer->sinta_id,
+                'scholar_id' => $publication->lecturer->scholar_id,
                 'kbk' => $publication->lecturer->kbk ? [
                     'id' => $publication->lecturer->kbk->id,
                     'name' => $publication->lecturer->kbk->name,
